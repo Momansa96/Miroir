@@ -73,7 +73,7 @@ pas encore.
 
 | Lot | Contenu | Dépend de |
 |---|---|---|
-| **L0** Socle | Vite + TS, structure de `FRONT.md` §4, publication d'une page vide sur l'URL finale | — |
+| **L0** Socle | Vite + TS, structure de `FRONT.md` §4, publication sur Vercel depuis le dépôt GitHub | — |
 | **L1** Modèle et scoring | Types, `scoring.ts`, `storage.ts`, contrôle de cohérence des contenus, tests de `BACK.md` §5 | Dimensions et postures figées |
 | **L2** Parcours de test | Accueil, choix, écran de question, retour arrière, transition, progression, reprise de session | L0, L1 |
 | **L3** Synthèse | Page de résultat complète dans l'ordre de `PROJET.md` §6, `profile.ts`, moteur de tensions et repli | L1, contenus rédigés |
@@ -111,7 +111,7 @@ conduite est alors celle du §7 — et elle ne touche pas au résultat rendu.
 | Décision | Échéance | Défaut si non tranché |
 |---|---|---|
 | Dimensions et postures des 3 axes | **Lundi 14 au soir, bloquant** | Aucun — rien ne peut avancer sans |
-| URL et hébergeur | Lundi 14 au soir | Cloudflare Pages |
+| URL et hébergeur | Tranché | Vercel, depuis le dépôt GitHub |
 | Nom définitif du produit | Tranché | Miroir |
 | « Compare-toi » et mesure d'audience | Tranchés | Hors sprint (§2) |
 | Charte visuelle et ton | Mardi 15 | Typographie système, palette sobre |

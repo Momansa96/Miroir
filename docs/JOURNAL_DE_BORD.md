@@ -34,6 +34,7 @@ ailleurs.
 | 2026-09-14 | « Compare-toi » et mesure d'audience hors sprint par défaut | `PLAN_DE_DEVELOPPEMENT.md` §2 |
 | 2026-09-14 | Livraison fixée au vendredi 18 septembre 2026, 13h | `PLAN_DE_DEVELOPPEMENT.md` §5 |
 | 2026-09-14 | Trois axes et synthèse complète acquis ; L6 coupé, 10 questions par axe | `PLAN_DE_DEVELOPPEMENT.md` §2 et §7 |
+| 2026-09-14 | Dépôt GitHub `Momansa96/Miroir`, hébergement Vercel | `BACK.md` §7.1 |
 
 ---
 
@@ -144,3 +145,31 @@ ailleurs.
   dimension qui n'existe pas.
 - **URL et hébergeur** — à trancher ce soir aussi, puisque L0 publie dès le
   premier jour. Défaut : Cloudflare Pages.
+
+## 2026-09-14 (soir) — Dépôt distant et hébergement
+
+### Fait
+
+- Premier commit du dépôt (`c37e2e2`) : documentation, socle L0, contenus
+  bouchons. Branche renommée `master` en `main`, pour coller à la branche par
+  défaut de GitHub et éviter deux branches dès le premier push.
+- Dépôt distant créé et poussé : `https://github.com/Momansa96/Miroir`.
+- Contrôle de constructibilité sur un **clone neuf** : `npm ci` puis
+  `npm run build` passent. Sortie : 1,9 ko de JS et 0,9 ko de CSS, non gzippés.
+
+### Tranché
+
+- **Hébergement : Vercel**, branché sur le dépôt GitHub, contre le défaut
+  Cloudflare Pages inscrit au plan. Les deux répondaient au besoin — servir des
+  fichiers statiques en HTTPS à coût nul ; le choix revient à Ednord.
+- **`vercel.json` fige `buildCommand` et `outputDirectory`** au lieu de compter
+  sur la détection automatique de framework, et pose déjà les en-têtes de non
+  mise en cache de `sw.js` et du manifest, avant même que L5 existe (`BACK.md`
+  §7.1).
+
+### Ouvert
+
+- **Dimensions et postures des 3 axes** — toujours bloquant, toujours rien
+  d'écrit avant.
+- La connexion du dépôt à Vercel et le premier déploiement passent par le compte
+  d'Ednord ; l'URL de production n'est pas encore connue.

@@ -219,6 +219,38 @@ Build Vite vers des fichiers statiques, publiés sur un hébergement de fichiers
   correction publiée n'atteint jamais les utilisateurs déjà venus.
 - Rien à déployer côté serveur, donc aucun ordre de déploiement à respecter.
 
+### 7.1 Vercel — configuration et pièges
+
+L'hébergement est **Vercel**, branché sur le dépôt GitHub : chaque push sur `main`
+publie. `vercel.json` fige `buildCommand` et `outputDirectory` plutôt que de s'en
+remettre à la détection automatique de framework — une détection qui change
+d'avis un jeudi soir est une panne qu'on ne comprend pas.
+
+Vérifié le 2026-09-14 sur un clone neuf : `npm ci` puis `npm run build` passent.
+Deux pièges écartés, à ne pas réintroduire :
+
+- **Les binaires de plateforme sont dans le lockfile.** `esbuild` et `rollup`
+  livrent leur binaire par dépendance optionnelle ; un lockfile qui ne contient
+  que les entrées `darwin-arm64` fait échouer le build sur le Linux de Vercel.
+  Régénérer le lockfile ne se fait donc jamais avec `--no-optional`.
+- **Le `postinstall` d'esbuild n'est pas nécessaire au build.** npm 11.19 le
+  bloque désormais par défaut (`allowScripts`), et l'approbation locale n'est
+  écrite nulle part dans le dépôt : si un jour le build dépend réellement d'un
+  script d'installation, il cassera chez Vercel sans prévenir en local.
+
+**Aucun `rewrite` n'est déclaré, et c'est voulu** : la navigation se fait par
+fragment d'URL (`FRONT.md` §5), donc une seule page est servie et aucune route
+profonde n'a besoin d'être réécrite. Le jour où la navigation passerait à
+l'History API, il faudrait une règle de repli vers `index.html` — sans elle,
+toute URL partagée rendrait un 404.
+
+**Les en-têtes de `vercel.json` anticipent L5.** `sw.js` et le manifest sont
+servis sans cache. Le service worker n'existe pas encore ; la règle est posée
+maintenant parce que le piège se referme après coup — un service worker mis en
+cache par l'hébergeur sert indéfiniment l'ancienne version, et la correction
+publiée n'atteint jamais les utilisateurs déjà venus. Le reste du build porte des
+noms de fichiers hachés par Vite et se met en cache sans risque.
+
 ## 8. Ce qui n'existe pas, et à quelle condition cela changerait
 
 | Absent | Ce qui obligerait à l'ajouter |

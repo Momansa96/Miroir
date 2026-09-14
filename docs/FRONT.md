@@ -16,7 +16,7 @@ Décisions arrêtées :
 | Langage | **TypeScript, sans framework** | Le produit est un enchaînement d'écrans avec un état local minimal. Pas d'état partagé complexe à justifier une couche de plus |
 | Rendu | DOM manipulé à la main, un module par écran | Voir §5 |
 | Persistance | **`localStorage` seul** | Aucun compte, aucun serveur, aucune donnée personnelle qui sort de l'appareil |
-| Hébergement | Fichiers statiques (Netlify, Vercel, Cloudflare Pages, ou n'importe quel serveur de fichiers) | Coût nul, et cohérent avec « le serveur ne fait rien » |
+| Hébergement | **Vercel**, fichiers statiques depuis le dépôt GitHub | Coût nul, HTTPS et publication à chaque push, et cohérent avec « le serveur ne fait rien » |
 
 **Conséquence assumée du `localStorage` seul** : le résultat est perdu si
 l'utilisateur change de téléphone, vide son navigateur, ou passe en navigation
