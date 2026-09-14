@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "axis": "social",
+  "dimensions": [
+    "dependance",
+    "evitement",
+    "affirmation"
+  ],
+  "questions": [
+    {
+      "id": "social-01",
+      "a": {
+        "text": "Bouchon social-01 — proposition A (dependance)",
+        "weights": {
+          "dependance": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon social-01 — proposition B (evitement)",
+        "weights": {
+          "evitement": 1
+        }
+      }
+    },
+    {
+      "id": "social-02",
+      "a": {
+        "text": "Bouchon social-02 — proposition A (evitement)",
+        "weights": {
+          "evitement": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon social-02 — proposition B (affirmation)",
+        "weights": {
+          "affirmation": 1
+        }
+      }
+    },
+    {
+      "id": "social-03",
+      "a": {
+        "text": "Bouchon social-03 — proposition A (dependance)",
+        "weights": {
+          "dependance": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon social-03 — proposition B (affirmation)",
+        "weights": {
+          "affirmation": 1
+        }
+      }
+    },
+    {
+      "id": "social-04",
+      "a": {
+        "text": "Bouchon social-04 — proposition A (dependance)",
+        "weights": {
+          "dependance": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon social-04 — proposition B (evitement)",
+        "weights": {
+          "evitement": 1
+        }
+      }
+    },
+    {
+      "id": "social-05",
+      "a": {
+        "text": "Bouchon social-05 — proposition A (evitement)",
+        "weights": {
+          "evitement": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon social-05 — proposition B (affirmation)",
+        "weights": {
+          "affirmation": 1
+        }
+      }
+    },
+    {
+      "id": "social-06",
+      "a": {
+        "text": "Bouchon social-06 — proposition A (dependance)",
+        "weights": {
+          "dependance": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon social-06 — proposition B (affirmation)",
+        "weights": {
+          "affirmation": 1
+        }
+      }
+    },
+    {
+      "id": "social-07",
+      "a": {
+        "text": "Bouchon social-07 — proposition A (dependance)",
+        "weights": {
+          "dependance": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon social-07 — proposition B (evitement)",
+        "weights": {
+          "evitement": 1
+        }
+      }
+    },
+    {
+      "id": "social-08",
+      "a": {
+        "text": "Bouchon social-08 — proposition A (evitement)",
+        "weights": {
+          "evitement": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon social-08 — proposition B (affirmation)",
+        "weights": {
+          "affirmation": 1
+        }
+      }
+    },
+    {
+      "id": "social-09",
+      "a": {
+        "text": "Bouchon social-09 — proposition A (dependance)",
+        "weights": {
+          "dependance": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon social-09 — proposition B (affirmation)",
+        "weights": {
+          "affirmation": 1
+        }
+      }
+    },
+    {
+      "id": "social-10",
+      "a": {
+        "text": "Bouchon social-10 — proposition A (dependance)",
+        "weights": {
+          "dependance": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon social-10 — proposition B (evitement)",
+        "weights": {
+          "evitement": 1
+        }
+      }
+    }
+  ]
+}

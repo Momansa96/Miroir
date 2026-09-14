@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "axis": "self",
+  "dimensions": [
+    "critique",
+    "fuite",
+    "constance"
+  ],
+  "questions": [
+    {
+      "id": "self-01",
+      "a": {
+        "text": "Bouchon self-01 — proposition A (critique)",
+        "weights": {
+          "critique": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon self-01 — proposition B (fuite)",
+        "weights": {
+          "fuite": 1
+        }
+      }
+    },
+    {
+      "id": "self-02",
+      "a": {
+        "text": "Bouchon self-02 — proposition A (fuite)",
+        "weights": {
+          "fuite": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon self-02 — proposition B (constance)",
+        "weights": {
+          "constance": 1
+        }
+      }
+    },
+    {
+      "id": "self-03",
+      "a": {
+        "text": "Bouchon self-03 — proposition A (critique)",
+        "weights": {
+          "critique": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon self-03 — proposition B (constance)",
+        "weights": {
+          "constance": 1
+        }
+      }
+    },
+    {
+      "id": "self-04",
+      "a": {
+        "text": "Bouchon self-04 — proposition A (critique)",
+        "weights": {
+          "critique": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon self-04 — proposition B (fuite)",
+        "weights": {
+          "fuite": 1
+        }
+      }
+    },
+    {
+      "id": "self-05",
+      "a": {
+        "text": "Bouchon self-05 — proposition A (fuite)",
+        "weights": {
+          "fuite": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon self-05 — proposition B (constance)",
+        "weights": {
+          "constance": 1
+        }
+      }
+    },
+    {
+      "id": "self-06",
+      "a": {
+        "text": "Bouchon self-06 — proposition A (critique)",
+        "weights": {
+          "critique": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon self-06 — proposition B (constance)",
+        "weights": {
+          "constance": 1
+        }
+      }
+    },
+    {
+      "id": "self-07",
+      "a": {
+        "text": "Bouchon self-07 — proposition A (critique)",
+        "weights": {
+          "critique": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon self-07 — proposition B (fuite)",
+        "weights": {
+          "fuite": 1
+        }
+      }
+    },
+    {
+      "id": "self-08",
+      "a": {
+        "text": "Bouchon self-08 — proposition A (fuite)",
+        "weights": {
+          "fuite": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon self-08 — proposition B (constance)",
+        "weights": {
+          "constance": 1
+        }
+      }
+    },
+    {
+      "id": "self-09",
+      "a": {
+        "text": "Bouchon self-09 — proposition A (critique)",
+        "weights": {
+          "critique": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon self-09 — proposition B (constance)",
+        "weights": {
+          "constance": 1
+        }
+      }
+    },
+    {
+      "id": "self-10",
+      "a": {
+        "text": "Bouchon self-10 — proposition A (critique)",
+        "weights": {
+          "critique": 1
+        }
+      },
+      "b": {
+        "text": "Bouchon self-10 — proposition B (fuite)",
+        "weights": {
+          "fuite": 1
+        }
+      }
+    }
+  ]
+}
