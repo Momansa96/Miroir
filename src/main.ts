@@ -1,6 +1,6 @@
 import './ui/styles.css';
-import { demarrerRouteur } from './router';
-import { ecranAccueil } from './screens/home';
+import { demarrerRouteur } from './router.ts';
+import { ecranAccueil } from './screens/home.ts';
 
 const conteneur = document.querySelector<HTMLElement>('#app');
 

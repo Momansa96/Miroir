@@ -35,6 +35,10 @@ ailleurs.
 | 2026-09-14 | Livraison fixée au vendredi 18 septembre 2026, 13h | `PLAN_DE_DEVELOPPEMENT.md` §5 |
 | 2026-09-14 | Trois axes et synthèse complète acquis ; L6 coupé, 10 questions par axe | `PLAN_DE_DEVELOPPEMENT.md` §2 et §7 |
 | 2026-09-14 | Dépôt GitHub `Momansa96/Miroir`, hébergement Vercel | `BACK.md` §7.1 |
+| 2026-09-15 | URL de production `miroir-brown.vercel.app`, L0 fini | `BACK.md` §7.1 |
+| 2026-09-15 | Grille des trois axes : 2 dimensions croisées en 4 postures | `BACK.md` §4.0 |
+| 2026-09-15 | 5 questions par dimension, choix forcé sur une seule dimension | `BACK.md` §2.1 et §4.0 |
+| 2026-09-15 | Pas de `profileKey` archivé : il se recalcule | `BACK.md` §2.4 |
 
 ---
 
@@ -173,3 +177,124 @@ ailleurs.
   d'écrit avant.
 - La connexion du dépôt à Vercel et le premier déploiement passent par le compte
   d'Ednord ; l'URL de production n'est pas encore connue.
+
+## 2026-09-15 — Premier déploiement en ligne, L0 fini
+
+### Fait
+
+- Le dépôt est branché à Vercel et le premier déploiement est en ligne :
+  **https://miroir-brown.vercel.app/**. URL consignée dans `BACK.md` §7.1.
+- Vérification du déploiement, faite depuis le poste et non déduite du tableau de
+  bord Vercel :
+  - `GET /` répond `HTTP/2 200`, `content-type: text/html`, en-tête
+    `strict-transport-security` présent — HTTPS effectif.
+  - La page servie est bien **issue du build**, pas la source : elle référence
+    `/assets/index-ktecIn5f.js` et `/assets/index-CzIcYwQN.css`, alors que
+    l'`index.html` du dépôt référence `/src/main.ts`.
+  - Les deux fichiers répondent 200, pour 1 908 et 925 octets.
+  - `npm run build` rejoué localement sur le commit courant produit **exactement
+    les mêmes empreintes** (`index-ktecIn5f.js`, `index-CzIcYwQN.css`) : ce qui
+    est en ligne est ce qui est dans `main`.
+  - `GET /sw.js` répond 404, ce qui est attendu : L5 n'existe pas encore, seules
+    les en-têtes de non mise en cache sont posées d'avance.
+
+### Tranché
+
+- **On garde le nom de projet attribué par Vercel pour le sprint.** Un nom de
+  domaine propre coûterait un achat et une configuration DNS, sans rien changer
+  au produit livré vendredi. L'URL reste partageable telle quelle ; le jour où un
+  domaine est branché, rien du build ne bouge.
+
+### Ouvert
+
+- **Dimensions et postures des 3 axes** — toujours bloquant. Leur échéance
+  (lundi soir) est dépassée : rien ne peut être écrit ni scoré avant, et le point
+  de contrôle de mercredi soir suppose 20 questions écrites.
+
+## 2026-09-15 — Grille des trois axes, et lot L1
+
+### Fait
+
+- Grille des trois axes figée dans `BACK.md` §4.0, et reportée dans `PROJET.md`
+  §4 et `FRONT.md` §4. La décision bloquante depuis lundi soir est levée :
+  l'écriture des questions peut démarrer.
+- L1 livré : `core/types.ts`, `core/axes.ts`, `core/scoring.ts`,
+  `core/content.ts`, `core/content-check.ts`, `core/storage.ts`, et trente tests
+  dans `core/__tests__/`.
+- Contrôle de cohérence branché en greffon de `vite.config.ts` : il tourne au
+  build et au démarrage du serveur de développement.
+- Les trois fichiers de questions bouchons ont été regénérés sur les nouvelles
+  dimensions. Les identifiants `money-01`… sont conservés : aucune vraie question
+  n'avait encore été écrite sous eux, donc aucun résultat archivé ne les cite.
+- Vérifié dans le même tour : `npm test` rend 30 tests passants, `npm run build`
+  passe (`tsc --noEmit` puis `vite build`, 1,91 ko de JS).
+
+### Tranché
+
+- **Deux dimensions par axe, croisées en quatre quadrants qui sont les quatre
+  postures**, contre trois dimensions comme le laissaient entendre les bouchons.
+  Raison décisive, et elle est technique : en choix forcé, si une question oppose
+  une branche qui pousse une dimension à une branche qui en pousse une autre, les
+  deux dimensions deviennent **anti-corrélées par construction** — monter l'une
+  fait baisser l'autre. La posture « les deux hautes » (l'esquiveur sur l'argent,
+  le tiraillé sur le social) serait alors **inatteignable**, le code tournerait,
+  les tests passeraient, et une posture sur quatre ne sortirait jamais.
+- **Conséquence : une question oppose les deux pôles d'une seule dimension**, 1
+  d'un côté et 0 de l'autre, cinq questions par dimension. Le zéro s'écrit
+  explicitement — un `weights` vide serait indiscernable d'un oubli.
+- **Cinq est impair à dessein** : les scores possibles sont 0, 20, 40, 60, 80,
+  100, et aucun ne tombe sur le seuil de 50. La règle d'égalité (50 compte comme
+  pôle bas) est quand même écrite et testée, pour le jour où quelqu'un ajoutera
+  une sixième question.
+- **La normalisation est écrite alors que la grille la rend inutile** (cinq
+  questions partout). Elle coûte trois lignes et c'est la seule protection si ce
+  nombre bouge un jour.
+- **Appuis retenus, plutôt que des axes inventés** : les quatre *money scripts*
+  de Klontz pour l'argent, les deux dimensions de l'ECR et les quatre styles de
+  Bartholomew pour le social, la FSCRS de Gilbert croisée avec l'auto-efficacité
+  pour l'introspection. Les cinq schémas d'argent de `PROJET.md` §4 se replient
+  sans perte sur quatre postures.
+- **« Fuite » et « évitement » étaient le même mécanisme** : `avoidance` absorbe
+  les deux. Le point resté ouvert depuis le 14 est clos. La gestion du conflit
+  devient le matériau des questions, pas une dimension.
+- **La conscience des émotions n'est pas une dimension** : en choix forcé,
+  personne ne coche « je ne comprends pas ce que je ressens ». Elle reste un
+  thème d'écriture.
+- **`profileKey` disparaît du résultat archivé.** Il se recalcule depuis les
+  postures, qui sont archivées ; le garder aurait figé sur l'appareil une valeur
+  dérivée, qu'une correction du moteur de titres ne pourrait plus rattraper.
+- **Le stockage s'injecte, il ne se lit pas depuis l'objet global.**
+  `creerStockage(brut)` prend son entrepôt en paramètre et `stockage()` construit
+  l'instance du navigateur au premier appel. Sans ça, les tests auraient exigé un
+  faux `localStorage` global, et importer le module aurait réveillé un objet
+  global hors navigateur.
+- **`node --test` plutôt que Vitest.** Node 26 exécute le TypeScript tel quel :
+  zéro dépendance de test, et rien à maintenir. Coût accepté : les tests ne
+  tournent pas dans un navigateur — ce qui est sans effet ici, `scoring.ts` ne
+  connaît que des nombres.
+- **Le contrôle de cohérence est un greffon Vite, pas un script npm.** Vite
+  compile lui-même sa configuration TypeScript ; un script `node scripts/*.ts`
+  aurait parié sur la version de Node de Vercel, où le dépouillement des types
+  n'est pas garanti.
+- **Imports locaux avec l'extension `.ts`** (`allowImportingTsExtensions`), y
+  compris dans le code déjà écrit. Node en ESM n'accepte pas les imports sans
+  extension ; c'était ça ou un chargeur de résolution rien que pour les tests.
+
+### Erreur relevée
+
+- Le test « les quatre postures sont atteignables » ne pouvait pas échouer dans
+  sa première version : il comparait les postures obtenues à `Object.values` de
+  la **même** grille, donc une grille où deux quadrants portent le même nom
+  passait. Vérifié en cassant la grille exprès, corrigé par un contrôle de
+  cardinalité (quatre postures **distinctes**), puis vérifié de nouveau en échec.
+
+### Ouvert
+
+- **Charte visuelle et ton** — échéance dépassée (mardi 15) ; défaut du plan :
+  typographie système, palette sobre.
+- **Noms lisibles des postures** — les identifiants sont figés, les noms affichés
+  à l'utilisateur restent à arrêter avec les facettes.
+- **Liste des tensions** — échéance mercredi 16 au soir, bloque le conseil.
+- **L'écriture des 30 questions n'a pas commencé.** Plus rien ne la bloque, et le
+  point de contrôle est demain soir.
+

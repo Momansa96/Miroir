@@ -35,12 +35,12 @@ Un fichier par axe, `src/content/questions.<axe>.json` :
 {
   "schemaVersion": 1,
   "axis": "money",
-  "dimensions": ["evitement", "impulsivite", "controle"],
+  "dimensions": ["anxiety", "impulse"],
   "questions": [
     {
       "id": "money-01",
-      "a": { "text": "...", "weights": { "evitement": 1 } },
-      "b": { "text": "...", "weights": { "controle": 1 } }
+      "a": { "text": "...", "weights": { "anxiety": 1 } },
+      "b": { "text": "...", "weights": { "anxiety": 0 } }
     }
   ]
 }
@@ -51,9 +51,14 @@ Règles :
 - **Les identifiants de question sont définitifs.** Un identifiant réutilisé pour
   une autre question rend faux tout résultat archivé qui le référence. Une
   question retirée voit son identifiant mis à la retraite, jamais recyclé.
-- Les deux propositions portent des poids sur des dimensions **différentes** : un
-  choix forcé qui n'oppose rien ne mesure rien.
-- Deux à trois dimensions par axe, pas plus (`PROJET.md` §5).
+- **Les deux propositions portent sur la même dimension**, l'une à son pôle haut
+  (poids 1), l'autre à son pôle bas (poids 0). Opposer deux dimensions
+  différentes les rendrait anti-corrélées par construction, et la posture « les
+  deux hautes » deviendrait inatteignable (§4.0).
+- **Le poids 0 s'écrit explicitement.** Un `weights` vide serait indiscernable
+  d'un oubli de rédaction ; écrit, son absence se voit au contrôle.
+- Deux dimensions par axe, cinq questions chacune (§4.0), dans la borne de
+  `PROJET.md` §5.
 
 ### 2.2 Contenu — profils, facettes, conseils
 
@@ -89,12 +94,11 @@ avec un autre questionnaire produirait un résultat faux et silencieux.
   "mode": "full",
   "contentVersion": 3,
   "scores": {
-    "money": { "evitement": 62, "impulsivite": 18, "controle": 40 },
-    "social": { "...": 0 },
-    "self": { "...": 0 }
+    "money": { "anxiety": 60, "impulse": 20 },
+    "social": { "anxiety": 40, "avoidance": 80 },
+    "self": { "selfCriticism": 80, "agency": 20 }
   },
-  "postures": { "money": "evitant", "social": "mediateur", "self": "critique" },
-  "profileKey": "batisseur-prudent"
+  "postures": { "money": "guardian", "social": "distant", "self": "judge" }
 }
 ```
 
@@ -135,23 +139,79 @@ Règles de lecture, toutes tenues dans `core/storage.ts` :
 
 Trois étages, strictement séparés (`FRONT.md` §7).
 
+### 4.0 La grille des trois axes
+
+Chaque axe mesure **deux dimensions indépendantes**, croisées en **quatre
+quadrants qui sont les quatre postures**. C'est la structure que la littérature
+sur l'attachement adulte utilise telle quelle (deux dimensions continues, quatre
+catégories nommées aux quatre coins). Elle donne une seule règle de décision pour
+les trois axes, donc un seul calcul et un seul jeu de tests.
+
+Les identifiants de dimension et de posture sont **en anglais et définitifs** :
+tout résultat archivé les cite (§2.4). Leurs noms lisibles sont du contenu et
+vivent dans `profiles.json` ; la grille, elle, est structurelle et vit dans
+`core/axes.ts`.
+
+| Axe | Dimensions (ordre de priorité) | Appui |
+|---|---|---|
+| `money` | `anxiety` (charge d'angoisse), `impulse` (impulsion de dépense) | Les quatre *money scripts* de Klontz |
+| `social` | `anxiety` (peur de perdre l'autre), `avoidance` (mise à distance) | Les deux dimensions de l'ECR, quatre styles de Bartholomew |
+| `self` | `selfCriticism` (dureté intérieure), `agency` (prise sur sa vie) | FSCRS de Gilbert, auto-efficacité et rapport à l'échec |
+
+| Axe | bas-bas | haut-bas | bas-haut | haut-haut |
+|---|---|---|---|---|
+| `money` | `steady` | `guardian` | `spender` | `dodger` |
+| `social` | `secure` | `clingy` | `distant` | `torn` |
+| `self` | `drifter` | `judge` | `anchored` | `driver` |
+
+**Cinq questions par dimension**, soit dix par axe. Le nombre est impair à
+dessein : les scores possibles sont 0, 20, 40, 60, 80, 100, et aucun ne tombe sur
+le seuil de 50.
+
+Deux points que cette grille tranche définitivement :
+
+- **« Fuite » et « évitement » de l'axe social étaient le même mécanisme**, vu
+  sous deux angles. `avoidance` absorbe les deux. La gestion du conflit ne devient
+  pas une dimension : elle devient le **matériau des questions**, parce que c'est
+  en situation de dispute que l'anxiété et l'évitement se lisent le mieux. La
+  posture sociale (leader, médiateur, retrait) colore les facettes sans peser dans
+  le score.
+- **La conscience des émotions n'est pas une dimension** : en choix forcé elle se
+  mesure très mal — personne ne coche « je ne comprends pas ce que je ressens ».
+  Elle reste un thème d'écriture dans les facettes de l'axe `self`.
+
 ### 4.1 Réponses vers dimensions
 
-Somme des poids de chaque réponse, par dimension, puis normalisation sur 0-100
-par rapport au maximum atteignable pour cette dimension dans ce questionnaire.
+Somme des poids de la proposition retenue, par dimension, puis normalisation sur
+0-100 par rapport au maximum atteignable pour cette dimension dans ce
+questionnaire.
 
 La normalisation compte : sans elle, une dimension portée par 6 questions écrase
 mécaniquement une dimension portée par 3, et le profil ne mesure plus que la
-répartition des questions.
+répartition des questions. Elle est écrite dès maintenant, alors que la grille
+impose 5 questions partout : c'est la seule protection si ce nombre bouge un jour.
+
+**Une réponse manquante fait échouer le calcul**, elle ne compte pas pour zéro.
+Scorer un axe à moitié posé rendrait un profil plausible et faux, que personne ne
+verrait passer.
 
 ### 4.2 Dimensions vers posture d'axe
 
-Chaque axe rend **une posture**, choisie dans une liste courte et fermée (4 par
-axe). C'est ce qui borne le problème : sans cette étape, on combine des nombres
-continus et le nombre de résultats possibles est infini.
+Chaque axe rend **une posture**, choisie dans la liste fermée de quatre de la
+grille (§4.0). C'est ce qui borne le problème : sans cette étape, on combine des
+nombres continus et le nombre de résultats possibles est infini.
 
-Le cas d'égalité entre deux dimensions doit être tranché par une règle écrite —
-ordre de priorité fixe — et non laissé au hasard de l'ordre des clés d'un objet.
+Règles écrites, appliquées par `core/scoring.ts` :
+
+1. **Seuil** : une dimension est au pôle haut si son score est **strictement
+   supérieur à 50**.
+2. **Égalité** : un score exactement égal à 50 compte comme pôle **bas**. Avec
+   cinq questions par dimension le cas ne peut pas se produire ; la règle existe
+   pour le jour où quelqu'un ajoutera une sixième question sans relire cette
+   ligne.
+3. **Ordre de priorité des dimensions**, pour tout départage ou affichage
+   ultérieur : celui de la première colonne du tableau du §4.0 — jamais l'ordre
+   des clés d'un objet.
 
 ### 4.3 Postures vers profil global et conseil
 
@@ -185,20 +245,55 @@ Le scoring est la seule partie du produit où une erreur est **invisible** :
 l'application affiche un résultat plausible, et personne ne voit qu'il est faux.
 C'est donc là que les tests vont, et nulle part ailleurs à ce stade.
 
+Écrits, lancés par `npm test` (`node --test`, sans dépendance de test) :
+
 - Un jeu de réponses connu donne des dimensions attendues, valeurs exactes.
 - La normalisation : deux dimensions portées par un nombre différent de questions,
-  réponses toutes favorables, doivent rendre le même score.
-- Le cas d'égalité entre dimensions rend la posture prévue par la règle.
-- **Le repli du conseil** : une combinaison ne déclenchant aucune tension rend
-  quand même un conseil non vide.
-- La lecture d'un enregistrement de version inconnue ne jette pas et ne rend rien.
+  réponses toutes favorables, rendent le même score.
+- Un score exactement au seuil rend la posture du pôle bas, comme la règle du §4.2.
+- Une réponse manquante fait lever le calcul au lieu de compter zéro.
+- **Les quatre postures de chaque axe sont atteignables**, vérifié sur le contenu
+  livré en parcourant les quatre combinaisons de pôles. C'est ce test qui
+  attraperait une question opposant deux dimensions, ou deux quadrants de la
+  grille portant le même nom de posture.
+- Le contrôle de cohérence accepte les trois fichiers livrés, **et refuse** un
+  contenu cassé de chaque façon prévue au §6.
+- La lecture d'un enregistrement de version inconnue ne jette pas et ne rend rien ;
+  l'écriture refusée par le quota rend `false` sans lever ; sans stockage du tout,
+  tout continue en dégradé.
+
+Reste à écrire avec L3 : **le repli du conseil** — une combinaison ne déclenchant
+aucune tension rend quand même un conseil non vide.
+
+Chaque test a été vérifié **en échec** avant d'être gardé : contenu cassé
+volontairement, grille cassée volontairement. Un test qui ne peut pas échouer ne
+sert à rien.
 
 ## 6. Contenu et cohérence
 
-Un contrôle exécutable sur les fichiers de contenu, lancé au build :
+Un contrôle exécutable sur les fichiers de contenu, dans
+`core/content-check.ts`. Il est **branché en greffon de `vite.config.ts`**, donc
+il tourne au build et au démarrage du serveur de développement ; Vite compile
+lui-même sa configuration, ce qui évite d'ajouter une dépendance et de parier sur
+la version de Node de l'hébergeur. Les mêmes fonctions sont rejouées par les
+tests, et par `core/content.ts` au chargement — un fichier peut arriver d'un cache
+de service worker plus vieux que le code.
 
-- Tout identifiant de question est unique dans son axe.
-- Toute dimension citée dans un poids est déclarée dans `dimensions`.
+Ce qui est vérifié aujourd'hui :
+
+- `schemaVersion` et `axis` conformes.
+- Les dimensions déclarées sont exactement celles de la grille (§4.0), dans le
+  même ordre.
+- Tout identifiant de question est unique dans son axe et porte le préfixe de
+  l'axe.
+- Toute dimension citée dans un poids est déclarée.
+- Les deux propositions d'une question portent sur la **même** dimension, l'une à
+  1 et l'autre à 0, et aucune n'a de texte vide.
+- **Exactement cinq questions par dimension** : un axe à 4/6 passerait
+  silencieusement et déplacerait la frontière entre deux postures.
+
+À ajouter avec L3, quand les fichiers existeront :
+
 - Toute posture atteignable par le scoring a une facette rédigée.
 - Toute tension référencée dans `advice.json` existe dans les règles.
 
@@ -222,7 +317,9 @@ Build Vite vers des fichiers statiques, publiés sur un hébergement de fichiers
 ### 7.1 Vercel — configuration et pièges
 
 L'hébergement est **Vercel**, branché sur le dépôt GitHub : chaque push sur `main`
-publie. `vercel.json` fige `buildCommand` et `outputDirectory` plutôt que de s'en
+publie. L'URL de production est **https://miroir-brown.vercel.app/** — nom de
+projet attribué par Vercel, conservé tel quel pour le sprint ; un nom de domaine
+propre changerait l'URL sans rien changer au build. `vercel.json` fige `buildCommand` et `outputDirectory` plutôt que de s'en
 remettre à la détection automatique de framework — une détection qui change
 d'avis un jeudi soir est une panne qu'on ne comprend pas.
 

@@ -2,158 +2,157 @@
   "schemaVersion": 1,
   "axis": "money",
   "dimensions": [
-    "evitement",
-    "impulsivite",
-    "controle"
+    "anxiety",
+    "impulse"
   ],
   "questions": [
     {
       "id": "money-01",
       "a": {
-        "text": "Bouchon money-01 — proposition A (evitement)",
+        "text": "Bouchon money-01 — pole haut (anxiety)",
         "weights": {
-          "evitement": 1
+          "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon money-01 — proposition B (impulsivite)",
+        "text": "Bouchon money-01 — pole bas (anxiety)",
         "weights": {
-          "impulsivite": 1
+          "anxiety": 0
         }
       }
     },
     {
       "id": "money-02",
       "a": {
-        "text": "Bouchon money-02 — proposition A (impulsivite)",
+        "text": "Bouchon money-02 — pole haut (impulse)",
         "weights": {
-          "impulsivite": 1
+          "impulse": 1
         }
       },
       "b": {
-        "text": "Bouchon money-02 — proposition B (controle)",
+        "text": "Bouchon money-02 — pole bas (impulse)",
         "weights": {
-          "controle": 1
+          "impulse": 0
         }
       }
     },
     {
       "id": "money-03",
       "a": {
-        "text": "Bouchon money-03 — proposition A (evitement)",
+        "text": "Bouchon money-03 — pole haut (anxiety)",
         "weights": {
-          "evitement": 1
+          "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon money-03 — proposition B (controle)",
+        "text": "Bouchon money-03 — pole bas (anxiety)",
         "weights": {
-          "controle": 1
+          "anxiety": 0
         }
       }
     },
     {
       "id": "money-04",
       "a": {
-        "text": "Bouchon money-04 — proposition A (evitement)",
+        "text": "Bouchon money-04 — pole haut (impulse)",
         "weights": {
-          "evitement": 1
+          "impulse": 1
         }
       },
       "b": {
-        "text": "Bouchon money-04 — proposition B (impulsivite)",
+        "text": "Bouchon money-04 — pole bas (impulse)",
         "weights": {
-          "impulsivite": 1
+          "impulse": 0
         }
       }
     },
     {
       "id": "money-05",
       "a": {
-        "text": "Bouchon money-05 — proposition A (impulsivite)",
+        "text": "Bouchon money-05 — pole haut (anxiety)",
         "weights": {
-          "impulsivite": 1
+          "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon money-05 — proposition B (controle)",
+        "text": "Bouchon money-05 — pole bas (anxiety)",
         "weights": {
-          "controle": 1
+          "anxiety": 0
         }
       }
     },
     {
       "id": "money-06",
       "a": {
-        "text": "Bouchon money-06 — proposition A (evitement)",
+        "text": "Bouchon money-06 — pole haut (impulse)",
         "weights": {
-          "evitement": 1
+          "impulse": 1
         }
       },
       "b": {
-        "text": "Bouchon money-06 — proposition B (controle)",
+        "text": "Bouchon money-06 — pole bas (impulse)",
         "weights": {
-          "controle": 1
+          "impulse": 0
         }
       }
     },
     {
       "id": "money-07",
       "a": {
-        "text": "Bouchon money-07 — proposition A (evitement)",
+        "text": "Bouchon money-07 — pole haut (anxiety)",
         "weights": {
-          "evitement": 1
+          "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon money-07 — proposition B (impulsivite)",
+        "text": "Bouchon money-07 — pole bas (anxiety)",
         "weights": {
-          "impulsivite": 1
+          "anxiety": 0
         }
       }
     },
     {
       "id": "money-08",
       "a": {
-        "text": "Bouchon money-08 — proposition A (impulsivite)",
+        "text": "Bouchon money-08 — pole haut (impulse)",
         "weights": {
-          "impulsivite": 1
+          "impulse": 1
         }
       },
       "b": {
-        "text": "Bouchon money-08 — proposition B (controle)",
+        "text": "Bouchon money-08 — pole bas (impulse)",
         "weights": {
-          "controle": 1
+          "impulse": 0
         }
       }
     },
     {
       "id": "money-09",
       "a": {
-        "text": "Bouchon money-09 — proposition A (evitement)",
+        "text": "Bouchon money-09 — pole haut (anxiety)",
         "weights": {
-          "evitement": 1
+          "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon money-09 — proposition B (controle)",
+        "text": "Bouchon money-09 — pole bas (anxiety)",
         "weights": {
-          "controle": 1
+          "anxiety": 0
         }
       }
     },
     {
       "id": "money-10",
       "a": {
-        "text": "Bouchon money-10 — proposition A (evitement)",
+        "text": "Bouchon money-10 — pole haut (impulse)",
         "weights": {
-          "evitement": 1
+          "impulse": 1
         }
       },
       "b": {
-        "text": "Bouchon money-10 — proposition B (impulsivite)",
+        "text": "Bouchon money-10 — pole bas (impulse)",
         "weights": {
-          "impulsivite": 1
+          "impulse": 0
         }
       }
     }

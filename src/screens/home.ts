@@ -1,4 +1,4 @@
-import type { Ecran } from '../router';
+import type { Ecran } from '../router.ts';
 
 /*
   L'accueil porte la promesse, pas le produit (FRONT.md §3.1) : ce que

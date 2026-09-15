@@ -56,6 +56,9 @@ dépense émotionnelle (acheter pour compenser un état), épargne anxieuse
 Force de l'axe : universel, jamais discuté ouvertement, forte charge émotionnelle
 (honte, culpabilité, fierté).
 
+Ces schémas sont désormais mesurés par deux dimensions croisées, `anxiety` et
+`impulse`, qui les rendent toutes les quatre — la grille est à `BACK.md` §4.0.
+
 ### Axe 2 — Rapport aux autres
 
 Mesure le comportement dans les relations proches : schéma d'attachement (besoin
@@ -66,11 +69,20 @@ médiateur, retrait).
 Force de l'axe : il s'appuie sur un cadre reconnu (théories de l'attachement),
 donc crédible et non gadget.
 
+Des trois grilles citées ci-dessus, seule l'attachement est **mesurée** : ses
+deux dimensions, `anxiety` et `avoidance`, rendent les quatre styles. La gestion
+du conflit est le matériau des questions et la posture sociale colore les
+facettes — ni l'une ni l'autre ne pèse dans le score (`BACK.md` §4.0).
+
 ### Axe 3 — Introspection personnelle
 
 Mesure le rapport à soi : estime de soi, dialogue intérieur (bienveillant ou
 critique), rapport à l'échec, capacité à se fixer des objectifs et à les tenir,
 conscience de ses propres émotions.
+
+Deux dimensions le mesurent : `selfCriticism` et `agency` (`BACK.md` §4.0). La
+conscience des émotions reste un thème d'écriture, pas une dimension : en choix
+forcé, elle ne se mesure pas.
 
 Force de l'axe : c'est le liant. Il explique souvent **pourquoi** les deux
 premiers axes fonctionnent comme ils fonctionnent — une dépense émotionnelle

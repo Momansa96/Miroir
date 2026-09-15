@@ -2,158 +2,157 @@
   "schemaVersion": 1,
   "axis": "social",
   "dimensions": [
-    "dependance",
-    "evitement",
-    "affirmation"
+    "anxiety",
+    "avoidance"
   ],
   "questions": [
     {
       "id": "social-01",
       "a": {
-        "text": "Bouchon social-01 — proposition A (dependance)",
+        "text": "Bouchon social-01 — pole haut (anxiety)",
         "weights": {
-          "dependance": 1
+          "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon social-01 — proposition B (evitement)",
+        "text": "Bouchon social-01 — pole bas (anxiety)",
         "weights": {
-          "evitement": 1
+          "anxiety": 0
         }
       }
     },
     {
       "id": "social-02",
       "a": {
-        "text": "Bouchon social-02 — proposition A (evitement)",
+        "text": "Bouchon social-02 — pole haut (avoidance)",
         "weights": {
-          "evitement": 1
+          "avoidance": 1
         }
       },
       "b": {
-        "text": "Bouchon social-02 — proposition B (affirmation)",
+        "text": "Bouchon social-02 — pole bas (avoidance)",
         "weights": {
-          "affirmation": 1
+          "avoidance": 0
         }
       }
     },
     {
       "id": "social-03",
       "a": {
-        "text": "Bouchon social-03 — proposition A (dependance)",
+        "text": "Bouchon social-03 — pole haut (anxiety)",
         "weights": {
-          "dependance": 1
+          "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon social-03 — proposition B (affirmation)",
+        "text": "Bouchon social-03 — pole bas (anxiety)",
         "weights": {
-          "affirmation": 1
+          "anxiety": 0
         }
       }
     },
     {
       "id": "social-04",
       "a": {
-        "text": "Bouchon social-04 — proposition A (dependance)",
+        "text": "Bouchon social-04 — pole haut (avoidance)",
         "weights": {
-          "dependance": 1
+          "avoidance": 1
         }
       },
       "b": {
-        "text": "Bouchon social-04 — proposition B (evitement)",
+        "text": "Bouchon social-04 — pole bas (avoidance)",
         "weights": {
-          "evitement": 1
+          "avoidance": 0
         }
       }
     },
     {
       "id": "social-05",
       "a": {
-        "text": "Bouchon social-05 — proposition A (evitement)",
+        "text": "Bouchon social-05 — pole haut (anxiety)",
         "weights": {
-          "evitement": 1
+          "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon social-05 — proposition B (affirmation)",
+        "text": "Bouchon social-05 — pole bas (anxiety)",
         "weights": {
-          "affirmation": 1
+          "anxiety": 0
         }
       }
     },
     {
       "id": "social-06",
       "a": {
-        "text": "Bouchon social-06 — proposition A (dependance)",
+        "text": "Bouchon social-06 — pole haut (avoidance)",
         "weights": {
-          "dependance": 1
+          "avoidance": 1
         }
       },
       "b": {
-        "text": "Bouchon social-06 — proposition B (affirmation)",
+        "text": "Bouchon social-06 — pole bas (avoidance)",
         "weights": {
-          "affirmation": 1
+          "avoidance": 0
         }
       }
     },
     {
       "id": "social-07",
       "a": {
-        "text": "Bouchon social-07 — proposition A (dependance)",
+        "text": "Bouchon social-07 — pole haut (anxiety)",
         "weights": {
-          "dependance": 1
+          "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon social-07 — proposition B (evitement)",
+        "text": "Bouchon social-07 — pole bas (anxiety)",
         "weights": {
-          "evitement": 1
+          "anxiety": 0
         }
       }
     },
     {
       "id": "social-08",
       "a": {
-        "text": "Bouchon social-08 — proposition A (evitement)",
+        "text": "Bouchon social-08 — pole haut (avoidance)",
         "weights": {
-          "evitement": 1
+          "avoidance": 1
         }
       },
       "b": {
-        "text": "Bouchon social-08 — proposition B (affirmation)",
+        "text": "Bouchon social-08 — pole bas (avoidance)",
         "weights": {
-          "affirmation": 1
+          "avoidance": 0
         }
       }
     },
     {
       "id": "social-09",
       "a": {
-        "text": "Bouchon social-09 — proposition A (dependance)",
+        "text": "Bouchon social-09 — pole haut (anxiety)",
         "weights": {
-          "dependance": 1
+          "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon social-09 — proposition B (affirmation)",
+        "text": "Bouchon social-09 — pole bas (anxiety)",
         "weights": {
-          "affirmation": 1
+          "anxiety": 0
         }
       }
     },
     {
       "id": "social-10",
       "a": {
-        "text": "Bouchon social-10 — proposition A (dependance)",
+        "text": "Bouchon social-10 — pole haut (avoidance)",
         "weights": {
-          "dependance": 1
+          "avoidance": 1
         }
       },
       "b": {
-        "text": "Bouchon social-10 — proposition B (evitement)",
+        "text": "Bouchon social-10 — pole bas (avoidance)",
         "weights": {
-          "evitement": 1
+          "avoidance": 0
         }
       }
     }

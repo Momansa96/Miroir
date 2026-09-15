@@ -127,10 +127,15 @@ src/
     axis-break.ts
     result.ts
   core/
+    types.ts           contenu, session, résultat
+    axes.ts            la grille : dimensions et postures des trois axes
     state.ts           état de la session en cours
     storage.ts         lecture/écriture localStorage, versionnement
-    scoring.ts         réponses -> dimensions -> profil
+    scoring.ts         réponses -> dimensions -> posture
+    content.ts         chargement d'un axe, version du questionnaire
+    content-check.ts   contrôle de cohérence, joué au build et par les tests
     profile.ts         combinaison des trois axes -> titre + conseil
+    __tests__/         tests de scoring, de contenu et de stockage
   share/
     card.ts            rendu Canvas de la carte
   content/
