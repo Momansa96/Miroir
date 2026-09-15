@@ -1,23 +1,97 @@
-import type { Ecran } from '../router.ts';
+import { chargerAxe } from '../core/content.ts';
+import { TOUS_LES_AXES } from '../core/axes.ts';
+import {
+  demarrerSession,
+  nombreDeReponsesTotal,
+  positionCourante,
+  sessionCompatible,
+  QUESTIONS_DU_PARCOURS,
+} from '../core/state.ts';
+import { stockage } from '../core/storage.ts';
+import type { Axe, ContenuAxe } from '../core/types.ts';
+import { naviguer, type Ecran } from '../router.ts';
+import { bouton, paragraphe } from '../ui/components.ts';
 
 /*
   L'accueil porte la promesse, pas le produit (FRONT.md §3.1) : ce que
-  l'utilisateur en retire et le temps que ça lui prend. Le choix du parcours
-  arrive à l'écran suivant (L2) ; ici, un seul chemin.
+  l'utilisateur en retire et le temps que ça lui prend. Le choix du parcours est
+  reporté avec le lot L6 (parcours à un seul axe, hors sprint) : il n'y a qu'un
+  chemin, et un écran de choix à une seule entrée serait un écran de trop.
 */
 export const ecranAccueil: Ecran = (conteneur) => {
   const titre = document.createElement('h1');
   titre.textContent = 'Ton profil, en trois regards';
 
-  const promesse = document.createElement('p');
-  promesse.className = 'accroche';
-  promesse.textContent =
-    'Argent, relations, rapport à toi-même. Dix minutes, trente choix, et un conseil concret à appliquer — pas une étiquette à afficher.';
+  const promesse = paragraphe(
+    'Argent, relations, rapport à toi-même. Dix minutes, trente choix, et un conseil concret à appliquer — pas une étiquette à afficher.',
+    'accroche',
+  );
 
-  const socle = document.createElement('p');
-  socle.className = 'note';
-  socle.textContent =
-    'Socle publié. Le parcours de test arrive — lot L2 du plan de développement.';
+  conteneur.append(titre, promesse);
 
-  conteneur.append(titre, promesse, socle);
+  const session = stockage().lireSession();
+  const repondues = session ? nombreDeReponsesTotal(session) : 0;
+
+  if (session && repondues > 0) {
+    const reprendre = bouton(`Reprendre où tu t’es arrêté (${repondues} sur ${QUESTIONS_DU_PARCOURS})`, {
+      principal: true,
+    });
+    reprendre.addEventListener('click', () => {
+      reprendre.disabled = true;
+      void reprendreLeTest();
+    });
+
+    const recommencer = bouton('Recommencer de zéro');
+    recommencer.addEventListener('click', () => {
+      stockage().effacerSession();
+      commencer();
+    });
+
+    conteneur.append(reprendre, recommencer);
+  } else {
+    const commencerBouton = bouton('Commencer', { principal: true });
+    commencerBouton.addEventListener('click', commencer);
+    conteneur.append(commencerBouton);
+  }
+
+  conteneur.append(
+    paragraphe(
+      'Rien ne sort de ton téléphone : aucune inscription, aucun serveur. Revers de la médaille, ton résultat est perdu si tu changes d’appareil.',
+      'note',
+    ),
+  );
 };
+
+function commencer(): void {
+  stockage().ecrireSession(demarrerSession());
+  naviguer(`axe/${TOUS_LES_AXES[0] as Axe}/0`);
+}
+
+/**
+ * La reprise charge les trois axes : c'est le seul moment où il faut les
+ * connaître tous, pour situer la position et pour vérifier que la session vient
+ * bien de ce questionnaire.
+ */
+async function reprendreLeTest(): Promise<void> {
+  const session = stockage().lireSession();
+
+  if (!session) {
+    commencer();
+    return;
+  }
+
+  const contenus = Object.fromEntries(
+    await Promise.all(TOUS_LES_AXES.map(async (axe) => [axe, await chargerAxe(axe)] as const)),
+  ) as Record<Axe, ContenuAxe>;
+
+  if (!sessionCompatible(session, contenus)) {
+    // Session écrite par une autre version du questionnaire : on la jette sans
+    // rattrapage. La reprendre produirait un résultat faux et silencieux.
+    stockage().effacerSession();
+    commencer();
+    return;
+  }
+
+  const position = positionCourante(session, contenus);
+  naviguer(position ? `axe/${position.axe}/${position.index}` : 'resultat');
+}

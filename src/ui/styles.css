@@ -79,3 +79,69 @@ p {
   color: var(--encre-douce);
   font-size: 0.9rem;
 }
+
+/* Parcours de test (L2) */
+.progression {
+  margin: 0 0 1.5rem;
+}
+
+.progression__jauge {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--trait);
+  overflow: hidden;
+}
+
+.progression__remplissage {
+  height: 100%;
+  background: var(--accent);
+  /* Pas d'animation : la barre doit être juste, pas spectaculaire. */
+}
+
+.progression__legende {
+  margin: 0.5rem 0 0;
+}
+
+/*
+  Les deux propositions ont exactement le même poids visuel : aucune n'est la
+  bonne réponse, et rien dans la mise en forme ne doit le suggérer
+  (FRONT.md §3.3).
+*/
+.proposition {
+  min-height: 4.5rem;
+  line-height: 1.4;
+}
+
+.proposition--retenue {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.bouton--discret {
+  border-color: transparent;
+  background: transparent;
+  color: var(--encre-douce);
+  text-align: center;
+  padding: 0.6rem;
+}
+
+.transition__suite {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+
+.facette {
+  border-top: 1px solid var(--trait);
+  padding-top: 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.facette h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.35rem;
+}
+
+.facette__posture {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+}

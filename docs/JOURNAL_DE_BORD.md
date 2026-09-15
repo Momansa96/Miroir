@@ -39,6 +39,8 @@ ailleurs.
 | 2026-09-15 | Grille des trois axes : 2 dimensions croisées en 4 postures | `BACK.md` §4.0 |
 | 2026-09-15 | 5 questions par dimension, choix forcé sur une seule dimension | `BACK.md` §2.1 et §4.0 |
 | 2026-09-15 | Pas de `profileKey` archivé : il se recalcule | `BACK.md` §2.4 |
+| 2026-09-15 | Position déduite des réponses, jamais stockée à côté | `FRONT.md` §6 |
+| 2026-09-15 | Écran de choix du parcours reporté avec L6 | `FRONT.md` §3.2 |
 
 ---
 
@@ -297,4 +299,57 @@ ailleurs.
 - **Liste des tensions** — échéance mercredi 16 au soir, bloque le conseil.
 - **L'écriture des 30 questions n'a pas commencé.** Plus rien ne la bloque, et le
   point de contrôle est demain soir.
+
+## 2026-09-15 (suite) — Lot L2, le parcours de test
+
+### Fait
+
+- L2 livré : `core/state.ts`, les écrans `question`, `axis-break`, `result`,
+  l'accueil réécrit avec la reprise de session, `ui/components.ts` et
+  `content/libelles.ts`. Les routes `axe/:axe/:index`, `transition/:axe` et
+  `resultat` sont branchées dans `main.ts`.
+- Douze tests de plus, dont un parcours complet de bout en bout qui relit le
+  stockage **à chaque question**, comme si l'onglet était fermé et rouvert entre
+  chacune. `npm test` : 42 tests passants. `npm run build` : passe, 13,9 ko de JS
+  pour l'application et trois fragments de 1,85 ko, un par axe — le contenu des
+  trois axes n'est plus chargé d'un bloc.
+
+### Tranché
+
+- **La position dans le parcours se déduit des réponses, elle n'est pas
+  stockée.** `FRONT.md` §6 prévoyait de garder l'axe courant et l'index à côté
+  des réponses ; deux compteurs qui décrivent la même chose finissent par se
+  contredire, et c'est l'utilisateur qui perd ses réponses. La position est la
+  première question sans réponse — ce qui rend la reprise et le retour arrière
+  gratuits, et gère le trou laissé par une correction abandonnée.
+- **L'écran de choix du parcours est reporté avec L6.** Le mode « axe seul » est
+  hors sprint ; un écran de choix à une seule entrée serait un écran de plus
+  entre la promesse et la première question. `FRONT.md` §3.2 le dit désormais.
+- **Le retour arrière remonte à l'axe précédent** depuis la première question
+  d'un axe, au lieu de s'arrêter au début de l'axe courant. Une erreur de clic ne
+  doit pas être enfermée dans son axe.
+- **Après une correction, on repart où l'utilisateur en était**, pas à la
+  question suivante : corriger la deuxième question ne doit pas obliger à
+  re-parcourir les cinq suivantes.
+- **Une URL saisie à la main ne permet pas de sauter des questions** : un index
+  supérieur à la première question sans réponse renvoie sur celle-ci. Sans ce
+  garde-fou, le calcul lèverait à la fin du parcours (`scoring.ts` refuse un axe
+  incomplet) et l'utilisateur perdrait tout.
+- **La page de résultat affiche une sortie brute et le dit.** Les textes sont le
+  lot L3 ; afficher des postures nues en l'annonçant vaut mieux que de promettre
+  un diagnostic qu'on n'a pas encore écrit.
+- **Le résultat s'affiche avant d'être enregistré**, et la session n'est effacée
+  que si l'archivage a réussi. Un quota plein ne doit pas faire perdre son
+  résultat à l'utilisateur.
+
+### Ouvert
+
+- **Le parcours n'a pas été vérifié dans un vrai navigateur.** L'extension Chrome
+  n'a pas répondu à deux tentatives ; ce qui est prouvé aujourd'hui l'est par les
+  tests, donc l'enchaînement des écrans et le câblage du DOM restent à voir de
+  ses yeux. Le contrôle sur téléphone réel reste de toute façon prévu au lot L7.
+- **Les textes des questions sont toujours des bouchons** — l'écriture n'a pas
+  commencé, et le point de contrôle du plan est ce soir.
+- **Charte visuelle et ton** : échéance dépassée, la valeur par défaut du plan
+  s'applique (typographie système, palette sobre).
 

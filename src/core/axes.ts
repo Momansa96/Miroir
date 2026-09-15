@@ -61,6 +61,10 @@ export const AXES: Readonly<Record<Axe, DefinitionAxe>> = {
   },
 };
 
+/** Dix questions par axe : deux dimensions, cinq questions chacune. */
+export const QUESTIONS_PAR_AXE = QUESTIONS_PAR_DIMENSION * 2;
+
+/** Ordre du parcours complet. L'introspection vient en dernier : c'est le liant (PROJET.md §4). */
 export const TOUS_LES_AXES: readonly Axe[] = ['money', 'social', 'self'];
 
 /** Les quatre postures d'un axe, pour parcourir l'ensemble des cas possibles. */

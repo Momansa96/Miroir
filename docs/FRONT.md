@@ -67,6 +67,11 @@ et seulement ensuite d'en refaire un.
 
 ### 3.2 Choix du parcours
 
+**Reporté avec le lot L6** (parcours à un seul axe, hors sprint) : le mode
+complet étant le seul livré, un écran de choix à une seule entrée serait un écran
+de trop entre la promesse et la première question. L'accueil mène directement au
+premier axe. Ce qui suit décrit l'écran le jour où le mode « axe seul » existe.
+
 Deux entrées : les trois axes d'affilée, ou un axe seul. Le mode « axe seul »
 existe pour l'utilisateur que le format complet intimide ; sa page de résultat
 est une version réduite de la synthèse (§3.6) et se termine quand même par un
