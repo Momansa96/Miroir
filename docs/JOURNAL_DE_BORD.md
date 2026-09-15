@@ -48,6 +48,7 @@ ailleurs.
 | 2026-09-15 | Budget de performance tenu par le build, pas par la relecture | `FRONT.md` §10 |
 | 2026-09-15 | 30 questions rédigées, `contentVersion` passée à 2 | `BACK.md` §2.3 |
 | 2026-09-15 | Le pôle haut alterne entre les propositions A et B | `BACK.md` §2.1 |
+| 2026-09-15 | Palette tirée du logo, une couleur par axe | `FRONT.md` §2 |
 
 ---
 
@@ -646,4 +647,49 @@ vide — n'est donc pas faite.** Le critère « fini » de L7 n'est pas atteint.
 - **47 textes restent à écrire** : 12 facettes, 16 titres et phrases de liaison,
   15 conseils de tension, 4 conseils de repli.
 - **Toujours aucune vérification dans un navigateur.**
+
+## 2026-09-15 (soir) — Première vue réelle, et reprise de la charte
+
+### Fait
+
+- **Le parcours a enfin été vu tourner sur un vrai téléphone** : captures de
+  l'accueil et de l'écran de transition entre l'argent et les relations, sur
+  iPhone en 4G, depuis l'URL de production. L'enchaînement des écrans, la reprise
+  de session et le rendu du logo sont donc constatés, plus seulement testés.
+- Charte visuelle reprise en entier à partir de ce constat.
+
+### Tranché
+
+- **La palette vient du logo, plus du vert d'origine.** Le vert `#2f5d50` n'avait
+  aucun rapport avec la goutte brique, ocre et prune : le bouton principal jurait
+  avec la seule image de la page. Le fond de page reprend **exactement** le crème
+  du fichier (`#f5eedd`, relevé dans l'image), ce qui supprime le carré visible
+  autour du logo ; le bouton principal et le bloc de conseil passent en prune.
+- **Une couleur par axe, et ce sont les trois facettes du logo** : brique pour
+  l'argent, ocre pour les relations, prune pour l'introspection. Une pastille les
+  rappelle sur la progression, la transition et chaque facette de la synthèse. La
+  marque et la structure du produit disent alors la même chose.
+- **La progression passe à trois segments, un par axe.** Une seule barre pour
+  trente questions donne l'impression de n'avancer jamais ; voir un segment se
+  terminer est le vrai repère, et l'abandon vient d'abord de l'incertitude sur ce
+  qui reste (`FRONT.md` §2).
+- **Le contenu est centré verticalement**, au lieu de flotter en haut d'une page
+  vide : sur un téléphone, ça rapproche aussi les boutons du pouce. Avec
+  `justify-content: safe center` et non `center` — sur la synthèse, plus haute que
+  l'écran, un centrage ordinaire déborde des deux côtés et coupe le titre du
+  profil.
+- **Cibles tactiles portées à 56 px**, propositions à 5,5 rem de hauteur
+  minimale, et `prefers-reduced-motion` respecté.
+- **La barre d'adresse prend la couleur du fond** (`theme-color` et manifeste) :
+  sur iOS, un bandeau sombre au-dessus d'une page crème coupait la page en deux.
+
+Coût : le premier écran passe de 9,6 à 10,0 ko compressés, sur 100 ko de budget.
+
+### Ouvert
+
+- **Ce qui n'a toujours pas été vu** : l'écran de question lui-même, la synthèse,
+  la carte de partage, l'installation et le hors connexion. Les deux captures ne
+  couvrent que l'accueil et une transition.
+- **47 textes restent à écrire** : 12 facettes, 16 titres et phrases de liaison,
+  15 conseils, 4 replis.
 

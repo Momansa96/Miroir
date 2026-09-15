@@ -25,8 +25,8 @@ export const ecranAccueil: Ecran = (conteneur) => {
   const logo = document.createElement('img');
   logo.className = 'logo';
   logo.src = '/logo-miroir.jpg';
-  logo.width = 96;
-  logo.height = 96;
+  logo.width = 108;
+  logo.height = 108;
   logo.alt = '';
 
   const titre = document.createElement('h1');

@@ -2,7 +2,7 @@ import { NOM_DE_LAXE, PROMESSE_DE_LAXE } from '../content/libelles.ts';
 import { axePrecedent, estUnAxe } from '../core/state.ts';
 import { stockage } from '../core/storage.ts';
 import { naviguer, type Ecran } from '../router.ts';
-import { bouton, paragraphe } from '../ui/components.ts';
+import { bouton, paragraphe, pastille } from '../ui/components.ts';
 
 /*
   Respiration entre deux axes (FRONT.md §3.4) : ce qui vient d'être mesuré, ce
@@ -26,7 +26,7 @@ export const ecranTransition: Ecran = (conteneur, segments) => {
 
   const suite = document.createElement('h2');
   suite.className = 'transition__suite';
-  suite.textContent = `Maintenant : ${NOM_DE_LAXE[axe].toLowerCase()}`;
+  suite.append(pastille(axe), document.createTextNode(`Maintenant : ${NOM_DE_LAXE[axe].toLowerCase()}`));
 
   const continuer = bouton('Continuer', { principal: true });
   continuer.addEventListener('click', () => naviguer(`axe/${axe}/0`));

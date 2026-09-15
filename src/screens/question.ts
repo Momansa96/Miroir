@@ -5,14 +5,14 @@ import {
   axePrecedent,
   axeSuivant,
   estUnAxe,
-  nombreDeReponsesTotal,
+  nombreDeReponses,
   positionDansAxe,
 } from '../core/state.ts';
 import { stockage } from '../core/storage.ts';
-import type { Choix, ContenuAxe, Question } from '../core/types.ts';
+import type { Axe, Choix, ContenuAxe, Question } from '../core/types.ts';
 import { naviguer, type Ecran } from '../router.ts';
 import { SANS_STOCKAGE, avertissement, bouton, paragraphe, progression } from '../ui/components.ts';
-import { QUESTIONS_PAR_AXE } from '../core/axes.ts';
+import { QUESTIONS_PAR_AXE, TOUS_LES_AXES } from '../core/axes.ts';
 
 /*
   Écran de question (FRONT.md §3.3) : deux affirmations de même poids visuel,
@@ -78,9 +78,12 @@ export const ecranQuestion: Ecran = (conteneur, segments) => {
     conteneur.replaceChildren();
     conteneur.append(
       progression({
+        axe,
         rangDansAxe: index + 1,
         nomDeLAxe: NOM_DE_LAXE[axe],
-        reponduesAuTotal: nombreDeReponsesTotal(session),
+        reponduesParAxe: Object.fromEntries(
+          TOUS_LES_AXES.map((autre) => [autre, nombreDeReponses(session, autre)]),
+        ) as Record<Axe, number>,
       }),
     );
 

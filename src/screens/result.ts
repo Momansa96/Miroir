@@ -11,7 +11,7 @@ import { naviguer, type Ecran } from '../router.ts';
 import { installation } from '../pwa/installation.ts';
 import { dessinerCarte } from '../share/card.ts';
 import { nomDeFichier, partagerLaCarte } from '../share/partager.ts';
-import { bouton, paragraphe } from '../ui/components.ts';
+import { bouton, paragraphe, pastille } from '../ui/components.ts';
 
 /*
   La page de synthèse (PROJET.md §6) : titre, trois facettes, phrase de liaison,
@@ -147,7 +147,7 @@ function afficher(conteneur: HTMLElement, synthese: Synthese): void {
     bloc.className = 'facette';
 
     const nom = document.createElement('h2');
-    nom.textContent = NOM_DE_LAXE[facette.axe];
+    nom.append(pastille(facette.axe), document.createTextNode(NOM_DE_LAXE[facette.axe]));
 
     bloc.append(nom, paragraphe(facette.texte));
     conteneur.append(bloc);

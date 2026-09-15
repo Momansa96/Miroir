@@ -1,5 +1,6 @@
-import { QUESTIONS_PAR_AXE } from '../core/axes.ts';
+import { QUESTIONS_PAR_AXE, TOUS_LES_AXES } from '../core/axes.ts';
 import { QUESTIONS_DU_PARCOURS } from '../core/state.ts';
+import type { Axe } from '../core/types.ts';
 
 /*
   Blocs d'interface partagés par plusieurs écrans. Un bloc qui ne sert qu'à un
@@ -22,46 +23,62 @@ export function paragraphe(texte: string, classe?: string): HTMLParagraphElement
   return element;
 }
 
+/** Pastille de la couleur de l'axe — une des trois facettes du logo. */
+export function pastille(axe: Axe): HTMLElement {
+  const point = document.createElement('span');
+  point.className = `pastille pastille--${axe}`;
+  return point;
+}
+
 /**
- * Progression sur l'axe en cours et sur le parcours entier (FRONT.md §3.3).
- * Les deux comptent : sans la seconde, l'utilisateur au début du deuxième axe
- * croit avoir tout à refaire.
+ * Progression sur l'axe en cours et sur le parcours entier (FRONT.md §3.3) :
+ * un segment par axe. Une seule barre pour trente questions donnerait
+ * l'impression de n'avancer jamais ; trois segments montrent qu'un axe se
+ * termine, ce qui est le vrai repère.
  */
 export function progression(options: {
+  axe: Axe;
   rangDansAxe: number;
   nomDeLAxe: string;
-  reponduesAuTotal: number;
+  reponduesParAxe: Readonly<Record<Axe, number>>;
 }): HTMLElement {
   const bloc = document.createElement('div');
   bloc.className = 'progression';
 
-  const jauge = document.createElement('div');
-  jauge.className = 'progression__jauge';
-  jauge.setAttribute('role', 'progressbar');
-  jauge.setAttribute('aria-valuemin', '0');
-  jauge.setAttribute('aria-valuemax', String(QUESTIONS_DU_PARCOURS));
-  jauge.setAttribute('aria-valuenow', String(options.reponduesAuTotal));
-  jauge.setAttribute('aria-label', 'Progression du test');
+  const segments = document.createElement('div');
+  segments.className = 'progression__segments';
+  segments.setAttribute('role', 'progressbar');
+  segments.setAttribute('aria-valuemin', '0');
+  segments.setAttribute('aria-valuemax', String(QUESTIONS_DU_PARCOURS));
+  segments.setAttribute(
+    'aria-valuenow',
+    String(TOUS_LES_AXES.reduce((total, axe) => total + options.reponduesParAxe[axe], 0)),
+  );
+  segments.setAttribute('aria-label', 'Progression du test');
 
-  const remplissage = document.createElement('div');
-  remplissage.className = 'progression__remplissage';
-  remplissage.style.width = `${(100 * options.reponduesAuTotal) / QUESTIONS_DU_PARCOURS}%`;
-  jauge.append(remplissage);
+  for (const axe of TOUS_LES_AXES) {
+    const segment = document.createElement('div');
+    segment.className = 'progression__segment';
 
-  const legende = paragraphe(
-    `${options.nomDeLAxe} — question ${options.rangDansAxe} sur ${QUESTIONS_PAR_AXE}`,
-    'note progression__legende',
+    const remplissage = document.createElement('span');
+    remplissage.className = 'progression__remplissage';
+    remplissage.style.width = `${(100 * options.reponduesParAxe[axe]) / QUESTIONS_PAR_AXE}%`;
+
+    segment.append(remplissage);
+    segments.append(segment);
+  }
+
+  const legende = document.createElement('p');
+  legende.className = 'progression__legende';
+  legende.append(
+    pastille(options.axe),
+    document.createTextNode(`${options.nomDeLAxe} · ${options.rangDansAxe} sur ${QUESTIONS_PAR_AXE}`),
   );
 
-  bloc.append(jauge, legende);
+  bloc.append(segments, legende);
   return bloc;
 }
 
-/**
- * Avertissement honnête, affiché quand quelque chose ne marchera pas — pas une
- * décoration. Il vaut mieux dire à l'utilisateur qu'il perdra ses réponses que
- * de le lui laisser découvrir à la trentième question.
- */
 export function avertissement(texte: string): HTMLElement {
   const bloc = document.createElement('p');
   bloc.className = 'avertissement';
