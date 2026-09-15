@@ -9,13 +9,13 @@
     {
       "id": "money-01",
       "a": {
-        "text": "Bouchon money-01 — pole haut (anxiety)",
+        "text": "Quand tu te doutes que le solde est bas, tu n’ouvres pas l’application.",
         "weights": {
           "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon money-01 — pole bas (anxiety)",
+        "text": "Tu regardes ton solde quand tu veux, même quand tu sais que ça va être mauvais.",
         "weights": {
           "anxiety": 0
         }
@@ -24,43 +24,43 @@
     {
       "id": "money-02",
       "a": {
-        "text": "Bouchon money-02 — pole haut (impulse)",
+        "text": "Pour une cérémonie, tu donnes ce que tu avais prévu, et pas un franc de plus.",
         "weights": {
-          "impulse": 1
+          "impulse": 0
         }
       },
       "b": {
-        "text": "Bouchon money-02 — pole bas (impulse)",
+        "text": "Pour une cérémonie de la famille, tu mets ce qu’il faut, même au-delà de ce que tu avais prévu.",
         "weights": {
-          "impulse": 0
+          "impulse": 1
         }
       }
     },
     {
       "id": "money-03",
       "a": {
-        "text": "Bouchon money-03 — pole haut (anxiety)",
+        "text": "Ce que tu gagnes, tu en parles sans gêne à ceux qui te sont proches.",
         "weights": {
-          "anxiety": 1
+          "anxiety": 0
         }
       },
       "b": {
-        "text": "Bouchon money-03 — pole bas (anxiety)",
+        "text": "Ce que tu gagnes, tu n’en parles à personne, même pas à tes proches.",
         "weights": {
-          "anxiety": 0
+          "anxiety": 1
         }
       }
     },
     {
       "id": "money-04",
       "a": {
-        "text": "Bouchon money-04 — pole haut (impulse)",
+        "text": "Quand un proche demande de l’aide, tu dis oui d’abord et tu comptes après.",
         "weights": {
           "impulse": 1
         }
       },
       "b": {
-        "text": "Bouchon money-04 — pole bas (impulse)",
+        "text": "Avant de prêter, tu regardes ce qu’il te reste, et tu sais dire non.",
         "weights": {
           "impulse": 0
         }
@@ -69,13 +69,13 @@
     {
       "id": "money-05",
       "a": {
-        "text": "Bouchon money-05 — pole haut (anxiety)",
+        "text": "Penser à l’argent te serre le ventre, même quand le mois s’est bien passé.",
         "weights": {
           "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon money-05 — pole bas (anxiety)",
+        "text": "Quand le mois s’est bien passé, l’argent ne t’occupe plus l’esprit.",
         "weights": {
           "anxiety": 0
         }
@@ -84,43 +84,43 @@
     {
       "id": "money-06",
       "a": {
-        "text": "Bouchon money-06 — pole haut (impulse)",
+        "text": "Une journée difficile ne change rien à ce que tu dépenses.",
         "weights": {
-          "impulse": 1
+          "impulse": 0
         }
       },
       "b": {
-        "text": "Bouchon money-06 — pole bas (impulse)",
+        "text": "Après une journée difficile, il t’arrive d’acheter quelque chose pour te faire du bien.",
         "weights": {
-          "impulse": 0
+          "impulse": 1
         }
       }
     },
     {
       "id": "money-07",
       "a": {
-        "text": "Bouchon money-07 — pole haut (anxiety)",
+        "text": "Une dette qui traîne, tu préfères la régler tout de suite, même si c’est désagréable.",
         "weights": {
-          "anxiety": 1
+          "anxiety": 0
         }
       },
       "b": {
-        "text": "Bouchon money-07 — pole bas (anxiety)",
+        "text": "Une dette qui traîne, tu remets à demain de la regarder en face.",
         "weights": {
-          "anxiety": 0
+          "anxiety": 1
         }
       }
     },
     {
       "id": "money-08",
       "a": {
-        "text": "Bouchon money-08 — pole haut (impulse)",
+        "text": "Une affaire qu’on te propose, tu y mets de l’argent vite, avant que la place soit prise.",
         "weights": {
           "impulse": 1
         }
       },
       "b": {
-        "text": "Bouchon money-08 — pole bas (impulse)",
+        "text": "Une affaire qu’on te propose, tu prends le temps de vérifier, quitte à la rater.",
         "weights": {
           "impulse": 0
         }
@@ -129,13 +129,13 @@
     {
       "id": "money-09",
       "a": {
-        "text": "Bouchon money-09 — pole haut (anxiety)",
+        "text": "Une dépense imprévue te tient éveillé la nuit, même quand tu peux la couvrir.",
         "weights": {
           "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon money-09 — pole bas (anxiety)",
+        "text": "Une dépense imprévue, tu la règles et tu passes à autre chose.",
         "weights": {
           "anxiety": 0
         }
@@ -144,15 +144,15 @@
     {
       "id": "money-10",
       "a": {
-        "text": "Bouchon money-10 — pole haut (impulse)",
+        "text": "Ce que les autres pensent de ton niveau de vie ne guide pas tes dépenses.",
         "weights": {
-          "impulse": 1
+          "impulse": 0
         }
       },
       "b": {
-        "text": "Bouchon money-10 — pole bas (impulse)",
+        "text": "Il y a des dépenses que tu fais surtout pour ne pas passer pour quelqu’un qui n’a rien.",
         "weights": {
-          "impulse": 0
+          "impulse": 1
         }
       }
     }

@@ -12,6 +12,30 @@ describe('contrôle de cohérence', () => {
     });
   }
 
+  for (const axe of TOUS_LES_AXES) {
+    it(`n’a plus aucun texte bouchon dans les questions de l’axe ${axe}`, () => {
+      // Les facettes et les conseils restent à écrire ; les questions, non. Ce
+      // test tombe si un bouchon revient par mégarde dans un fichier relu.
+      const restants = lireContenuLivre(axe)
+        .questions.flatMap((question) => [question.a.text, question.b.text])
+        .filter((texte) => /bouchon/i.test(texte));
+
+      assert.deepEqual(restants, []);
+    });
+
+    it(`propose le pôle haut des deux côtés dans l’axe ${axe}, pas toujours en A`, () => {
+      // Sans cette alternance, qui clique toujours la première proposition
+      // obtiendrait mécaniquement le même profil : la position mesurerait autant
+      // que la question.
+      const enA = lireContenuLivre(axe).questions.filter((question) => {
+        const dimension = Object.keys(question.a.weights)[0] as string;
+        return (question.a.weights[dimension] ?? 0) === 1;
+      }).length;
+
+      assert.ok(enA >= 3 && enA <= 7, `pôle haut en A pour ${enA} questions sur 10`);
+    });
+  }
+
   it('refuse une question qui oppose deux dimensions différentes', () => {
     const contenu = structuredClone(lireContenuLivre('money'));
     const premiere = contenu.questions[0] as { b: { weights: Record<string, number> } };

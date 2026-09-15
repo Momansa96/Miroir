@@ -13,6 +13,19 @@ import type { Axe, ContenuAxe, ContenuConseils, ContenuProfils, Tension } from '
 /** Version du code pour les fichiers de contenu. Toute lecture d'un autre numéro est refusée. */
 export const SCHEMA_VERSION = 1;
 
+/**
+ * Version du questionnaire, inscrite dans chaque session et dans chaque résultat
+ * archivé (BACK.md §2.3 et §2.4). **À incrémenter à la main** dès qu'une question
+ * change de texte, de poids ou de dimension.
+ *
+ * Sans incrément, deux choses fausses passent inaperçues : une comparaison à un
+ * mois opposerait deux mesures qui n'ont pas mesuré la même chose, et une session
+ * en cours reprendrait avec des réponses données à d'autres questions.
+ *
+ * 1 : questionnaire bouchon. 2 : les 30 questions rédigées du 2026-09-15.
+ */
+export const CONTENT_VERSION = 2;
+
 /** Rend la liste des anomalies ; vide veut dire contenu conforme. */
 export function verifierContenuAxe(axe: Axe, donnees: unknown): string[] {
   const anomalies: string[] = [];

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { CONTENT_VERSION } from '../content-check.ts';
 import { MAX_RESULTATS, creerStockage, type StockageBrut } from '../storage.ts';
 import type { Resultat, Session } from '../types.ts';
 
@@ -16,6 +17,7 @@ function stockageFactice(initial: Record<string, string> = {}): StockageBrut & {
 
 const SESSION: Session = {
   schemaVersion: 1,
+  contentVersion: CONTENT_VERSION,
   startedAt: '2026-09-15T10:00:00.000Z',
   mode: 'full',
   answers: { 'money-01': 'a', 'money-02': 'b' },
@@ -53,6 +55,16 @@ describe('session', () => {
   it('abandonne une session entière plutôt que d’en garder la moitié', () => {
     const brut = stockageFactice({
       'miroir.session': JSON.stringify({ ...SESSION, answers: { 'money-01': 'a', 'money-02': 'c' } }),
+    });
+
+    assert.equal(creerStockage(brut).lireSession(), null);
+  });
+
+  it('abandonne une session commencée sur une autre version du questionnaire', () => {
+    // Les identifiants existent toujours, mais ne désignent plus les mêmes
+    // questions : reprendre rendrait un profil faux et silencieux.
+    const brut = stockageFactice({
+      'miroir.session': JSON.stringify({ ...SESSION, contentVersion: CONTENT_VERSION - 1 }),
     });
 
     assert.equal(creerStockage(brut).lireSession(), null);

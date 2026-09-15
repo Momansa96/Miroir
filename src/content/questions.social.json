@@ -9,13 +9,13 @@
     {
       "id": "social-01",
       "a": {
-        "text": "Bouchon social-01 — pole haut (anxiety)",
+        "text": "Un proche qui ne répond pas depuis deux jours, tu te demandes ce que tu as fait.",
         "weights": {
           "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon social-01 — pole bas (anxiety)",
+        "text": "Un proche qui ne répond pas, tu te dis qu’il est occupé.",
         "weights": {
           "anxiety": 0
         }
@@ -24,43 +24,43 @@
     {
       "id": "social-02",
       "a": {
-        "text": "Bouchon social-02 — pole haut (avoidance)",
+        "text": "Quand la dispute monte, tu restes et tu vas au bout de la discussion.",
         "weights": {
-          "avoidance": 1
+          "avoidance": 0
         }
       },
       "b": {
-        "text": "Bouchon social-02 — pole bas (avoidance)",
+        "text": "Quand la dispute monte à la maison, tu sors ou tu te tais.",
         "weights": {
-          "avoidance": 0
+          "avoidance": 1
         }
       }
     },
     {
       "id": "social-03",
       "a": {
-        "text": "Bouchon social-03 — pole haut (anxiety)",
+        "text": "Tu dis ce que tu penses, même à quelqu’un qui compte, même si ça fâche.",
         "weights": {
-          "anxiety": 1
+          "anxiety": 0
         }
       },
       "b": {
-        "text": "Bouchon social-03 — pole bas (anxiety)",
+        "text": "Tu préfères céder plutôt que de risquer de fâcher quelqu’un qui compte pour toi.",
         "weights": {
-          "anxiety": 0
+          "anxiety": 1
         }
       }
     },
     {
       "id": "social-04",
       "a": {
-        "text": "Bouchon social-04 — pole haut (avoidance)",
+        "text": "Un problème, tu préfères le régler seul plutôt que d’en parler à quelqu’un.",
         "weights": {
           "avoidance": 1
         }
       },
       "b": {
-        "text": "Bouchon social-04 — pole bas (avoidance)",
+        "text": "Un problème, tu en parles vite à quelqu’un de confiance.",
         "weights": {
           "avoidance": 0
         }
@@ -69,13 +69,13 @@
     {
       "id": "social-05",
       "a": {
-        "text": "Bouchon social-05 — pole haut (anxiety)",
+        "text": "Quand une discussion s’est mal finie, tu relances vite : rester comme ça t’est insupportable.",
         "weights": {
           "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon social-05 — pole bas (anxiety)",
+        "text": "Quand une discussion s’est mal finie, tu laisses le temps faire son travail.",
         "weights": {
           "anxiety": 0
         }
@@ -84,43 +84,43 @@
     {
       "id": "social-06",
       "a": {
-        "text": "Bouchon social-06 — pole haut (avoidance)",
+        "text": "Quand quelqu’un devient proche, tu te laisses aller à l’être aussi.",
         "weights": {
-          "avoidance": 1
+          "avoidance": 0
         }
       },
       "b": {
-        "text": "Bouchon social-06 — pole bas (avoidance)",
+        "text": "Quand quelqu’un devient trop proche, tu prends de la distance sans trop savoir pourquoi.",
         "weights": {
-          "avoidance": 0
+          "avoidance": 1
         }
       }
     },
     {
       "id": "social-07",
       "a": {
-        "text": "Bouchon social-07 — pole haut (anxiety)",
+        "text": "Tu sais que ça va entre vous sans avoir besoin qu’on te le dise.",
         "weights": {
-          "anxiety": 1
+          "anxiety": 0
         }
       },
       "b": {
-        "text": "Bouchon social-07 — pole bas (anxiety)",
+        "text": "Tu as besoin qu’on te dise que ça va entre vous ; le deviner ne te suffit pas.",
         "weights": {
-          "anxiety": 0
+          "anxiety": 1
         }
       }
     },
     {
       "id": "social-08",
       "a": {
-        "text": "Bouchon social-08 — pole haut (avoidance)",
+        "text": "Tes difficultés, tu les gardes pour toi : les autres n’ont pas besoin de savoir.",
         "weights": {
           "avoidance": 1
         }
       },
       "b": {
-        "text": "Bouchon social-08 — pole bas (avoidance)",
+        "text": "Tes difficultés, tu les dis à tes proches, même quand ce n’est pas glorieux.",
         "weights": {
           "avoidance": 0
         }
@@ -129,13 +129,13 @@
     {
       "id": "social-09",
       "a": {
-        "text": "Bouchon social-09 — pole haut (anxiety)",
+        "text": "Il t’arrive de te demander si tu n’es pas de trop dans un groupe d’amis.",
         "weights": {
           "anxiety": 1
         }
       },
       "b": {
-        "text": "Bouchon social-09 — pole bas (anxiety)",
+        "text": "Dans un groupe d’amis, la question de ta place ne se pose pas.",
         "weights": {
           "anxiety": 0
         }
@@ -144,15 +144,15 @@
     {
       "id": "social-10",
       "a": {
-        "text": "Bouchon social-10 — pole haut (avoidance)",
+        "text": "Demander un service ne te coûte rien : tu sais que tu rendras.",
         "weights": {
-          "avoidance": 1
+          "avoidance": 0
         }
       },
       "b": {
-        "text": "Bouchon social-10 — pole bas (avoidance)",
+        "text": "Demander un service te coûte, tu préfères t’arranger autrement.",
         "weights": {
-          "avoidance": 0
+          "avoidance": 1
         }
       }
     }

@@ -6,13 +6,9 @@ import type { Axe, ContenuAxe, ContenuConseils, ContenuProfils } from './types.t
   ne fait qu'un axe ne télécharge pas les trois.
 */
 
-/**
- * Version du questionnaire, inscrite dans chaque résultat archivé (BACK.md §2.4).
- * À incrémenter à la main dès qu'une question change de texte, de poids ou de
- * dimension. Sans incrément, une comparaison à un mois peut opposer deux mesures
- * qui n'ont pas mesuré la même chose, et personne ne le verrait.
- */
-export const CONTENT_VERSION = 1;
+// La version du questionnaire vit dans content-check.ts, que le stockage peut
+// importer sans entraîner avec lui le chargement des contenus.
+export { CONTENT_VERSION } from './content-check.ts';
 
 const CHARGEURS: Readonly<Record<Axe, () => Promise<{ default: unknown }>>> = {
   money: () => import('../content/questions.money.json'),

@@ -34,6 +34,8 @@ export type Reponses = Readonly<Record<string, Choix>>;
 
 export type Session = {
   readonly schemaVersion: number;
+  /** Version du questionnaire au moment où la session a commencé (BACK.md §2.3). */
+  readonly contentVersion: number;
   readonly startedAt: string;
   readonly mode: 'full';
   readonly answers: Reponses;

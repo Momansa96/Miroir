@@ -46,6 +46,8 @@ ailleurs.
 | 2026-09-15 | Carte de partage : titre + phrase de liaison, pas de texte dédié | `FRONT.md` §8 |
 | 2026-09-15 | Service worker écrit au build, version calculée sur le contenu | `BACK.md` §7.2 |
 | 2026-09-15 | Budget de performance tenu par le build, pas par la relecture | `FRONT.md` §10 |
+| 2026-09-15 | 30 questions rédigées, `contentVersion` passée à 2 | `BACK.md` §2.3 |
+| 2026-09-15 | Le pôle haut alterne entre les propositions A et B | `BACK.md` §2.1 |
 
 ---
 
@@ -598,4 +600,50 @@ vide — n'est donc pas faite.** Le critère « fini » de L7 n'est pas atteint.
 - **Les 77 textes ne sont pas écrits** : 30 questions, 12 facettes, 16 titres et
   phrases de liaison, 15 conseils de tension, 4 conseils de repli. Le code est
   fini ; le produit ne l'est pas.
+
+## 2026-09-15 (suite) — Les 30 questions
+
+### Fait
+
+- Les 30 questions sont écrites : 10 par axe, 5 par dimension, chacune opposant
+  les deux pôles d'une seule dimension. Les bouchons ont disparu des trois
+  fichiers de questions, et un test le vérifie désormais.
+- `contentVersion` passée de 1 à 2, et la **session porte maintenant cette
+  version**. 85 tests passants.
+
+### Tranché
+
+- **Le pôle haut n'est plus toujours la proposition A.** Il est en A pour cinq
+  questions sur dix, en B pour les cinq autres, et le découpage ne suit pas celui
+  des dimensions. Sans cette alternance, quelqu'un qui clique systématiquement la
+  première proposition — ce qui arrive, sur mobile, quand le test lasse —
+  obtiendrait mécaniquement le même profil : la position mesurerait autant que la
+  question. Un test en garde la trace.
+- **La session porte la version du questionnaire, et une session d'une autre
+  version est abandonnée.** C'est ce changement de contenu qui l'a rendu visible :
+  `money-01` existait déjà hier et existe toujours, mais ne désigne plus la même
+  question. `sessionCompatible` ne regardait que l'existence des identifiants ;
+  quelqu'un en cours de test aurait repris avec des réponses données à d'autres
+  questions, et obtenu un profil faux que rien n'aurait signalé. La vérification
+  d'existence reste — les deux ne protègent pas du même accident.
+- **`CONTENT_VERSION` déménage dans `content-check.ts`**, pour que le stockage
+  puisse la lire sans importer le chargement des contenus.
+- **Situations concrètes, jamais de vocabulaire de psychologie.** On parle
+  d'application de mobile money, de cérémonie de famille, de proche qui demande,
+  de dispute à la maison, de ce qu'on gagne et dont on ne parle pas. Le jargon
+  aurait fait fuir, et surtout il aurait fait répondre ce qu'il faut répondre.
+- **Aucune proposition n'est la bonne réponse.** Chaque paire oppose deux
+  attitudes défendables ; c'est la condition pour que le choix forcé mesure
+  quelque chose plutôt que la conformité.
+
+### Ouvert
+
+- **Ces questions demandent ta relecture, et pas pour la forme.** Je les ai
+  écrites à partir du cadrage — grand public béninois, situations concrètes — mais
+  la connaissance du terrain est la tienne : la justesse d'une formulation, ce
+  qu'on dit et ce qu'on ne dit pas sur l'argent, le poids exact d'une cérémonie
+  ou d'un prêt à un proche. Une question qui sonne faux fait abandonner.
+- **47 textes restent à écrire** : 12 facettes, 16 titres et phrases de liaison,
+  15 conseils de tension, 4 conseils de repli.
+- **Toujours aucune vérification dans un navigateur.**
 

@@ -1,5 +1,5 @@
 import { QUESTIONS_PAR_AXE, TOUS_LES_AXES } from './axes.ts';
-import { SCHEMA_VERSION } from './content-check.ts';
+import { CONTENT_VERSION, SCHEMA_VERSION } from './content-check.ts';
 import type { Axe, Choix, ContenuAxe, Session } from './types.ts';
 
 /*
@@ -14,6 +14,7 @@ export type Position = { readonly axe: Axe; readonly index: number };
 export function demarrerSession(maintenant: Date = new Date()): Session {
   return {
     schemaVersion: SCHEMA_VERSION,
+    contentVersion: CONTENT_VERSION,
     startedAt: maintenant.toISOString(),
     mode: 'full',
     answers: {},

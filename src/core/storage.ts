@@ -1,4 +1,4 @@
-import { SCHEMA_VERSION } from './content-check.ts';
+import { CONTENT_VERSION, SCHEMA_VERSION } from './content-check.ts';
 import { TOUS_LES_AXES } from './axes.ts';
 import type { Choix, Resultat, Session } from './types.ts';
 
@@ -128,6 +128,12 @@ export function creerStockage(brut: StockageBrut | null): Stockage {
 export function adopterSession(donnees: unknown): Session | null {
   if (!estObjet(donnees)) return null;
   if (donnees['schemaVersion'] !== SCHEMA_VERSION) return null;
+
+  // Session commencée sur un autre questionnaire : ses réponses portent des
+  // identifiants qui existent toujours, mais qui ne désignent plus les mêmes
+  // questions. La reprendre rendrait un profil faux que rien ne signalerait.
+  if (donnees['contentVersion'] !== CONTENT_VERSION) return null;
+
   if (donnees['mode'] !== 'full') return null;
   if (typeof donnees['startedAt'] !== 'string') return null;
 
@@ -145,6 +151,7 @@ export function adopterSession(donnees: unknown): Session | null {
 
   return {
     schemaVersion: SCHEMA_VERSION,
+    contentVersion: CONTENT_VERSION,
     startedAt: donnees['startedAt'],
     mode: 'full',
     answers: propres,

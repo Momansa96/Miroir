@@ -9,13 +9,13 @@
     {
       "id": "self-01",
       "a": {
-        "text": "Bouchon self-01 — pole haut (selfCriticism)",
+        "text": "Une erreur de la journée, tu te la repasses encore le soir dans ta tête.",
         "weights": {
           "selfCriticism": 1
         }
       },
       "b": {
-        "text": "Bouchon self-01 — pole bas (selfCriticism)",
+        "text": "Une erreur de la journée, tu la corriges et tu passes à autre chose.",
         "weights": {
           "selfCriticism": 0
         }
@@ -24,43 +24,43 @@
     {
       "id": "self-02",
       "a": {
-        "text": "Bouchon self-02 — pole haut (agency)",
+        "text": "Après un échec, tu te dis que ce n’était pas pour toi.",
         "weights": {
-          "agency": 1
+          "agency": 0
         }
       },
       "b": {
-        "text": "Bouchon self-02 — pole bas (agency)",
+        "text": "Après un échec, tu cherches ce que tu peux changer, et tu retentes.",
         "weights": {
-          "agency": 0
+          "agency": 1
         }
       }
     },
     {
       "id": "self-03",
       "a": {
-        "text": "Bouchon self-03 — pole haut (selfCriticism)",
+        "text": "Quand tu rates quelque chose, tu te parles comme tu parlerais à un ami.",
         "weights": {
-          "selfCriticism": 1
+          "selfCriticism": 0
         }
       },
       "b": {
-        "text": "Bouchon self-03 — pole bas (selfCriticism)",
+        "text": "Quand tu rates quelque chose, la voix qui te parle dans la tête est dure.",
         "weights": {
-          "selfCriticism": 0
+          "selfCriticism": 1
         }
       }
     },
     {
       "id": "self-04",
       "a": {
-        "text": "Bouchon self-04 — pole haut (agency)",
+        "text": "Ce que tu décides en début de mois, tu t’y tiens jusqu’à la fin.",
         "weights": {
           "agency": 1
         }
       },
       "b": {
-        "text": "Bouchon self-04 — pole bas (agency)",
+        "text": "Ce que tu décides en début de mois s’éteint tout seul en cours de route.",
         "weights": {
           "agency": 0
         }
@@ -69,13 +69,13 @@
     {
       "id": "self-05",
       "a": {
-        "text": "Bouchon self-05 — pole haut (selfCriticism)",
+        "text": "Un compliment, tu cherches d’abord ce qui cloche derrière.",
         "weights": {
           "selfCriticism": 1
         }
       },
       "b": {
-        "text": "Bouchon self-05 — pole bas (selfCriticism)",
+        "text": "Un compliment, tu le prends simplement.",
         "weights": {
           "selfCriticism": 0
         }
@@ -84,43 +84,43 @@
     {
       "id": "self-06",
       "a": {
-        "text": "Bouchon self-06 — pole haut (agency)",
+        "text": "Ce qui t’arrive dépend d’abord de la chance et des gens autour de toi.",
         "weights": {
-          "agency": 1
+          "agency": 0
         }
       },
       "b": {
-        "text": "Bouchon self-06 — pole bas (agency)",
+        "text": "Ce qui t’arrive dépend d’abord de ce que tu fais.",
         "weights": {
-          "agency": 0
+          "agency": 1
         }
       }
     },
     {
       "id": "self-07",
       "a": {
-        "text": "Bouchon self-07 — pole haut (selfCriticism)",
+        "text": "Ce que font ceux de ton âge ne te sert pas de mesure.",
         "weights": {
-          "selfCriticism": 1
+          "selfCriticism": 0
         }
       },
       "b": {
-        "text": "Bouchon self-07 — pole bas (selfCriticism)",
+        "text": "Tu te compares à ceux de ton âge, et tu te trouves en retard.",
         "weights": {
-          "selfCriticism": 0
+          "selfCriticism": 1
         }
       }
     },
     {
       "id": "self-08",
       "a": {
-        "text": "Bouchon self-08 — pole haut (agency)",
+        "text": "Quand une situation te pèse, tu fais quelque chose, même une petite chose.",
         "weights": {
           "agency": 1
         }
       },
       "b": {
-        "text": "Bouchon self-08 — pole bas (agency)",
+        "text": "Quand une situation te pèse, tu attends que ça passe.",
         "weights": {
           "agency": 0
         }
@@ -129,13 +129,13 @@
     {
       "id": "self-09",
       "a": {
-        "text": "Bouchon self-09 — pole haut (selfCriticism)",
+        "text": "Ce que tu fais n’est jamais tout à fait assez bien à tes yeux.",
         "weights": {
           "selfCriticism": 1
         }
       },
       "b": {
-        "text": "Bouchon self-09 — pole bas (selfCriticism)",
+        "text": "Quand tu as fait de ton mieux, ça te suffit.",
         "weights": {
           "selfCriticism": 0
         }
@@ -144,15 +144,15 @@
     {
       "id": "self-10",
       "a": {
-        "text": "Bouchon self-10 — pole haut (agency)",
+        "text": "Un projet qui demande des mois, tu sais d’avance que tu ne le finiras pas.",
         "weights": {
-          "agency": 1
+          "agency": 0
         }
       },
       "b": {
-        "text": "Bouchon self-10 — pole bas (agency)",
+        "text": "Un projet qui demande des mois ne te fait pas peur : tu avances par étapes.",
         "weights": {
-          "agency": 0
+          "agency": 1
         }
       }
     }
