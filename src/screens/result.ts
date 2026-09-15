@@ -8,6 +8,8 @@ import { positionCourante, sessionCompatible } from '../core/state.ts';
 import { stockage } from '../core/storage.ts';
 import type { Axe, ContenuAxe, Resultat, ScoresAxe } from '../core/types.ts';
 import { naviguer, type Ecran } from '../router.ts';
+import { dessinerCarte } from '../share/card.ts';
+import { nomDeFichier, partagerLaCarte } from '../share/partager.ts';
 import { bouton, paragraphe } from '../ui/components.ts';
 
 /*
@@ -166,6 +168,10 @@ function afficher(conteneur: HTMLElement, synthese: Synthese): void {
   // 5. Option de suivi.
   conteneur.append(paragraphe(synthese.suivi, 'suivi'));
 
+  // Après le conseil et pas avant (FRONT.md §3.6) : le partage est une
+  // conséquence de la valeur, pas l'objectif.
+  conteneur.append(blocDePartage(synthese));
+
   const recommencer = bouton('Refaire le test', { principal: true });
   recommencer.addEventListener('click', () => {
     stockage().effacerSession();
@@ -198,4 +204,47 @@ function afficherLEchec(conteneur: HTMLElement): void {
     ),
     reprendre,
   );
+}
+
+/**
+ * La carte porte le titre et la phrase de liaison, jamais le conseil
+ * (PROJET.md §7). Le dessin n'est lancé qu'au clic : un Canvas de 1080 x 1920
+ * préparé pour tout le monde ferait payer à chacun ce que peu utilisent.
+ */
+function blocDePartage(synthese: Synthese): HTMLElement {
+  const bloc = document.createElement('section');
+  bloc.className = 'partage';
+
+  const partager = bouton('Partager ma carte');
+  const etat = paragraphe('', 'note');
+
+  partager.addEventListener('click', () => {
+    partager.disabled = true;
+    etat.textContent = 'Préparation de la carte…';
+
+    void (async () => {
+      try {
+        const image = await dessinerCarte({
+          titre: synthese.titre,
+          phraseCle: synthese.liaison,
+          adresse: location.host,
+        });
+
+        const fichier = new File([image], nomDeFichier(synthese.titre), { type: 'image/png' });
+        const issue = await partagerLaCarte(fichier, synthese.titre);
+
+        etat.textContent =
+          issue === 'telecharge' ? 'Carte enregistrée dans tes téléchargements.' : '';
+      } catch (erreur) {
+        // Rien n'est confirmé à l'utilisateur tant que rien n'est produit.
+        console.error('[miroir] carte de partage impossible', erreur);
+        etat.textContent = 'La carte n’a pas pu être produite. Le reste de ton résultat est intact.';
+      } finally {
+        partager.disabled = false;
+      }
+    })();
+  });
+
+  bloc.append(partager, etat);
+  return bloc;
 }

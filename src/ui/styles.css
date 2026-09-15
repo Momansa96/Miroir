@@ -197,3 +197,18 @@ p {
 .suivi {
   margin: 0 0 1.5rem;
 }
+
+/* Carte de partage (L4) */
+.partage {
+  margin: 0 0 1.5rem;
+}
+
+.partage .note {
+  margin: 0.25rem 0 0;
+  min-height: 1.2rem; /* La place du message est réservée : la page ne saute pas quand il arrive. */
+}
+
+.bouton[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}

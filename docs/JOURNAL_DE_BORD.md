@@ -43,6 +43,7 @@ ailleurs.
 | 2026-09-15 | Écran de choix du parcours reporté avec L6 | `FRONT.md` §3.2 |
 | 2026-09-15 | Logo : goutte à trois facettes, servie depuis `public/` | Commit `fc55b11` |
 | 2026-09-15 | Règle de tension et texte du conseil dans le même objet JSON | `BACK.md` §2.2 |
+| 2026-09-15 | Carte de partage : titre + phrase de liaison, pas de texte dédié | `FRONT.md` §8 |
 
 ---
 
@@ -417,4 +418,58 @@ ailleurs.
   n'a pas répondu de la journée.
 - **L4 (carte de partage) et L5 (PWA)** restent à faire, dans cet ordre de
   sacrifice si jeudi déborde.
+
+## 2026-09-15 (suite) — Lot L4, la carte de partage
+
+### Fait
+
+- `share/card.ts` (rendu Canvas 1080 x 1920) et `share/partager.ts` (partage
+  natif, repli téléchargement), branchés sur la page de résultat **après** le
+  conseil, comme le veut `FRONT.md` §3.6.
+- Douze tests de plus, 70 au total. Vérifiés en échec : découpage des lignes
+  cassé exprès, distinction de l'abandon de partage retirée exprès.
+
+### Tranché
+
+- **La carte porte le titre et la phrase de liaison**, pas une phrase-clé écrite
+  pour elle. Une entrée `share` par couple aurait ajouté seize textes à écrire
+  dans une semaine où l'écriture est déjà le chemin critique, et la phrase de
+  liaison est précisément la phrase de synthèse évocatrice qu'il fallait. Le jour
+  où elle se révèle trop longue en vignette, on ajoute le champ — le moteur ne
+  changera pas.
+- **Jamais le conseil sur la carte** (`PROJET.md` §7) : c'est ce qui garde le
+  sentiment que l'outil est pour soi et pas pour l'affichage.
+- **Le dessin n'est lancé qu'au clic.** Préparer un Canvas de 1080 x 1920 pour
+  tout le monde ferait payer à chacun ce dont peu se servent, sur des téléphones
+  d'entrée de gamme.
+- **`canShare({ files })` tranche, pas la présence de `navigator.share`.**
+  Plusieurs navigateurs exposent `share` sans savoir joindre un fichier :
+  s'arrêter à l'existence de la fonction produirait un partage qui échoue au
+  moment où l'utilisateur y croit.
+- **Fermer la feuille de partage n'est pas une panne** : un `AbortError` ne
+  déclenche pas de téléchargement que l'utilisateur n'a pas demandé. Testé — et
+  le test tombe si la distinction disparaît.
+- **La fonction de téléchargement est injectable**, pour que le repli se teste
+  comme le chemin nominal. C'est ce que verront tous les navigateurs de bureau ;
+  ce n'est pas un cas rare.
+- **Un mot plus long que la ligne déborde plutôt que d'être coupé** : un mot
+  coupé au milieu d'une syllabe est illisible en vignette, un débordement se voit
+  et se corrige à la rédaction.
+- **`document.fonts.ready` est attendu avant de dessiner.** Un Canvas qui dessine
+  avec une police pas encore chargée rend un texte au mauvais gabarit, sans
+  aucune erreur visible.
+- **L'adresse écrite en bas de carte vient de `location.host`**, pas d'une
+  constante : le jour où un nom de domaine remplace l'URL Vercel, la carte suit
+  sans qu'on y pense.
+
+### Ouvert
+
+- **La carte n'a jamais été regardée.** Ni rendu, ni vignette, ni arrivée dans
+  une vraie discussion WhatsApp — le critère « fini » de L4 dans le plan. C'est
+  précisément le lot où le contrôle à l'œil est irremplaçable : un Canvas peut
+  être juste en logique et illisible à l'écran. À faire dès que l'extension du
+  navigateur répond, et de toute façon sur téléphone réel au lot L7.
+- **Les textes sont toujours des bouchons**, carte comprise : elle affiche
+  aujourd'hui « Bouchon — titre du profil… ».
+- **L5 (PWA)** reste le dernier lot avant la finition.
 

@@ -143,6 +143,7 @@ src/
     __tests__/         tests de scoring, de contenu et de stockage
   share/
     card.ts            rendu Canvas de la carte
+    partager.ts        partage natif et repli téléchargement
   content/
     questions.money.json
     questions.social.json
