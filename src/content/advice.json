@@ -8,7 +8,7 @@
         "money": "dodger",
         "self": "judge"
       },
-      "advice": "Bouchon — conseil de la tension « depense-emotionnelle-sous-critique » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Cette semaine, ouvre ton application de mobile money une fois par jour, à heure fixe, cinq minutes, sans rien décider ensuite. Le but n’est pas de dépenser moins, il est de supporter de voir. C’est le regard qui manque, pas la volonté."
     },
     {
       "id": "rang-tenu-sous-pression",
@@ -17,7 +17,7 @@
         "money": "spender",
         "self": "driver"
       },
-      "advice": "Bouchon — conseil de la tension « rang-tenu-sous-pression » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Choisis une sortie ou une contribution de cette semaine et fixe le montant à l’avance, avant qu’on te demande quoi que ce soit. Écris-le quelque part. Une limite posée seul coûte dix fois moins qu’une limite tenue devant les gens."
     },
     {
       "id": "esquive-sur-tous-les-tableaux",
@@ -26,7 +26,7 @@
         "money": "dodger",
         "social": "torn"
       },
-      "advice": "Bouchon — conseil de la tension « esquive-sur-tous-les-tableaux » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Prends une seule chose que tu évites depuis plus d’un mois, la plus petite, et règle-la aujourd’hui en moins de dix minutes. Une facture, un message. L’objectif est de sentir qu’une chose évitée peut mourir vite."
     },
     {
       "id": "garde-tout-ne-demande-rien",
@@ -35,7 +35,7 @@
         "money": "guardian",
         "social": "distant"
       },
-      "advice": "Bouchon — conseil de la tension « garde-tout-ne-demande-rien » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Demande un vrai service à un proche cette semaine, même un que tu pourrais rendre toi-même. Demander n’est pas s’endetter, et c’est la seule façon de vérifier que les gens autour de toi attendent qu’on les sollicite."
     },
     {
       "id": "donner-pour-ne-pas-perdre",
@@ -44,7 +44,7 @@
         "money": "spender",
         "social": "clingy"
       },
-      "advice": "Bouchon — conseil de la tension « donner-pour-ne-pas-perdre » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "À la prochaine demande d’argent d’un proche, réponds que tu donnes ta réponse demain. Vingt-quatre heures, pas plus. Un lien qui tient après ce délai ne tenait pas à l’argent, et tu as besoin de le constater une fois."
     },
     {
       "id": "epargne-anxieuse-et-juge",
@@ -53,7 +53,7 @@
         "money": "guardian",
         "self": "judge"
       },
-      "advice": "Bouchon — conseil de la tension « epargne-anxieuse-et-juge » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Fixe un petit montant que tu t’autorises à dépenser cette semaine pour toi, sans justification, et dépense-le. Note ensuite ce que tu ressens. Tu as besoin d’éprouver que rien ne s’écroule."
     },
     {
       "id": "dire-oui-a-tout",
@@ -62,7 +62,7 @@
         "social": "clingy",
         "self": "judge"
       },
-      "advice": "Bouchon — conseil de la tension « dire-oui-a-tout » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Dis non une fois cette semaine, sur la plus petite occasion possible, et sans expliquer plus d’une phrase. Ce n’est pas le refus qui compte, c’est de voir que la relation survit à une phrase courte."
     },
     {
       "id": "lien-fui-et-juge",
@@ -71,7 +71,7 @@
         "social": "torn",
         "self": "judge"
       },
-      "advice": "Bouchon — conseil de la tension « lien-fui-et-juge » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Quand l’envie de couper court arrivera cette semaine, reste quinze minutes de plus. Pas une heure, quinze minutes, puis pars si tu veux. La fuite vient toujours plus tôt que nécessaire."
     },
     {
       "id": "exigeant-et-detache",
@@ -80,7 +80,7 @@
         "social": "distant",
         "self": "driver"
       },
-      "advice": "Bouchon — conseil de la tension « exigeant-et-detache » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Confie une tâche de ta liste à quelqu’un cette semaine, même si tu la ferais mieux. La qualité perdue est le prix d’une preuve, celle que déléguer ne coûte pas ce que tu crois."
     },
     {
       "id": "avancer-sans-cap",
@@ -89,7 +89,7 @@
         "money": "spender",
         "self": "drifter"
       },
-      "advice": "Bouchon — conseil de la tension « avancer-sans-cap » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Donne un nom et un montant à une chose que tu veux dans six mois, puis mets de côté la première tranche cette semaine, même symbolique. Une dépense n’a aucun rival tant qu’aucun projet n’a de nom."
     },
     {
       "id": "tranquille-mais-immobile",
@@ -98,7 +98,7 @@
         "social": "distant",
         "self": "drifter"
       },
-      "advice": "Bouchon — conseil de la tension « tranquille-mais-immobile » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Choisis une action visible, une seule, avec un jour et une heure, et dis-la à quelqu’un aujourd’hui. Dite à voix haute, une décision cesse de s’éteindre toute seule."
     },
     {
       "id": "pilote-mais-seul",
@@ -107,7 +107,7 @@
         "money": "steady",
         "social": "distant"
       },
-      "advice": "Bouchon — conseil de la tension « pilote-mais-seul » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Parle d’argent une fois cette semaine avec un proche, concrètement, ce que tu prépares ou ce qui t’inquiète. Ce que tu portes seul devient fragile le jour où tu ne peux plus le porter."
     },
     {
       "id": "solide-mais-rigide",
@@ -116,7 +116,7 @@
         "money": "steady",
         "self": "driver"
       },
-      "advice": "Bouchon — conseil de la tension « solide-mais-rigide » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Laisse une soirée de cette semaine sans plan et sans utilité, et tiens-la comme tu tiens tes engagements. Rien à rattraper, rien à optimiser. C’est l’exercice le plus difficile de cette liste pour toi."
     },
     {
       "id": "ancre-et-tiraille",
@@ -125,7 +125,7 @@
         "social": "torn",
         "self": "anchored"
       },
-      "advice": "Bouchon — conseil de la tension « ancre-et-tiraille » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Dis à un proche, cette semaine, une chose vraie que tu gardes d’habitude pour toi. Une phrase suffit. Tu as l’appui intérieur qu’il faut pour supporter ce que ça ouvrira."
     },
     {
       "id": "ancre-mais-esquive",
@@ -134,13 +134,13 @@
         "money": "dodger",
         "self": "anchored"
       },
-      "advice": "Bouchon — conseil de la tension « ancre-mais-esquive » : une action précise, applicable cette semaine, pas un principe général."
+      "advice": "Bloque trente minutes cette semaine et note sur une seule feuille tout ce que tu dois et tout ce que tu as. Tu te parles déjà bien, il ne te manque que le chiffre."
     }
   ],
   "fallback": {
-    "steady": "Bouchon — conseil de repli pour la posture d’argent « steady » : une action précise, applicable cette semaine.",
-    "guardian": "Bouchon — conseil de repli pour la posture d’argent « guardian » : une action précise, applicable cette semaine.",
-    "spender": "Bouchon — conseil de repli pour la posture d’argent « spender » : une action précise, applicable cette semaine.",
-    "dodger": "Bouchon — conseil de repli pour la posture d’argent « dodger » : une action précise, applicable cette semaine."
+    "steady": "Cette semaine, écris ce à quoi tu veux que ton argent serve dans un an. Tu tiens déjà tes comptes, ce qui te manque n’est pas la discipline mais une direction que tu aies choisie.",
+    "guardian": "Choisis une petite somme et dépense-la cette semaine pour quelque chose qui te fait du bien, sans justification. Garder protège, mais garder sans jamais poser à quoi ça sert use plus que ça ne rassure.",
+    "spender": "Avant la prochaine dépense supérieure à ce que tu gagnes en une journée, attends vingt-quatre heures. Une seule fois cette semaine suffira à te montrer combien d’envies ne survivent pas à la nuit.",
+    "dodger": "Ouvre tes comptes une fois cette semaine, cinq minutes, sans rien décider ensuite. Il ne s’agit pas de corriger quoi que ce soit, il s’agit de supporter de regarder."
   }
 }

@@ -51,6 +51,7 @@ ailleurs.
 | 2026-09-15 | Palette tirée du logo, une couleur par axe | `FRONT.md` §2 |
 | 2026-09-15 | Budget 3G relevé à 250 ko, animations prioritaires | `FRONT.md` §10 |
 | 2026-09-15 | Plus de deux-points dans les textes lus par l'utilisateur | — |
+| 2026-09-15 | Les 77 textes sont écrits ; le style est tenu par le build | `BACK.md` §6 |
 
 ---
 
@@ -734,4 +735,48 @@ Coût : le premier écran passe de 9,6 à 10,0 ko compressés, sur 100 ko de bud
 - **À regarder sur ton téléphone** : l'écran de question et la synthèse, les deux
   seuls que tu n'aies pas encore vus, et ceux où les animations comptent le plus.
 - **47 textes restent à écrire.**
+
+## 2026-09-15 (nuit) — Les 47 derniers textes
+
+### Fait
+
+- Les 47 textes restants sont écrits : 12 facettes, 16 titres et phrases de
+  liaison, 15 conseils de tension, 4 conseils de repli. Avec les 30 questions,
+  les **77 blocs du plan sont rédigés** et il ne reste plus un seul bouchon dans
+  le dépôt.
+- Deux règles de style passent du souvenir au build : **aucun deux-points** et
+  **aucun texte bouchon** dans ce que lit l'utilisateur, questions comprises.
+  Vérifiées en échec, un deux-points glissé dans une facette et un bouchon remis
+  dans un repli font tomber la livraison.
+- 88 tests passants. Premier écran à 11,0 ko compressés.
+
+### Tranché
+
+- **Les titres nomment un mécanisme, pas une qualité.** « L'esquiveur épuisé »,
+  « Le gardien qui se juge », « Le pilote sans cap ». Un titre flatteur se
+  partage mieux et ne sert à rien ; le produit se définit contre l'étiquette qui
+  fait plaisir (`PROJET.md` §2).
+- **Chaque facette dit le coût et la ressource**, dans cet ordre ou dans l'autre,
+  jamais seulement le défaut. Une facette qui n'accuse que ferait fermer la page
+  avant le conseil, qui est le seul bloc qui compte.
+- **Chaque conseil tient en une action de cette semaine, avec sa durée ou son
+  montant**, et dit pourquoi cette action-là. « Ouvre ton application cinq
+  minutes par jour, sans rien décider » plutôt que « surveille tes dépenses ».
+  C'est la promesse du produit, et c'est le seul endroit où elle se tient.
+- **Les phrases de liaison ne nomment jamais l'axe social**, puisqu'elles sont
+  indexées sur le couple introspection et argent (`BACK.md` §4.3). Elles disent
+  le mécanisme commun, et la facette sociale, elle, colore le reste.
+- **Le suivi dit aussi ce qui n'a pas bougé.** Un outil de suivi qui ne promet
+  que du progrès ment une fois sur deux.
+
+### Ouvert
+
+- **Relecture terrain, la tienne.** J'ai écrit à partir du cadrage — grand
+  public béninois, situations concrètes, mobile money, cérémonie, prêt à un
+  proche. La justesse du mot et ce qui se dit ou ne se dit pas sur l'argent
+  relèvent de ta connaissance, pas de la mienne. Les conseils sont le bloc à
+  relire en premier, c'est celui qui engage le produit.
+- **Ni la synthèse ni l'écran de question n'ont été vus sur un téléphone.**
+- Restent au plan : la relecture de bout en bout du vendredi matin, et la mesure
+  d'un premier affichage réel.
 

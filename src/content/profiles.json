@@ -2,89 +2,89 @@
   "schemaVersion": 1,
   "facets": {
     "money": {
-      "steady": "Bouchon — facette money / steady : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
-      "guardian": "Bouchon — facette money / guardian : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
-      "spender": "Bouchon — facette money / spender : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
-      "dodger": "Bouchon — facette money / dodger : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… »."
+      "steady": "Tu regardes tes comptes sans que ça te coûte, et tu décides avant de dépenser plutôt qu’après. Ce n’est pas de la froideur, c’est précisément ce qui te permet de dire oui à un proche sans te mettre en danger.",
+      "guardian": "Tu gardes, tu tiens, tu ne touches pas. L’argent mis de côté te surveille autant qu’il te rassure, et tu remets à plus tard ce qui te ferait du bien aujourd’hui, en te disant qu’il sera toujours temps.",
+      "spender": "Quand il faut être là, tu es là, et ça se voit dans ce que tu donnes. Le revers, c’est que ton budget suit le regard des autres plus qu’il ne suit tes propres priorités.",
+      "dodger": "Regarder tes comptes te coûte, alors tu ne regardes pas, et tu compenses par des dépenses qui font du bien sur le moment. Ce n’est pas un manque de sérieux, c’est une façon de tenir l’angoisse à distance."
     },
     "social": {
-      "secure": "Bouchon — facette social / secure : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
-      "clingy": "Bouchon — facette social / clingy : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
-      "distant": "Bouchon — facette social / distant : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
-      "torn": "Bouchon — facette social / torn : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… »."
+      "secure": "Tu demandes quand tu as besoin, tu dis quand ça ne va pas, et le lien tient sans que tu aies à le vérifier. C’est plus rare que tu ne crois, et c’est une ressource que tu sous-estimes.",
+      "clingy": "Tu sens vite le froid chez l’autre, et tu fais beaucoup pour le réchauffer, quitte à céder sur ce qui compte pour toi. Ce que tu appelles souplesse, ton entourage le lit parfois comme une absence d’avis.",
+      "distant": "Tu règles tes affaires seul, tu déranges peu, et on te trouve solide. Le prix, c’est que les gens autour de toi finissent par ne plus proposer leur aide, et tu prends ça pour une confirmation.",
+      "torn": "Tu veux la proximité et tu la fuis dans le même mouvement. Tu t’approches, quelque chose se serre, tu prends de la distance, puis le vide te pèse. Ce n’est pas de l’inconstance, c’est un conflit qui n’a pas encore été tranché."
     },
     "self": {
-      "anchored": "Bouchon — facette self / anchored : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
-      "driver": "Bouchon — facette self / driver : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
-      "drifter": "Bouchon — facette self / drifter : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
-      "judge": "Bouchon — facette self / judge : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… »."
+      "anchored": "Quand tu rates, tu ne t’écroules pas et tu ne fais pas semblant que ce n’est rien. Tu constates, tu corriges, tu repars. Ce calme-là est ton vrai capital, plus que ce que tu sais faire.",
+      "driver": "Tu avances, beaucoup, et tu avances à la pression. Ce qui te fait tenir est aussi ce qui t’use, parce que la barre remonte chaque fois que tu l’atteins.",
+      "drifter": "Tu ne te tapes pas dessus, et c’est précieux. Mais rien ne te tire non plus vers l’avant, et les décisions de début de mois s’éteignent d’elles-mêmes sans que personne, toi compris, ne s’en aperçoive.",
+      "judge": "La voix qui commente dans ta tête est un juge, et le verdict tombe souvent avant que tu aies essayé. Tu ne manques pas de volonté, tu manques d’un allié intérieur."
     }
   },
   "titles": {
     "anchored+steady": {
-      "title": "Bouchon — titre du profil (anchored + steady)",
-      "link": "Bouchon — phrase de liaison (anchored + steady) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "L’assise tranquille",
+      "link": "Ton calme intérieur et tes comptes tenus se nourrissent l’un l’autre, et ça se sent dans ta façon d’être avec les gens. Tu n’as pas à choisir entre être solide et être disponible."
     },
     "anchored+guardian": {
-      "title": "Bouchon — titre du profil (anchored + guardian)",
-      "link": "Bouchon — phrase de liaison (anchored + guardian) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le veilleur posé",
+      "link": "Tu te parles bien à toi-même, mais ton argent, lui, reste gardé comme s’il pouvait manquer demain. Cette prudence ne vient pas de ta tête, elle vient d’une peur plus ancienne, et elle déteint sur ce que tu oses demander aux autres."
     },
     "anchored+spender": {
-      "title": "Bouchon — titre du profil (anchored + spender)",
-      "link": "Bouchon — phrase de liaison (anchored + spender) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le généreux lucide",
+      "link": "Tu donnes facilement et tu ne t’en veux pas, ce qui est rare. Le risque n’est pas la culpabilité, il est que ta générosité serve à tenir un rôle auprès des autres plus qu’à te faire plaisir."
     },
     "anchored+dodger": {
-      "title": "Bouchon — titre du profil (anchored + dodger)",
-      "link": "Bouchon — phrase de liaison (anchored + dodger) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le calme aux comptes fermés",
+      "link": "Tu as l’appui intérieur qui manque à beaucoup, et pourtant tes comptes restent une porte que tu n’ouvres pas. Ce que tu supportes de regarder en toi, tu ne le supportes pas encore en chiffres."
     },
     "driver+steady": {
-      "title": "Bouchon — titre du profil (driver + steady)",
-      "link": "Bouchon — phrase de liaison (driver + steady) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le bâtisseur exigeant",
+      "link": "Tu tiens tes comptes comme tu te tiens toi-même, à la barre haute. C’est efficace, et c’est fatigant, et les gens autour de toi mesurent souvent leur place à cette exigence."
     },
     "driver+guardian": {
-      "title": "Bouchon — titre du profil (driver + guardian)",
-      "link": "Bouchon — phrase de liaison (driver + guardian) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le stratège sous tension",
+      "link": "Tu exiges beaucoup de toi et tu gardes beaucoup pour toi, comme si relâcher l’un ou l’autre faisait tout tomber. Cette double garde te protège d’un danger qui, la plupart du temps, n’est plus là."
     },
     "driver+spender": {
-      "title": "Bouchon — titre du profil (driver + spender)",
-      "link": "Bouchon — phrase de liaison (driver + spender) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le tenant du rang",
+      "link": "Tu te pousses à avancer et tu dépenses pour tenir le rang que cet effort t’a donné. Les deux se tirent, et ce sont tes proches qui voient la facture avant toi."
     },
     "driver+dodger": {
-      "title": "Bouchon — titre du profil (driver + dodger)",
-      "link": "Bouchon — phrase de liaison (driver + dodger) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le fonceur aux yeux fermés",
+      "link": "Tu avances fort et tu ne regardes pas ce que ça coûte, parce que regarder ralentirait. Ce que tu prends pour de l’élan est parfois une façon de ne pas t’arrêter devant les chiffres."
     },
     "drifter+steady": {
-      "title": "Bouchon — titre du profil (drifter + steady)",
-      "link": "Bouchon — phrase de liaison (drifter + steady) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le pilote sans cap",
+      "link": "Tes comptes sont en ordre et ta vie intérieure est paisible, mais rien ne tire vers l’avant. Il ne te manque pas de la discipline, il te manque une direction que tu aies choisie toi-même."
     },
     "drifter+guardian": {
-      "title": "Bouchon — titre du profil (drifter + guardian)",
-      "link": "Bouchon — phrase de liaison (drifter + guardian) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le gardien sans projet",
+      "link": "Tu gardes sans savoir pour quoi, et tu te laisses vivre sans t’en vouloir. L’argent s’accumule, les années aussi, et personne ne te dira quand commencer."
     },
     "drifter+spender": {
-      "title": "Bouchon — titre du profil (drifter + spender)",
-      "link": "Bouchon — phrase de liaison (drifter + spender) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le généreux au fil de l’eau",
+      "link": "Tu donnes au gré des occasions, sans plan et sans regret, et les gens t’aiment pour ça. Le jour où quelque chose te tiendra vraiment à cœur, tu découvriras que rien n’a été mis de côté pour."
     },
     "drifter+dodger": {
-      "title": "Bouchon — titre du profil (drifter + dodger)",
-      "link": "Bouchon — phrase de liaison (drifter + dodger) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le passager de ses mois",
+      "link": "Les mois passent, tu ne regardes ni tes comptes ni la direction, et tu ne t’en veux pas. C’est confortable, et c’est exactement ce qui rend difficile de commencer quoi que ce soit."
     },
     "judge+steady": {
-      "title": "Bouchon — titre du profil (judge + steady)",
-      "link": "Bouchon — phrase de liaison (judge + steady) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le comptable sévère",
+      "link": "Tu gères bien, et ça ne te suffit jamais. La rigueur qui protège ton argent se retourne contre toi dès qu’il s’agit de juger ce que tu vaux, et tes proches le sentent avant toi."
     },
     "judge+guardian": {
-      "title": "Bouchon — titre du profil (judge + guardian)",
-      "link": "Bouchon — phrase de liaison (judge + guardian) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le gardien qui se juge",
+      "link": "Tu gardes par peur et tu t’en veux de la même peur. Chaque franc mis de côté rassure une part de toi et donne des arguments à celle qui te reproche de ne pas vivre."
     },
     "judge+spender": {
-      "title": "Bouchon — titre du profil (judge + spender)",
-      "link": "Bouchon — phrase de liaison (judge + spender) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "Le donneur qui s’en veut",
+      "link": "Tu donnes sur le moment et tu te le reproches ensuite, ce qui te laisse le coût sans le plaisir. Ce n’est pas ta générosité le problème, c’est le tribunal qui se réunit après."
     },
     "judge+dodger": {
-      "title": "Bouchon — titre du profil (judge + dodger)",
-      "link": "Bouchon — phrase de liaison (judge + dodger) : ce qui relie les trois axes entre eux, en une phrase."
+      "title": "L’esquiveur épuisé",
+      "link": "Tu évites de regarder et tu te condamnes d’éviter, ce qui coûte deux fois. La dépense calme la voix quelques heures, la voix revient plus forte, et le cycle se referme sur lui-même."
     }
   },
-  "followUp": "Refais le test le {date} : un mois d’écart suffit pour voir ce qui a bougé."
+  "followUp": "Refais le test le {date}. Un mois d’écart suffit pour voir ce qui a bougé, et ce qui n’a pas bougé."
 }

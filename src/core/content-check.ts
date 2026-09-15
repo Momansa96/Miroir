@@ -27,6 +27,29 @@ export const SCHEMA_VERSION = 1;
  */
 export const CONTENT_VERSION = 3;
 
+/**
+ * Deux règles qui valent pour tout texte lu par l'utilisateur.
+ *
+ * Le deux-points est proscrit depuis la relecture du 2026-09-15 au soir. Il
+ * annonce une liste ou une explication, et fait lire une interface comme une
+ * notice ; la règle est tenue par le build parce qu'une règle de style qu'on se
+ * rappelle ne survit pas à la troisième relecture.
+ *
+ * Le mot « bouchon » signale un texte de remplissage oublié. Tous les textes
+ * sont écrits depuis le 2026-09-15, donc un bouchon qui revient est une
+ * régression, pas un travail en cours.
+ */
+function verifierTexte(situe: string, texte: string | undefined): string[] {
+  if (!texte?.trim()) return [`${situe} est vide`];
+
+  const anomalies: string[] = [];
+
+  if (texte.includes(':')) anomalies.push(`${situe} contient un deux-points`);
+  if (/bouchon/i.test(texte)) anomalies.push(`${situe} est resté un texte bouchon`);
+
+  return anomalies;
+}
+
 /** Rend la liste des anomalies ; vide veut dire contenu conforme. */
 export function verifierContenuAxe(axe: Axe, donnees: unknown): string[] {
   const anomalies: string[] = [];
@@ -80,9 +103,10 @@ export function verifierContenuAxe(axe: Axe, donnees: unknown): string[] {
       continue;
     }
 
-    if (!question?.a?.text?.trim() || !question?.b?.text?.trim()) {
-      anomalies.push(`${axe} : ${situe} a une proposition sans texte`);
-    }
+    anomalies.push(
+      ...verifierTexte(`${axe} / ${situe} proposition A`, question?.a?.text),
+      ...verifierTexte(`${axe} / ${situe} proposition B`, question?.b?.text),
+    );
 
     const dimensionsA = Object.keys(question?.a?.weights ?? {});
     const dimensionsB = Object.keys(question?.b?.weights ?? {});
@@ -148,9 +172,10 @@ export function verifierProfils(donnees: unknown): string[] {
     for (const posture of posturesDe(axe)) {
       // Toute posture atteignable par le scoring doit avoir sa facette rédigée,
       // sinon un utilisateur tombe sur un trou dans sa propre page.
-      if (!contenu.facets?.[axe]?.[posture]?.trim()) {
-        anomalies.push(`profiles : facette manquante pour ${axe} / ${posture}`);
-      }
+      const facette = contenu.facets?.[axe]?.[posture];
+
+      if (!facette?.trim()) anomalies.push(`profiles : facette manquante pour ${axe} / ${posture}`);
+      else anomalies.push(...verifierTexte(`profiles / facette ${axe} ${posture}`, facette));
     }
   }
 
@@ -158,7 +183,10 @@ export function verifierProfils(donnees: unknown): string[] {
     const entree = contenu.titles?.[couple];
 
     if (!entree?.title?.trim()) anomalies.push(`profiles : titre manquant pour ${couple}`);
+    else anomalies.push(...verifierTexte(`profiles / titre ${couple}`, entree.title));
+
     if (!entree?.link?.trim()) anomalies.push(`profiles : phrase de liaison manquante pour ${couple}`);
+    else anomalies.push(...verifierTexte(`profiles / liaison ${couple}`, entree.link));
   }
 
   for (const couple of Object.keys(contenu.titles ?? {})) {
@@ -169,10 +197,14 @@ export function verifierProfils(donnees: unknown): string[] {
 
   if (!contenu.followUp?.trim()) {
     anomalies.push('profiles : phrase de suivi à un mois manquante');
-  } else if (!contenu.followUp.includes('{date}')) {
+  } else {
+    anomalies.push(...verifierTexte('profiles / suivi', contenu.followUp));
+
     // Sans le jeton, la phrase de suivi ne porte aucune date et l'option de
     // suivi (PROJET.md §6) ne dit plus quand revenir.
-    anomalies.push('profiles : la phrase de suivi ne contient pas le jeton {date}');
+    if (!contenu.followUp.includes('{date}')) {
+      anomalies.push('profiles : la phrase de suivi ne contient pas le jeton {date}');
+    }
   }
 
   return anomalies;
@@ -202,6 +234,7 @@ export function verifierConseils(donnees: unknown): string[] {
 
     if (!tension?.mechanism?.trim()) anomalies.push(`advice : ${situe} ne nomme pas son mécanisme`);
     if (!tension?.advice?.trim()) anomalies.push(`advice : ${situe} n'a pas de conseil`);
+    else anomalies.push(...verifierTexte(`advice / conseil ${situe}`, tension.advice));
 
     const conditions = Object.entries(tension?.when ?? {}) as [string, string][];
 
@@ -223,9 +256,10 @@ export function verifierConseils(donnees: unknown): string[] {
   for (const posture of posturesDe('money')) {
     // Le repli est la garantie qu'aucun chemin n'aboutit à une page sans
     // conseil : c'est le seul principe non négociable du produit.
-    if (!contenu.fallback?.[posture]?.trim()) {
-      anomalies.push(`advice : conseil de repli manquant pour la posture d'argent ${posture}`);
-    }
+    const repli = contenu.fallback?.[posture];
+
+    if (!repli?.trim()) anomalies.push(`advice : conseil de repli manquant pour la posture d'argent ${posture}`);
+    else anomalies.push(...verifierTexte(`advice / repli ${posture}`, repli));
   }
 
   return anomalies;

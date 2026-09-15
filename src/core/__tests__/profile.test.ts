@@ -36,6 +36,35 @@ describe('contenu de la synthèse', () => {
     assert.deepEqual(verifierConseils(CONSEILS), []);
   });
 
+  it('refuse un deux-points dans un texte lu par l’utilisateur', () => {
+    // Règle de style tenue par le contrôle, pas par la mémoire : le deux-points
+    // fait lire une interface comme une notice.
+    const casse = structuredClone(PROFILS) as unknown as { facets: Record<string, Record<string, string>> };
+    (casse.facets.money as Record<string, string>).steady = 'Une phrase avec un deux-points : voilà.';
+
+    assert.match(verifierProfils(casse).join(' | '), /contient un deux-points/);
+  });
+
+  it('refuse le retour d’un texte bouchon', () => {
+    const casse = structuredClone(CONSEILS) as unknown as { fallback: Record<string, string> };
+    casse.fallback.dodger = 'Bouchon — conseil de repli.';
+
+    assert.match(verifierConseils(casse).join(' | '), /est resté un texte bouchon/);
+  });
+
+  it('n’a plus aucun texte bouchon dans les 47 textes de la synthèse', () => {
+    const tous = [
+      ...Object.values(PROFILS.facets).flatMap((postures) => Object.values(postures)),
+      ...Object.values(PROFILS.titles).flatMap((entree) => [entree.title, entree.link]),
+      PROFILS.followUp,
+      ...CONSEILS.tensions.map((tension) => tension.advice),
+      ...Object.values(CONSEILS.fallback),
+    ];
+
+    assert.equal(tous.length, 12 + 32 + 1 + 15 + 4);
+    assert.deepEqual(tous.filter((texte) => /bouchon/i.test(texte)), []);
+  });
+
   it('refuse une facette manquante', () => {
     const casse = structuredClone(PROFILS) as unknown as { facets: Record<string, Record<string, string>> };
     delete casse.facets.money?.dodger;
