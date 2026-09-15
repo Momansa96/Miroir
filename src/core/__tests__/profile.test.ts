@@ -52,7 +52,7 @@ describe('contenu de la synthèse', () => {
     assert.match(verifierConseils(casse).join(' | '), /est resté un texte bouchon/);
   });
 
-  it('n’a plus aucun texte bouchon dans les 47 textes de la synthèse', () => {
+  it('n’a plus aucun texte bouchon dans les 50 textes de la synthèse', () => {
     const tous = [
       ...Object.values(PROFILS.facets).flatMap((postures) => Object.values(postures)),
       ...Object.values(PROFILS.titles).flatMap((entree) => [entree.title, entree.link]),
@@ -61,7 +61,7 @@ describe('contenu de la synthèse', () => {
       ...Object.values(CONSEILS.fallback),
     ];
 
-    assert.equal(tous.length, 12 + 32 + 1 + 15 + 4);
+    assert.equal(tous.length, 12 + 32 + 1 + 18 + 4);
     assert.deepEqual(tous.filter((texte) => /bouchon/i.test(texte)), []);
   });
 
@@ -162,6 +162,33 @@ describe('les 64 combinaisons', () => {
     for (const postures of toutesLesCombinaisons()) {
       assert.ok(conseilPour(postures, inerte).texte.trim(), `conseil vide pour ${JSON.stringify(postures)}`);
     }
+  });
+
+  it('déclenchent chaque tension au moins une fois', () => {
+    // Une tension placée après une règle plus générale ne sort jamais : le
+    // texte est écrit, personne ne le lit, et rien ne le signale. L'ordre du
+    // fichier étant la règle d'évaluation, ce test est le seul garde-fou.
+    const declenchees = new Set(
+      toutesLesCombinaisons()
+        .map((postures) => conseilPour(postures, CONSEILS))
+        .filter((conseil) => conseil.origine === 'tension')
+        .map((conseil) => conseil.cle),
+    );
+
+    const jamais = CONSEILS.tensions.filter((tension) => !declenchees.has(tension.id)).map((t) => t.id);
+
+    assert.deepEqual(jamais, [], `tensions jamais atteintes : ${jamais.join(', ')}`);
+  });
+
+  it('ne laissent aucune posture d’argent guardian tomber sur le repli', () => {
+    // Décision du 2026-09-15 : guardian tombait sur le repli huit fois sur
+    // seize, plus que toute autre posture d'argent.
+    const replis = toutesLesCombinaisons()
+      .filter((postures) => postures.money === 'guardian')
+      .map((postures) => conseilPour(postures, CONSEILS))
+      .filter((conseil) => conseil.origine === 'repli');
+
+    assert.equal(replis.length, 0);
   });
 
   it('couvrent exactement les seize couples de titres', () => {

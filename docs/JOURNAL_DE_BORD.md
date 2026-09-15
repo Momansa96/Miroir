@@ -54,6 +54,7 @@ ailleurs.
 | 2026-09-15 | Les 77 textes sont écrits ; le style est tenu par le build | `BACK.md` §6 |
 | 2026-09-15 | Retour arrière autorisé dans un axe déjà bouclé | `FRONT.md` §3.3 |
 | 2026-09-15 | La carte ne porte que la première phrase de la liaison | `FRONT.md` §8 |
+| 2026-09-15 | Trois tensions de plus, `guardian` ne tombe plus au repli | `BACK.md` §4.3 |
 
 ---
 
@@ -844,4 +845,44 @@ sont complets et cohérents, et les quatre défauts trouvés sont corrigés avec
 leurs tests. Ce qui manque n'est plus technique : la justesse béninoise des
 questions et des conseils, et un passage sur un vrai téléphone — la synthèse et
 l'écran de question n'ont toujours été vus par personne.
+
+## 2026-09-15 (nuit) — Trois tensions pour la posture `guardian`
+
+### Fait
+
+- Trois tensions écrites, la bibliothèque passe de quinze à dix-huit.
+  `garder-alors-que-le-lien-tient` (guardian et secure),
+  `ceder-sur-tout-sauf-sur-largent` (guardian et clingy),
+  `largent-et-les-gens-a-la-meme-distance` (guardian et torn).
+- **La posture d'argent `guardian` ne tombe plus jamais sur le repli**, de huit
+  combinaisons sur seize à zéro. Le repli global passe de 22 sur 64 à 14 sur 64,
+  de 34 % à 22 %.
+- 96 tests passants.
+
+### Tranché
+
+- **Ajoutées à la fin du fichier, pas au milieu.** L'ordre est la règle
+  d'évaluation (`BACK.md` §2.2) ; les insérer plus haut aurait volé des
+  combinaisons à des tensions déjà écrites, qui seraient devenues du texte que
+  personne ne lit. Placées en queue, elles ne prennent que ce qui tombait au
+  repli, et le décompte des quinze premières est inchangé.
+- **Un test garde désormais l'ordre** : chaque tension doit être atteinte au
+  moins une fois sur les 64 combinaisons. Vérifié en échec avec une tension trop
+  générale placée en tête, qui masque trois des suivantes. C'est le défaut que
+  la relecture cherchait et qu'aucun autre contrôle n'attrape.
+- **Les trois mécanismes décrivent la même racine sous trois formes** — garder
+  contre un danger qui n'est plus là. Avec un entourage sûr, la peur ne se
+  vérifie jamais ; avec un entourage qu'on craint de perdre, on cède sur tout
+  sauf sur l'argent, seul endroit où l'on sait dire non ; avec un lien qu'on fuit,
+  l'argent et les gens sont tenus à la même distance, pour la même raison.
+- **Le conseil de repli `guardian` reste écrit**, bien qu'il ne soit plus
+  atteignable aujourd'hui. Il redeviendra le chemin nominal au premier ajout de
+  posture ou de règle, et le principe du §4.3 est qu'aucun chemin ne peut aboutir
+  sans conseil.
+
+### Ouvert
+
+- Il reste 14 combinaisons sur 64 au repli, réparties entre `steady` (6),
+  `spender` (4) et `dodger` (4). C'est tenable — le repli de `steady` est le
+  moins gênant, puisqu'il s'adresse à ceux qui vont déjà bien.
 

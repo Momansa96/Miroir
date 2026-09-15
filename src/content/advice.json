@@ -135,6 +135,33 @@
         "self": "anchored"
       },
       "advice": "Bloque trente minutes cette semaine et note sur une seule feuille tout ce que tu dois et tout ce que tu as. Tu te parles déjà bien, il ne te manque que le chiffre."
+    },
+    {
+      "id": "garder-alors-que-le-lien-tient",
+      "mechanism": "une épargne de peur, alors que l’entourage, lui, est solide",
+      "when": {
+        "money": "guardian",
+        "social": "secure"
+      },
+      "advice": "Cette semaine, dis à un proche de confiance ce que tu gardes de côté et pourquoi tu le gardes. Une personne, une fois. Une peur gardée pour soi ne se vérifie jamais, et celle-là date d’avant les gens qui t’entourent aujourd’hui."
+    },
+    {
+      "id": "ceder-sur-tout-sauf-sur-largent",
+      "mechanism": "on cède sur tout pour garder les gens, et on se rattrape en gardant l’argent",
+      "when": {
+        "money": "guardian",
+        "social": "clingy"
+      },
+      "advice": "Repère cette semaine une fois où tu as dit oui à contrecœur, et note ce que ça t’a coûté en temps ou en argent. Tu sais déjà refuser quand il s’agit de tes économies. La question n’est pas d’apprendre à dire non, elle est de comprendre pourquoi tu n’y arrives que là."
+    },
+    {
+      "id": "largent-et-les-gens-a-la-meme-distance",
+      "mechanism": "tenir l’argent et les proches à la même distance, pour la même raison",
+      "when": {
+        "money": "guardian",
+        "social": "torn"
+      },
+      "advice": "Choisis cette semaine une dépense, même petite, pour quelqu’un que tu tiens à distance, et qui ne soit pas un cadeau d’obligation. Ouvrir la main coûte moins que d’ouvrir la porte, et c’est un premier pas qui ne t’oblige pas à te confier."
     }
   ],
   "fallback": {
