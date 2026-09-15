@@ -19,6 +19,16 @@ import { bouton, paragraphe } from '../ui/components.ts';
   chemin, et un écran de choix à une seule entrée serait un écran de trop.
 */
 export const ecranAccueil: Ecran = (conteneur) => {
+  // Servi depuis public/ plutôt qu'importé : le logo ne change pas avec le code,
+  // il n'a pas besoin d'une empreinte de build, et le navigateur le garde en
+  // cache d'une version à l'autre.
+  const logo = document.createElement('img');
+  logo.className = 'logo';
+  logo.src = '/logo-miroir.jpg';
+  logo.width = 96;
+  logo.height = 96;
+  logo.alt = '';
+
   const titre = document.createElement('h1');
   titre.textContent = 'Ton profil, en trois regards';
 
@@ -27,7 +37,7 @@ export const ecranAccueil: Ecran = (conteneur) => {
     'accroche',
   );
 
-  conteneur.append(titre, promesse);
+  conteneur.append(logo, titre, promesse);
 
   const session = stockage().lireSession();
   const repondues = session ? nombreDeReponsesTotal(session) : 0;

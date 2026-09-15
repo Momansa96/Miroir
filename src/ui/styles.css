@@ -145,3 +145,16 @@ p {
   margin: 0 0 0.25rem;
   font-weight: 600;
 }
+
+/*
+  Le logo est décoratif : le titre dit déjà ce qu'est la page, un texte
+  alternatif le répéterait pour rien à un lecteur d'écran. Dimensions posées en
+  attributs et en CSS, pour que la page ne saute pas quand l'image arrive.
+*/
+.logo {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 0 1rem;
+  border-radius: var(--rayon);
+}
