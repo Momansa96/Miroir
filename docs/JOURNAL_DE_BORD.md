@@ -44,6 +44,7 @@ ailleurs.
 | 2026-09-15 | Logo : goutte à trois facettes, servie depuis `public/` | Commit `fc55b11` |
 | 2026-09-15 | Règle de tension et texte du conseil dans le même objet JSON | `BACK.md` §2.2 |
 | 2026-09-15 | Carte de partage : titre + phrase de liaison, pas de texte dédié | `FRONT.md` §8 |
+| 2026-09-15 | Service worker écrit au build, version calculée sur le contenu | `BACK.md` §7.2 |
 
 ---
 
@@ -472,4 +473,69 @@ ailleurs.
 - **Les textes sont toujours des bouchons**, carte comprise : elle affiche
   aujourd'hui « Bouchon — titre du profil… ».
 - **L5 (PWA)** reste le dernier lot avant la finition.
+
+## 2026-09-15 (suite) — Lot L5, la PWA
+
+### Fait
+
+- `manifest.webmanifest` complet, icônes 192 et 512 (la 512 déclarée aussi
+  `maskable`) tirées du logo, service worker versionné écrit au build, bouton
+  Installer sur la seule page de résultat.
+- Cinq tests de plus, 75 au total. `npm run build` passe.
+- Vérifié par des builds successifs : deux builds identiques donnent la même
+  version de service worker (`miroir-e358d01992ff`), une vraie modification en
+  donne une autre, et le retour en arrière rend la version d'origine.
+
+### Tranché
+
+- **Le service worker est écrit par un greffon de `vite.config.ts`**, jamais à la
+  main : il doit citer le nom exact des fichiers livrés, qui changent d'empreinte
+  à chaque livraison. Un fichier statique dans `public/` aurait listé des noms
+  périmés dès la livraison suivante.
+- **La version du cache est calculée sur la liste des fichiers *et* sur le
+  contenu d'`index.html`.** Seul de tous les fichiers, `index.html` ne porte pas
+  d'empreinte dans son nom : sans lui dans le calcul, une modification de la page
+  laisserait la version inchangée et l'ancienne coquille continuerait d'être
+  servie hors connexion.
+- **Navigation : le réseau d'abord, le cache en repli.** Une correction publiée
+  arrive dès qu'elle existe ; le hors connexion marche quand même. Le reste des
+  fichiers porte une empreinte dans son nom, donc cache d'abord.
+- **Le service worker n'est enregistré qu'en production.** En développement, il
+  servirait du cache là où Vite recharge à chaud — une journée à corriger des
+  bugs déjà corrigés.
+- **Le bouton Installer n'existe que si le navigateur a proposé l'installation**,
+  et il disparaît après usage : l'événement ne se rejoue pas. Sur iOS ou pour une
+  application déjà installée, aucun bouton n'apparaît.
+- **Icône maskable : la 512 telle quelle.** L'image d'origine porte déjà une
+  marge suffisante autour de la goutte pour survivre au rognage circulaire ;
+  fabriquer une variante rembourrée aurait ajouté un fichier à maintenir pour le
+  même rendu.
+
+### Erreur relevée
+
+- Première version du calcul de version : `index.html` était lu **dans le
+  bundle**, où Vite ne l'a pas encore émis au moment où le greffon tourne. Le
+  code lisait donc une chaîne vide, sans rien signaler, et la version ne bougeait
+  pas quand la page changeait. Repéré en modifiant `index.html` exprès pour voir
+  la version changer — elle n'a pas changé. Corrigé en lisant le fichier sur le
+  disque, puis revérifié : la version change, et revient à l'identique quand on
+  annule la modification.
+- Deuxième piège du même genre, évité de justesse : ma première vérification
+  ajoutait un **commentaire** à la CSS, que le minificateur retire — la version
+  ne bougeait pas, et c'était correct. Une vérification qui ne prouve rien
+  ressemble beaucoup à une vérification qui échoue.
+
+### Ouvert
+
+- **Rien de L5 n'a été vérifié dans un navigateur** : ni l'installation
+  effective, ni l'ouverture hors connexion, ni la purge du cache sur un téléphone
+  ayant déjà visité. C'est le critère « fini » du lot, et il demande un vrai
+  appareil. L'extension Chrome répond désormais « non connectée ».
+- **Conséquence à assumer** : un service worker est ce qui rend une correction
+  invisible quand il est mal fait. Celui-ci purge à l'activation et sert la
+  navigation par le réseau d'abord, donc le risque est couvert par construction —
+  mais il n'est pas *constaté*. Si le contrôle sur téléphone ne peut pas avoir
+  lieu avant vendredi, la bonne décision est de retirer l'enregistrement du
+  service worker, pas de le garder sans l'avoir vu tourner.
+- **L'écriture des textes n'a toujours pas commencé.**
 

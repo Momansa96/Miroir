@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { defineConfig, type Plugin } from 'vite';
 import { TOUS_LES_AXES } from './src/core/axes.ts';
@@ -48,6 +49,100 @@ function controleDesContenus(): Plugin {
   };
 }
 
+/*
+  Le service worker est écrit au build, pas à la main : il doit connaître le nom
+  exact des fichiers produits, qui portent une empreinte différente à chaque
+  livraison. Sa version est calculée sur cette liste — deux builds identiques
+  donnent le même service worker, un fichier qui change en donne un nouveau, que
+  le navigateur voit et installe.
+
+  La purge des anciens caches à l'activation n'est pas une option : un service
+  worker qui sert indéfiniment l'ancienne version rend invisible toute correction
+  publiée ensuite, et on ne peut plus rien réparer (BACK.md §7).
+*/
+function serviceWorker(): Plugin {
+  const HORS_BUILD = ['/', '/index.html', '/logo-miroir.jpg', '/manifest.webmanifest', '/icons/icone-192.png', '/icons/icone-512.png'];
+
+  return {
+    name: 'miroir-service-worker',
+    apply: 'build',
+    async generateBundle(_options, bundle) {
+      const produits = Object.keys(bundle)
+        .filter((nom) => nom.endsWith('.js') || nom.endsWith('.css'))
+        .map((nom) => `/${nom}`);
+
+      const fichiers = [...HORS_BUILD, ...produits].sort();
+
+      // Les fichiers produits portent une empreinte dans leur nom, index.html
+      // non : sans son contenu dans le calcul, une modification de la page
+      // elle-même laisserait la version inchangée, et l'ancienne coquille
+      // resterait servie hors connexion. Le fichier est lu sur le disque et non
+      // pris dans le bundle : à ce moment-là, Vite ne l'y a pas encore émis, et
+      // un `bundle['index.html']` absent se lirait comme une chaîne vide sans
+      // que rien ne le signale.
+      const coquille = await readFile(new URL('./index.html', import.meta.url), 'utf-8');
+
+      const version = createHash('sha256')
+        .update([...fichiers, coquille].join('\n'))
+        .digest('hex')
+        .slice(0, 12);
+
+      this.emitFile({ type: 'asset', fileName: 'sw.js', source: sourceDuServiceWorker(version, fichiers) });
+    },
+  };
+}
+
+function sourceDuServiceWorker(version: string, fichiers: string[]): string {
+  return `/* Écrit au build par vite.config.ts — ne pas modifier à la main. */
+const CACHE = 'miroir-${version}';
+const FICHIERS = ${JSON.stringify(fichiers, null, 2)};
+
+self.addEventListener('install', (evenement) => {
+  evenement.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FICHIERS)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (evenement) => {
+  // Purge : tout cache d'une autre version disparaît ici. Sans elle, une
+  // correction publiée n'atteindrait jamais qui est déjà venu.
+  evenement.waitUntil(
+    caches
+      .keys()
+      .then((noms) => Promise.all(noms.filter((nom) => nom !== CACHE).map((nom) => caches.delete(nom))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('fetch', (evenement) => {
+  const requete = evenement.request;
+
+  if (requete.method !== 'GET' || new URL(requete.url).origin !== self.location.origin) return;
+
+  // Navigation : le réseau d'abord, pour qu'une nouvelle version arrive dès
+  // qu'elle existe ; la coquille en cache seulement si le réseau manque.
+  if (requete.mode === 'navigate') {
+    evenement.respondWith(fetch(requete).catch(() => caches.match('/index.html').then((r) => r || Response.error())));
+    return;
+  }
+
+  // Le reste porte une empreinte de contenu dans son nom : le cache d'abord,
+  // et ce qui manque y entre au passage.
+  evenement.respondWith(
+    caches.match(requete).then(
+      (enCache) =>
+        enCache ||
+        fetch(requete).then((reponse) => {
+          if (reponse.ok && reponse.type === 'basic') {
+            const copie = reponse.clone();
+            caches.open(CACHE).then((cache) => cache.put(requete, copie));
+          }
+          return reponse;
+        }),
+    ),
+  );
+});
+`;
+}
+
 export default defineConfig({
-  plugins: [controleDesContenus()],
+  plugins: [controleDesContenus(), serviceWorker()],
 });

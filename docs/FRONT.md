@@ -120,7 +120,9 @@ et l'avertissement sur la fragilité du stockage local.
 ```
 public/
   manifest.webmanifest
-  icons/
+  logo-miroir.jpg
+  icons/              icone-192.png, icone-512.png
+  (sw.js est écrit au build par vite.config.ts, jamais à la main)
 index.html
 src/
   main.ts              point d'entrée, routage
@@ -141,6 +143,8 @@ src/
     content-check.ts   contrôle de cohérence, joué au build et par les tests
     profile.ts         combinaison des trois axes -> titre + conseil
     __tests__/         tests de scoring, de contenu et de stockage
+  pwa/
+    installation.ts    capture de l'invite d'installation
   share/
     card.ts            rendu Canvas de la carte
     partager.ts        partage natif et repli téléchargement

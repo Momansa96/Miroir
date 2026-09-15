@@ -359,6 +359,29 @@ Build Vite vers des fichiers statiques, publiés sur un hébergement de fichiers
   versionnée, et purge des anciens caches à l'activation. Un service worker qui
   sert indéfiniment l'ancienne version est le piège classique de la PWA — une
   correction publiée n'atteint jamais les utilisateurs déjà venus.
+
+### 7.2 Le service worker est écrit au build
+
+`dist/sw.js` est **produit par un greffon de `vite.config.ts`**, jamais écrit à
+la main : il doit connaître le nom exact des fichiers livrés, qui portent une
+empreinte de contenu différente à chaque livraison.
+
+- **Sa version est calculée sur la liste des fichiers et sur le contenu
+  d'`index.html`.** Deux builds identiques donnent le même service worker ; le
+  moindre changement en donne un nouveau, que le navigateur voit et installe.
+  `index.html` compte dans le calcul parce que, seul de tous les fichiers, son
+  nom ne porte pas d'empreinte : sans lui, une modification de la page laisserait
+  la version inchangée et l'ancienne coquille continuerait d'être servie hors
+  connexion.
+- **Purge à l'activation** : tout cache d'une autre version est supprimé.
+- **Navigation : le réseau d'abord**, la coquille en cache seulement s'il manque.
+  Une nouvelle version arrive donc dès qu'elle existe, et le hors connexion
+  fonctionne quand même.
+- **Le reste : le cache d'abord**, puisque ces fichiers portent une empreinte de
+  contenu dans leur nom ; ce qui manque y entre au passage, ce qui couvre les
+  fragments de contenu chargés en cours de parcours.
+- **Il n'est enregistré qu'en production** : en développement il servirait du
+  cache là où Vite recharge à chaud.
 - Rien à déployer côté serveur, donc aucun ordre de déploiement à respecter.
 
 ### 7.1 Vercel — configuration et pièges

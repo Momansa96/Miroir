@@ -8,6 +8,7 @@ import { positionCourante, sessionCompatible } from '../core/state.ts';
 import { stockage } from '../core/storage.ts';
 import type { Axe, ContenuAxe, Resultat, ScoresAxe } from '../core/types.ts';
 import { naviguer, type Ecran } from '../router.ts';
+import { installation } from '../pwa/installation.ts';
 import { dessinerCarte } from '../share/card.ts';
 import { nomDeFichier, partagerLaCarte } from '../share/partager.ts';
 import { bouton, paragraphe } from '../ui/components.ts';
@@ -172,6 +173,10 @@ function afficher(conteneur: HTMLElement, synthese: Synthese): void {
   // conséquence de la valeur, pas l'objectif.
   conteneur.append(blocDePartage(synthese));
 
+  // Le bouton n'existe que si le navigateur a proposé l'installation : un bouton
+  // Installer qui ne fait rien est pire que pas de bouton (FRONT.md §9).
+  if (installation().disponible()) conteneur.append(blocDInstallation());
+
   const recommencer = bouton('Refaire le test', { principal: true });
   recommencer.addEventListener('click', () => {
     stockage().effacerSession();
@@ -246,5 +251,33 @@ function blocDePartage(synthese: Synthese): HTMLElement {
   });
 
   bloc.append(partager, etat);
+  return bloc;
+}
+
+function blocDInstallation(): HTMLElement {
+  const bloc = document.createElement('section');
+  bloc.className = 'installation';
+
+  const installer = bouton('Installer Miroir sur mon téléphone');
+
+  installer.addEventListener('click', () => {
+    installer.disabled = true;
+
+    void (async () => {
+      const issue = await installation().proposer();
+
+      if (issue === 'installee') {
+        bloc.replaceChildren(paragraphe('Miroir est installé. Tu le retrouveras avec tes applications.', 'note'));
+        return;
+      }
+
+      // L'événement ne se rejoue pas : le bouton ne sert plus à rien, il part.
+      bloc.replaceChildren(
+        paragraphe('Tu peux toujours revenir par ton navigateur, rien n’est perdu.', 'note'),
+      );
+    })();
+  });
+
+  bloc.append(installer);
   return bloc;
 }

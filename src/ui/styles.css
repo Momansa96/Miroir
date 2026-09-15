@@ -212,3 +212,12 @@ p {
   opacity: 0.6;
   cursor: default;
 }
+
+/* Installation (L5) */
+.installation {
+  margin: 0 0 1.5rem;
+}
+
+.installation .note {
+  margin: 0.25rem 0 0;
+}
