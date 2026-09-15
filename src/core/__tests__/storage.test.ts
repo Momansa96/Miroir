@@ -115,6 +115,34 @@ describe('résultats archivés', () => {
   });
 });
 
+describe('disponibilité du stockage', () => {
+  it('reconnaît un stockage qui fonctionne, sans laisser de trace', () => {
+    const brut = stockageFactice();
+    const stockage = creerStockage(brut);
+
+    assert.equal(stockage.disponible(), true);
+    assert.deepEqual([...brut.donnees.keys()], [], 'la clé d’épreuve est restée');
+  });
+
+  it('reconnaît un stockage qui lève à l’écriture, comme Safari en navigation privée', () => {
+    // Le piège : l'objet existe, la lecture marche, et seule l'écriture lève.
+    // Tester sa seule présence mentirait à l'utilisateur.
+    const brut: StockageBrut = {
+      getItem: () => null,
+      setItem: () => {
+        throw new DOMException('QuotaExceededError');
+      },
+      removeItem: () => undefined,
+    };
+
+    assert.equal(creerStockage(brut).disponible(), false);
+  });
+
+  it('reconnaît l’absence totale de stockage', () => {
+    assert.equal(creerStockage(null).disponible(), false);
+  });
+});
+
 describe('stockage indisponible', () => {
   it('fonctionne en dégradé quand il n’y a pas de stockage du tout', () => {
     const stockage = creerStockage(null);

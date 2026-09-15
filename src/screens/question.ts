@@ -9,9 +9,9 @@ import {
   positionDansAxe,
 } from '../core/state.ts';
 import { stockage } from '../core/storage.ts';
-import type { Choix, Question } from '../core/types.ts';
+import type { Choix, ContenuAxe, Question } from '../core/types.ts';
 import { naviguer, type Ecran } from '../router.ts';
-import { bouton, paragraphe, progression } from '../ui/components.ts';
+import { SANS_STOCKAGE, avertissement, bouton, paragraphe, progression } from '../ui/components.ts';
 import { QUESTIONS_PAR_AXE } from '../core/axes.ts';
 
 /*
@@ -34,7 +34,21 @@ export const ecranQuestion: Ecran = (conteneur, segments) => {
   conteneur.append(paragraphe('Chargement…', 'note'));
 
   void (async () => {
-    const contenu = await chargerAxe(axe);
+    let contenu: ContenuAxe;
+
+    try {
+      contenu = await chargerAxe(axe);
+    } catch (erreur) {
+      if (abandonne) return;
+
+      // Réseau coupé au moment de charger l'axe, ou contenu incohérent : on le
+      // dit et on propose de réessayer. Un « Chargement… » qui ne finit jamais
+      // est la pire des réponses.
+      console.error('[miroir] chargement de l’axe impossible', erreur);
+      afficherLEchecDeChargement(conteneur, index);
+      return;
+    }
+
     if (abandonne) return;
 
     const session = stockage().lireSession();
@@ -72,6 +86,8 @@ export const ecranQuestion: Ecran = (conteneur, segments) => {
 
     const consigne = paragraphe('Celle des deux qui te ressemble le plus.', 'accroche');
     conteneur.append(consigne);
+
+    if (!stockage().disponible()) conteneur.append(avertissement(SANS_STOCKAGE));
 
     for (const choix of ['a', 'b'] as const) {
       const proposition = bouton(question[choix].text);
@@ -131,4 +147,28 @@ export const ecranQuestion: Ecran = (conteneur, segments) => {
 function suiteApres(axe: Parameters<typeof axeSuivant>[0]): string {
   const suivant = axeSuivant(axe);
   return suivant ? `transition/${suivant}` : 'resultat';
+}
+
+function afficherLEchecDeChargement(conteneur: HTMLElement, index: number): void {
+  conteneur.replaceChildren();
+
+  const titre = document.createElement('h1');
+  titre.textContent = 'Les questions n’ont pas pu être chargées';
+
+  const reessayer = bouton('Réessayer', { principal: true });
+  reessayer.addEventListener('click', () => location.reload());
+
+  const accueil = bouton('Revenir à l’accueil');
+  accueil.classList.add('bouton--discret');
+  accueil.addEventListener('click', () => naviguer(''));
+
+  conteneur.append(
+    titre,
+    paragraphe(
+      `Tes réponses précédentes sont gardées : tu reprendras à la question ${index + 1}. Vérifie ta connexion, puis réessaie.`,
+      'accroche',
+    ),
+    reessayer,
+    accueil,
+  );
 }

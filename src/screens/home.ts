@@ -10,7 +10,7 @@ import {
 import { stockage } from '../core/storage.ts';
 import type { Axe, ContenuAxe } from '../core/types.ts';
 import { naviguer, type Ecran } from '../router.ts';
-import { bouton, paragraphe } from '../ui/components.ts';
+import { SANS_STOCKAGE, avertissement, bouton, paragraphe } from '../ui/components.ts';
 
 /*
   L'accueil porte la promesse, pas le produit (FRONT.md §3.1) : ce que
@@ -38,6 +38,9 @@ export const ecranAccueil: Ecran = (conteneur) => {
   );
 
   conteneur.append(logo, titre, promesse);
+
+  // Dit avant de commencer, pas découvert à la trentième question.
+  if (!stockage().disponible()) conteneur.append(avertissement(SANS_STOCKAGE));
 
   const session = stockage().lireSession();
   const repondues = session ? nombreDeReponsesTotal(session) : 0;

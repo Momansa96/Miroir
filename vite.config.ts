@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import { readFile } from 'node:fs/promises';
 import { defineConfig, type Plugin } from 'vite';
 import { TOUS_LES_AXES } from './src/core/axes.ts';
@@ -143,6 +144,45 @@ self.addEventListener('fetch', (evenement) => {
 `;
 }
 
+/*
+  Le budget de performance de FRONT.md §10 devient une règle que le build fait
+  respecter, au lieu d'une intention qu'on relit. La cible est un téléphone
+  d'entrée de gamme sur réseau lent : un dépassement doit arrêter la livraison,
+  pas se découvrir sur place.
+*/
+function budgetDePerformance(): Plugin {
+  const BUDGET_PREMIER_ECRAN = 100 * 1024;
+
+  return {
+    name: 'miroir-budget-performance',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      let comprime = 0;
+
+      for (const [nom, sortie] of Object.entries(bundle)) {
+        // Le premier écran, c'est l'entrée et la feuille de style : les
+        // fragments de contenu ne se chargent qu'au démarrage de leur axe.
+        const premierEcran =
+          (sortie.type === 'chunk' && sortie.isEntry) || (sortie.type === 'asset' && nom.endsWith('.css'));
+
+        if (!premierEcran) continue;
+
+        const source = sortie.type === 'chunk' ? sortie.code : sortie.source;
+        comprime += gzipSync(typeof source === 'string' ? Buffer.from(source) : Buffer.from(source)).byteLength;
+      }
+
+      if (comprime > BUDGET_PREMIER_ECRAN) {
+        this.error(
+          `Budget dépassé : ${Math.round(comprime / 1024)} ko compressés pour le premier écran, ` +
+            `limite ${BUDGET_PREMIER_ECRAN / 1024} ko (FRONT.md §10)`,
+        );
+      }
+
+      this.info(`Premier écran : ${(comprime / 1024).toFixed(1)} ko compressés sur ${BUDGET_PREMIER_ECRAN / 1024} ko`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [controleDesContenus(), serviceWorker()],
+  plugins: [controleDesContenus(), serviceWorker(), budgetDePerformance()],
 });

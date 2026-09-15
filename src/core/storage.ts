@@ -11,6 +11,8 @@ import type { Choix, Resultat, Session } from './types.ts';
 */
 
 const CLE_SESSION = 'miroir.session';
+/** Clé d'écriture d'essai, jamais conservée. */
+const CLE_EPREUVE = 'miroir.epreuve';
 const CLE_RESULTATS = 'miroir.results';
 
 /** Douze résultats, soit un an de suivi mensuel (BACK.md §3, règle 4). */
@@ -22,6 +24,8 @@ const MOTIF_JOURNAL = '[miroir] stockage';
 export type StockageBrut = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 export type Stockage = {
+  /** Faux en navigation privée ou stockage refusé : rien ne sera conservé. */
+  disponible(): boolean;
   lireSession(): Session | null;
   ecrireSession(session: Session): boolean;
   effacerSession(): void;
@@ -57,7 +61,32 @@ export function creerStockage(brut: StockageBrut | null): Stockage {
     }
   };
 
+  let epreuve: boolean | null = null;
+
   return {
+    disponible() {
+      if (epreuve !== null) return epreuve;
+
+      if (!brut) {
+        epreuve = false;
+        return epreuve;
+      }
+
+      // Une écriture d'essai, et rien d'autre : Safari en navigation privée
+      // expose bien `localStorage` mais lève à la première écriture. Tester la
+      // seule présence de l'objet mentirait à l'utilisateur.
+      try {
+        brut.setItem(CLE_EPREUVE, '1');
+        brut.removeItem(CLE_EPREUVE);
+        epreuve = true;
+      } catch (erreur) {
+        console.warn(`${MOTIF_JOURNAL} : indisponible, le parcours ne sera pas conservé`, erreur);
+        epreuve = false;
+      }
+
+      return epreuve;
+    },
+
     lireSession: () => adopterSession(lire(CLE_SESSION)),
 
     ecrireSession: (session) => ecrire(CLE_SESSION, session),

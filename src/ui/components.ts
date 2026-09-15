@@ -56,3 +56,19 @@ export function progression(options: {
   bloc.append(jauge, legende);
   return bloc;
 }
+
+/**
+ * Avertissement honnête, affiché quand quelque chose ne marchera pas — pas une
+ * décoration. Il vaut mieux dire à l'utilisateur qu'il perdra ses réponses que
+ * de le lui laisser découvrir à la trentième question.
+ */
+export function avertissement(texte: string): HTMLElement {
+  const bloc = document.createElement('p');
+  bloc.className = 'avertissement';
+  bloc.setAttribute('role', 'status');
+  bloc.textContent = texte;
+  return bloc;
+}
+
+export const SANS_STOCKAGE =
+  'Ton navigateur n’enregistre rien ici — navigation privée, sans doute. Tu peux passer le test, mais tes réponses seront perdues si tu fermes l’onglet.';
