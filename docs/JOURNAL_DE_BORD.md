@@ -45,6 +45,7 @@ ailleurs.
 | 2026-09-15 | Règle de tension et texte du conseil dans le même objet JSON | `BACK.md` §2.2 |
 | 2026-09-15 | Carte de partage : titre + phrase de liaison, pas de texte dédié | `FRONT.md` §8 |
 | 2026-09-15 | Service worker écrit au build, version calculée sur le contenu | `BACK.md` §7.2 |
+| 2026-09-15 | Budget de performance tenu par le build, pas par la relecture | `FRONT.md` §10 |
 
 ---
 
@@ -538,4 +539,63 @@ ailleurs.
   lieu avant vendredi, la bonne décision est de retirer l'enregistrement du
   service worker, pas de le garder sans l'avoir vu tourner.
 - **L'écriture des textes n'a toujours pas commencé.**
+
+## 2026-09-15 (suite) — Lot L7, finition et mesures
+
+### Fait
+
+- Trois trous de finition bouchés, tous du même genre : l'application savait
+  qu'elle ne pourrait pas tenir sa promesse et ne le disait pas.
+  - **Stockage indisponible** : détecté par une écriture d'essai, annoncé sur
+    l'accueil avant de commencer et rappelé sur l'écran de question.
+  - **Axe qui ne se charge pas** : affichait « Chargement… » indéfiniment ;
+    affiche maintenant ce qui est conservé, à quelle question on reprendra, et
+    propose de réessayer.
+  - **Budget de performance** : pesé à chaque build, un dépassement arrête la
+    livraison.
+- 78 tests passants. Vérifiés en échec : l'écriture d'essai du stockage retirée,
+  le budget abaissé à 5 ko.
+
+### Tranché
+
+- **Le stockage se teste par une écriture d'essai, pas par la présence de
+  l'objet.** Safari en navigation privée expose `localStorage`, laisse lire, et
+  ne lève qu'à la première écriture : tester `'localStorage' in window` aurait
+  promis une conservation qui n'existe pas.
+- **Le budget de `FRONT.md` §10 devient une règle du build.** Une intention
+  qu'on relit ne tient pas une semaine ; une limite qui casse la livraison, si.
+
+### Mesures
+
+Relevées le 2026-09-15 sur la production (`miroir-brown.vercel.app`), livraison
+`da68bd7`, depuis un poste fixe en fibre — **conditions à lire avant les
+chiffres**.
+
+| Mesure | Valeur | Conditions |
+|---|---|---|
+| Premier écran, compressé | **9,6 ko** | Calculé au build (gzip), entrée + CSS |
+| Premier écran, transféré | **17,9 ko** | HTML 800 o, CSS 1,0 ko, JS 9,1 ko (brotli servi par Vercel), logo 7,4 ko |
+| Transfert, débit bridé à 50 ko/s | **0,52 s** | `curl --limit-rate 50k`, HTML puis CSS et JS en parallèle, cache vide |
+| Budget JS du premier écran | 9,6 ko sur **100 ko** | `FRONT.md` §10 |
+
+**Ce que ces chiffres ne disent pas**, et il faut le dire : ce sont des mesures
+de **transfert**, pas un premier affichage. Le débit est bridé mais la latence
+reste celle d'une fibre (environ 200 ms aller-retour, contre 400 ms et plus sur
+une 3G réelle), et rien ici ne mesure le temps de rendu du téléphone. En
+reprenant les mêmes poids avec une latence de 400 ms et trois allers-retours
+d'établissement de connexion, l'ordre de grandeur attendu est **1,8 à 2,2 s** —
+sous les 3 s visées, mais c'est une estimation, pas un relevé.
+
+**La mesure exigée par le plan — premier affichage en 3G simulée, Chrome, cache
+vide — n'est donc pas faite.** Le critère « fini » de L7 n'est pas atteint.
+
+### Ouvert
+
+- **Rien n'a été ouvert dans un navigateur de toute la journée** : ni le
+  parcours, ni la carte de partage, ni l'installation, ni le hors connexion, ni
+  la mesure 3G. L'extension Chrome répond « non connectée ». C'est le seul poste
+  qui bloque la vérification de quatre lots sur cinq.
+- **Les 77 textes ne sont pas écrits** : 30 questions, 12 facettes, 16 titres et
+  phrases de liaison, 15 conseils de tension, 4 conseils de repli. Le code est
+  fini ; le produit ne l'est pas.
 
