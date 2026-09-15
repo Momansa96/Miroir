@@ -23,9 +23,9 @@ export const SCHEMA_VERSION = 1;
  * en cours reprendrait avec des réponses données à d'autres questions.
  *
  * 1, questionnaire bouchon. 2, les 30 questions rédigées. 3, leur relecture
- * sans deux-points du 2026-09-15 au soir.
+ * sans deux-points. 4, la relecture de bout en bout du 2026-09-15.
  */
-export const CONTENT_VERSION = 3;
+export const CONTENT_VERSION = 4;
 
 /**
  * Deux règles qui valent pour tout texte lu par l'utilisateur.

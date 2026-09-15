@@ -10,6 +10,7 @@ import {
   estUnAxe,
   nombreDeReponses,
   nombreDeReponsesTotal,
+  positionAAfficher,
   positionCourante,
   positionDansAxe,
   sessionCompatible,
@@ -102,5 +103,38 @@ describe('ordre des axes', () => {
     assert.equal(estUnAxe('money'), true);
     assert.equal(estUnAxe('argent'), false);
     assert.equal(estUnAxe(undefined), false);
+  });
+});
+
+describe('ce que l’écran de question doit montrer', () => {
+  const axeBoucle = () => sessionAvec(reponsesVers(CONTENUS.money, []) as Record<string, 'a' | 'b'>);
+
+  it('affiche la question demandée quand elle ne saute rien', () => {
+    const session = sessionAvec({ 'money-01': 'a', 'money-02': 'b' });
+
+    assert.deepEqual(positionAAfficher(session, CONTENUS.money, 2), { quoi: 'afficher', index: 2 });
+    assert.deepEqual(positionAAfficher(session, CONTENUS.money, 0), { quoi: 'afficher', index: 0 });
+  });
+
+  it('redirige une URL qui tente de sauter des questions', () => {
+    // Sans ce garde-fou, le calcul lèverait à la fin du parcours et tout serait
+    // perdu : scoring.ts refuse un axe incomplet.
+    const session = sessionAvec({ 'money-01': 'a' });
+
+    assert.deepEqual(positionAAfficher(session, CONTENUS.money, 7), { quoi: 'rediriger', index: 1 });
+    assert.deepEqual(positionAAfficher(session, CONTENUS.money, Number.NaN), { quoi: 'rediriger', index: 1 });
+    assert.deepEqual(positionAAfficher(session, CONTENUS.money, -3), { quoi: 'rediriger', index: 1 });
+  });
+
+  it('affiche une question d’un axe déjà bouclé, pour la corriger', () => {
+    // C'est le retour arrière depuis la première question de l'axe suivant.
+    // Renvoyer vers la suite ici enfermerait l'erreur de clic dans son axe.
+    assert.deepEqual(positionAAfficher(axeBoucle(), CONTENUS.money, 9), { quoi: 'afficher', index: 9 });
+    assert.deepEqual(positionAAfficher(axeBoucle(), CONTENUS.money, 0), { quoi: 'afficher', index: 0 });
+  });
+
+  it('passe à la suite quand l’axe est bouclé et que l’index ne désigne rien', () => {
+    assert.deepEqual(positionAAfficher(axeBoucle(), CONTENUS.money, 10), { quoi: 'suite' });
+    assert.deepEqual(positionAAfficher(axeBoucle(), CONTENUS.money, Number.NaN), { quoi: 'suite' });
   });
 });

@@ -6,6 +6,7 @@ import {
   axeSuivant,
   estUnAxe,
   nombreDeReponses,
+  positionAAfficher,
   positionDansAxe,
 } from '../core/state.ts';
 import { stockage } from '../core/storage.ts';
@@ -52,7 +53,7 @@ export const ecranQuestion: Ecran = (conteneur, segments) => {
       // dit et on propose de réessayer. Un « Chargement… » qui ne finit jamais
       // est la pire des réponses.
       console.error('[miroir] chargement de l’axe impossible', erreur);
-      afficherLEchecDeChargement(conteneur, index);
+      afficherLEchecDeChargement(conteneur, Number.isInteger(index) && index >= 0 ? index : null);
       return;
     }
 
@@ -66,27 +67,28 @@ export const ecranQuestion: Ecran = (conteneur, segments) => {
       return;
     }
 
-    const attendu = positionDansAxe(session, contenu);
+    const affichage = positionAAfficher(session, contenu, index);
 
-    if (attendu === null) {
+    if (affichage.quoi === 'suite') {
       naviguer(suiteApres(axe));
       return;
     }
 
-    // Une URL saisie à la main ne doit pas permettre de sauter des questions.
-    if (!Number.isInteger(index) || index < 0 || index > attendu) {
-      naviguer(`axe/${axe}/${attendu}`);
+    if (affichage.quoi === 'rediriger') {
+      // Une URL saisie à la main ne doit pas permettre de sauter des questions.
+      naviguer(`axe/${axe}/${affichage.index}`);
       return;
     }
 
-    const question = contenu.questions[index] as Question;
+    const rang = affichage.index;
+    const question = contenu.questions[rang] as Question;
     const dejaRepondue = question.id in session.answers;
 
     conteneur.replaceChildren();
     conteneur.append(
       progression({
         axe,
-        rangDansAxe: index + 1,
+        rangDansAxe: rang + 1,
         nomDeLAxe: NOM_DE_LAXE[axe],
         reponduesParAxe: Object.fromEntries(
           TOUS_LES_AXES.map((autre) => [autre, nombreDeReponses(session, autre)]),
@@ -112,12 +114,12 @@ export const ecranQuestion: Ecran = (conteneur, segments) => {
       conteneur.append(proposition);
     }
 
-    if (index > 0 || axePrecedent(axe)) {
+    if (rang > 0 || axePrecedent(axe)) {
       const retour = bouton('Revenir à la question précédente');
       retour.classList.add('bouton--discret');
       retour.addEventListener('click', () => {
-        if (index > 0) {
-          naviguer(`axe/${axe}/${index - 1}`);
+        if (rang > 0) {
+          naviguer(`axe/${axe}/${rang - 1}`);
           return;
         }
 
@@ -138,7 +140,7 @@ export const ecranQuestion: Ecran = (conteneur, segments) => {
 
       // Après une correction, on repart où l'utilisateur en était, au lieu de
       // lui refaire parcourir les questions déjà répondues.
-      const suite = dejaRepondue ? positionDansAxe(misAJour, contenu) : index + 1;
+      const suite = dejaRepondue ? positionDansAxe(misAJour, contenu) : rang + 1;
 
       if (suite === null || suite >= contenu.questions.length) {
         naviguer(suiteApres(axe));
@@ -159,7 +161,7 @@ function suiteApres(axe: Parameters<typeof axeSuivant>[0]): string {
   return suivant ? `transition/${suivant}` : 'resultat';
 }
 
-function afficherLEchecDeChargement(conteneur: HTMLElement, index: number): void {
+function afficherLEchecDeChargement(conteneur: HTMLElement, index: number | null): void {
   conteneur.replaceChildren();
 
   const titre = document.createElement('h1');
@@ -175,7 +177,11 @@ function afficherLEchecDeChargement(conteneur: HTMLElement, index: number): void
   conteneur.append(
     titre,
     paragraphe(
-      `Tes réponses précédentes sont gardées, tu reprendras à la question ${index + 1}. Vérifie ta connexion, puis réessaie.`,
+      // L'index vient de l'URL et peut ne rien vouloir dire : on ne promet un
+      // numéro de question que quand on en a un.
+      index === null
+        ? 'Tes réponses précédentes sont gardées, tu reprendras où tu t’es arrêté. Vérifie ta connexion, puis réessaie.'
+        : `Tes réponses précédentes sont gardées, tu reprendras à la question ${index + 1}. Vérifie ta connexion, puis réessaie.`,
       'accroche',
     ),
     reessayer,

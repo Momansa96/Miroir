@@ -52,6 +52,8 @@ ailleurs.
 | 2026-09-15 | Budget 3G relevé à 250 ko, animations prioritaires | `FRONT.md` §10 |
 | 2026-09-15 | Plus de deux-points dans les textes lus par l'utilisateur | — |
 | 2026-09-15 | Les 77 textes sont écrits ; le style est tenu par le build | `BACK.md` §6 |
+| 2026-09-15 | Retour arrière autorisé dans un axe déjà bouclé | `FRONT.md` §3.3 |
+| 2026-09-15 | La carte ne porte que la première phrase de la liaison | `FRONT.md` §8 |
 
 ---
 
@@ -779,4 +781,67 @@ Coût : le premier écran passe de 9,6 à 10,0 ko compressés, sur 100 ko de bud
 - **Ni la synthèse ni l'écran de question n'ont été vus sur un téléphone.**
 - Restent au plan : la relecture de bout en bout du vendredi matin, et la mesure
   d'un premier affichage réel.
+
+## 2026-09-15 (nuit) — Relecture de bout en bout
+
+Relecture du parcours complet, code et textes. Verdict et défauts ci-dessous ;
+les quatre premiers sont corrigés dans la foulée.
+
+### Défauts trouvés et corrigés
+
+- **Le retour arrière ne marchait pas entre deux axes**, alors qu'un commentaire
+  affirmait le contraire. Depuis la première question d'un axe, le bouton menait
+  à la dernière question de l'axe précédent, qui renvoyait aussitôt vers l'écran
+  de transition, lequel ramenait en avant. Une erreur de clic sur la dernière
+  question d'un axe était donc définitive — exactement ce que le retour arrière
+  devait empêcher (`FRONT.md` §3.3), et exactement ce que le commentaire de
+  `question.ts` promettait. **Un commentaire faux est pire que pas de
+  commentaire.** La décision est maintenant dans une fonction à part,
+  `positionAAfficher`, avec ses quatre tests ; l'affichage d'une question d'un
+  axe bouclé est un cas nommé, celui de la correction.
+- **L'écran d'échec de chargement promettait « la question NaN »** quand l'index
+  venait d'une URL invalide. Il ne promet plus un numéro que lorsqu'il en a un.
+- **La carte de partage portait la phrase de liaison entière**, environ 180
+  signes, soit six lignes à ce corps — illisible une fois l'image réduite en
+  vignette dans une discussion, ce que `FRONT.md` §8 demande explicitement. Elle
+  ne porte plus que la première phrase.
+- **Une espace ordinaire avant le point-virgule de `social-07`** laisse, sur 360
+  px, le point-virgule partir seul à la ligne. Remplacée par une espace fine
+  insécable. `contentVersion` passe à 4.
+
+### Vérifié, et sans reproche
+
+- **Les 30 questions sont correctement câblées** : pour chacune, la proposition
+  qui pèse 1 est bien celle du pôle haut de sa dimension. Un pôle inversé aurait
+  retourné un profil sans que rien ne le signale ; c'est le seul contrôle qui ne
+  pouvait se faire qu'à l'œil, question par question.
+- **Les quinze tensions sont toutes atteignables.** Vérifié en parcourant les 64
+  combinaisons et en comptant qui déclenche quoi — aucune tension écrite n'est
+  masquée par une règle placée plus haut, ce qui aurait été du texte écrit et
+  jamais lu.
+- Typographie des 77 textes : aucune apostrophe droite, aucune double espace,
+  aucun deux-points, aucun texte de plus de 320 signes.
+- Trois synthèses complètes rendues et lues de bout en bout. Facettes, liaison et
+  conseil ne se contredisent pas.
+
+### Reste ouvert, et c'est à toi de trancher
+
+- **22 combinaisons sur 64 tombent sur le conseil de repli**, dont 8 sur la seule
+  posture d'argent `guardian`. Le repli n'est pas mauvais, mais il est générique
+  là où une tension nomme un mécanisme. Deux ou trois tensions de plus, ciblées
+  sur `guardian` accompagné d'un axe social et d'une introspection sains,
+  ramèneraient cette proportion sous le quart. C'est de l'écriture, pas du code.
+- **Le champ `mechanism` d'`advice.json` n'est affiché nulle part.** Il documente
+  la tension pour qui écrit le conseil. À garder comme tel, ou à faire remonter
+  dans la page — la question mérite d'être posée une fois.
+- **Une adresse inconnue (`#/nawak`) affiche l'accueil mais garde le fragment.**
+  Sans conséquence, jamais rencontré en usage normal.
+
+### Verdict
+
+**Livrable, sous réserve de la relecture terrain.** Le code tient, les textes
+sont complets et cohérents, et les quatre défauts trouvés sont corrigés avec
+leurs tests. Ce qui manque n'est plus technique : la justesse béninoise des
+questions et des conseils, et un passage sur un vrai téléphone — la synthèse et
+l'écran de question n'ont toujours été vus par personne.
 

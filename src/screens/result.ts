@@ -9,7 +9,7 @@ import { stockage } from '../core/storage.ts';
 import type { Axe, ContenuAxe, Resultat, ScoresAxe } from '../core/types.ts';
 import { naviguer, type Ecran } from '../router.ts';
 import { installation } from '../pwa/installation.ts';
-import { dessinerCarte } from '../share/card.ts';
+import { dessinerCarte, phraseDeCarte } from '../share/card.ts';
 import { nomDeFichier, partagerLaCarte } from '../share/partager.ts';
 import { attente, bouton, paragraphe, pastille } from '../ui/components.ts';
 
@@ -231,7 +231,7 @@ function blocDePartage(synthese: Synthese): HTMLElement {
       try {
         const image = await dessinerCarte({
           titre: synthese.titre,
-          phraseCle: synthese.liaison,
+          phraseCle: phraseDeCarte(synthese.liaison),
           adresse: location.host,
         });
 

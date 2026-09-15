@@ -46,6 +46,41 @@ export function positionDansAxe(session: Session, contenu: ContenuAxe): number |
   return index === -1 ? null : index;
 }
 
+/** Ce que l'écran de question doit faire d'un index reçu dans l'URL. */
+export type Affichage =
+  | { readonly quoi: 'afficher'; readonly index: number }
+  | { readonly quoi: 'rediriger'; readonly index: number }
+  | { readonly quoi: 'suite' };
+
+/**
+ * Décide quoi montrer pour un index demandé. Trois cas, et le deuxième est celui
+ * qu'on oublie.
+ *
+ * 1. L'axe a encore des questions sans réponse : on affiche l'index demandé s'il
+ *    ne saute rien, sinon on redirige sur la première question sans réponse. Une
+ *    question sautée casserait le scoring à la fin du parcours.
+ * 2. L'axe est bouclé mais l'index désigne une vraie question : c'est une
+ *    **correction**, arrivée par le retour arrière depuis l'axe suivant. On
+ *    affiche. Renvoyer vers la suite ici enfermerait l'erreur de clic dans son
+ *    axe, ce que le retour arrière est précisément censé éviter.
+ * 3. L'axe est bouclé et l'index ne désigne rien : on passe à la suite.
+ */
+export function positionAAfficher(
+  session: Session,
+  contenu: ContenuAxe,
+  indexDemande: number,
+): Affichage {
+  const valide =
+    Number.isInteger(indexDemande) && indexDemande >= 0 && indexDemande < contenu.questions.length;
+  const attendu = positionDansAxe(session, contenu);
+
+  if (attendu === null) return valide ? { quoi: 'afficher', index: indexDemande } : { quoi: 'suite' };
+
+  if (!valide || indexDemande > attendu) return { quoi: 'rediriger', index: attendu };
+
+  return { quoi: 'afficher', index: indexDemande };
+}
+
 /**
  * Première question sans réponse du parcours entier, ou `null` si tout est
  * répondu. Demande les trois axes chargés : c'est le chemin de la reprise, pas

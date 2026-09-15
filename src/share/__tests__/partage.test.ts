@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { decouperEnLignes } from '../card.ts';
+import { decouperEnLignes, phraseDeCarte } from '../card.ts';
 import { moyenDePartage, nomDeFichier, partagerLaCarte, type CapacitesDePartage } from '../partager.ts';
 
 /** Mesure factice : un caractère vaut dix unités, la largeur devient comptable. */
@@ -113,5 +113,22 @@ describe('nom du fichier téléchargé', () => {
 
   it('survit à un titre sans aucun caractère utilisable', () => {
     assert.equal(nomDeFichier('!!! ???'), 'miroir-profil.png');
+  });
+});
+
+describe('phrase-clé de la carte', () => {
+  it('ne garde que la première phrase de la liaison', () => {
+    // Six lignes de texte sont illisibles dans une vignette de discussion.
+    const liaison =
+      'Tu évites de regarder et tu te condamnes d’éviter, ce qui coûte deux fois. La dépense calme la voix quelques heures, puis la voix revient.';
+
+    assert.equal(
+      phraseDeCarte(liaison),
+      'Tu évites de regarder et tu te condamnes d’éviter, ce qui coûte deux fois.',
+    );
+  });
+
+  it('rend le texte entier quand il ne compte qu’une phrase', () => {
+    assert.equal(phraseDeCarte('Une seule phrase, sans suite.'), 'Une seule phrase, sans suite.');
   });
 });

@@ -128,3 +128,14 @@ function versBlob(canvas: HTMLCanvasElement): Promise<Blob> {
     }, 'image/png');
   });
 }
+
+/**
+ * La phrase-clé de la carte est la **première phrase** de la liaison, pas la
+ * liaison entière. `FRONT.md` §8 demande une carte lisible en vignette dans une
+ * liste de discussion ; les phrases de liaison font toutes autour de 180 signes,
+ * soit six lignes à ce corps — illisible une fois l'image réduite.
+ */
+export function phraseDeCarte(liaison: string): string {
+  const fin = liaison.indexOf('. ');
+  return fin === -1 ? liaison.trim() : liaison.slice(0, fin + 1).trim();
+}
