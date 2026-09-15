@@ -308,3 +308,258 @@ p {
     transition: none !important;
   }
 }
+
+/*
+  Animations. Décision d'Ednord du 2026-09-15 au soir : le produit doit être
+  attrayant avant d'être frugal, et le budget 3G de FRONT.md §10 cesse d'être
+  l'arbitre. Tout ce qui suit est du CSS — aucune bibliothèque, aucun script —
+  et tout s'éteint sous `prefers-reduced-motion`.
+*/
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes eclosion {
+  0% {
+    opacity: 0;
+    transform: scale(0.82) rotate(-6deg);
+  }
+  70% {
+    transform: scale(1.04) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes surgissement {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  65% {
+    transform: translateY(-4px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes battement {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 1px var(--brique);
+  }
+  50% {
+    box-shadow: inset 0 0 0 3px var(--brique);
+  }
+}
+
+@keyframes rotation {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/*
+  Chaque écran entre par le bas, bloc par bloc. Le décalage est court : au-delà
+  d'une demi-seconde, l'attente se sent au lieu de se voir.
+*/
+#app > * {
+  animation: apparition 420ms cubic-bezier(0.22, 0.85, 0.24, 1) both;
+}
+
+#app > *:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+#app > *:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+#app > *:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+#app > *:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+#app > *:nth-child(6) {
+  animation-delay: 350ms;
+}
+
+#app > *:nth-child(n + 7) {
+  animation-delay: 420ms;
+}
+
+.logo {
+  animation: eclosion 620ms cubic-bezier(0.22, 0.85, 0.24, 1) both;
+}
+
+/* Le conseil est le bloc qui porte le produit : il arrive autrement que le reste */
+.conseil {
+  animation: surgissement 560ms cubic-bezier(0.22, 0.9, 0.26, 1) both;
+  animation-delay: 260ms;
+}
+
+.proposition {
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+}
+
+.proposition:active {
+  transform: scale(0.985);
+}
+
+/* La réponse retenue se voit battre une fois, le temps que l'écran change */
+.proposition--retenue {
+  animation: battement 700ms ease-in-out 2;
+}
+
+.progression__remplissage {
+  transition: width 480ms cubic-bezier(0.22, 0.85, 0.24, 1);
+}
+
+.pastille {
+  animation: eclosion 520ms cubic-bezier(0.22, 0.85, 0.24, 1) both;
+}
+
+.bouton--principal {
+  transition: transform 0.1s ease, filter 0.16s ease;
+}
+
+.bouton--principal:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+/* Trois traits aux couleurs des axes, sous la promesse de l'accueil */
+.axes {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 1.5rem;
+}
+
+.axes__trait {
+  height: 6px;
+  border-radius: 3px;
+  flex: 1;
+  transform-origin: left;
+  animation: etirement 620ms cubic-bezier(0.22, 0.85, 0.24, 1) both;
+}
+
+.axes__trait--money {
+  background: var(--brique);
+}
+
+.axes__trait--social {
+  background: var(--ocre);
+  animation-delay: 120ms;
+}
+
+.axes__trait--self {
+  background: var(--prune);
+  animation-delay: 240ms;
+}
+
+@keyframes etirement {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Attente : un arc qui tourne, pas un mot immobile */
+.attente {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--encre-douce);
+  font-size: 0.9rem;
+}
+
+.attente__arc {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid var(--trait);
+  border-top-color: var(--brique);
+  border-radius: 50%;
+  animation: rotation 780ms linear infinite;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  #app > *,
+  .logo,
+  .conseil,
+  .pastille,
+  .axes__trait,
+  .proposition--retenue,
+  .attente__arc {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/*
+  Deux disques pleins, très pâles, qui dérivent lentement derrière le contenu.
+  Ils donnent de la profondeur à une page qui n'a ni image ni dégradé — la
+  charte interdit le dégradé linéaire, et un aplat suffit. Ils sont posés en
+  `::before`/`::after` du corps de page pour ne rien ajouter au DOM, et ne
+  captent aucun clic.
+*/
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  width: 62vw;
+  max-width: 420px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.07;
+}
+
+body::before {
+  top: -18vw;
+  right: -22vw;
+  background: var(--brique);
+  animation: derive 26s ease-in-out infinite alternate;
+}
+
+body::after {
+  bottom: -20vw;
+  left: -24vw;
+  background: var(--prune);
+  animation: derive 32s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes derive {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-4vw, 3vw, 0) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none !important;
+  }
+}

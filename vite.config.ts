@@ -151,7 +151,14 @@ self.addEventListener('fetch', (evenement) => {
   pas se découvrir sur place.
 */
 function budgetDePerformance(): Plugin {
-  const BUDGET_PREMIER_ECRAN = 100 * 1024;
+  /*
+    Relevé à 250 ko par décision d'Ednord du 2026-09-15 au soir : le produit doit
+    être attrayant avant d'être frugal, et les 100 ko de FRONT.md §10 ne sont plus
+    l'arbitre. Le garde-fou reste, plus haut — il n'est plus là pour tenir la 3G,
+    mais pour qu'un poids qui triple ne passe pas inaperçu. La mesure s'affiche à
+    chaque build, pour que le coût reste sous les yeux.
+  */
+  const BUDGET_PREMIER_ECRAN = 250 * 1024;
 
   return {
     name: 'miroir-budget-performance',

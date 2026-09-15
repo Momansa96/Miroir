@@ -11,7 +11,7 @@ import { naviguer, type Ecran } from '../router.ts';
 import { installation } from '../pwa/installation.ts';
 import { dessinerCarte } from '../share/card.ts';
 import { nomDeFichier, partagerLaCarte } from '../share/partager.ts';
-import { bouton, paragraphe, pastille } from '../ui/components.ts';
+import { attente, bouton, paragraphe, pastille } from '../ui/components.ts';
 
 /*
   La page de synthèse (PROJET.md §6) : titre, trois facettes, phrase de liaison,
@@ -22,7 +22,7 @@ import { bouton, paragraphe, pastille } from '../ui/components.ts';
 export const ecranResultat: Ecran = (conteneur) => {
   let abandonne = false;
 
-  conteneur.append(paragraphe('Calcul…', 'note'));
+  conteneur.append(attente('On assemble tes trois regards'));
 
   void (async () => {
     try {
@@ -186,7 +186,7 @@ function afficher(conteneur: HTMLElement, synthese: Synthese): void {
   conteneur.append(
     recommencer,
     paragraphe(
-      'Ce résultat est gardé sur ce téléphone seulement : il ne part sur aucun serveur, et il sera perdu si tu changes d’appareil.',
+      'Ce résultat reste sur ce téléphone. Il ne part sur aucun serveur, et tu le perdras si tu changes d’appareil.',
       'note',
     ),
   );
@@ -204,7 +204,7 @@ function afficherLEchec(conteneur: HTMLElement): void {
   conteneur.append(
     titre,
     paragraphe(
-      'Tes réponses sont toujours là. C’est l’affichage de la synthèse qui a échoué — réessaie dans un moment.',
+      'Tes réponses sont toujours là. C’est l’affichage de la synthèse qui a échoué, réessaie dans un moment.',
       'accroche',
     ),
     reprendre,

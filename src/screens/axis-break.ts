@@ -26,7 +26,7 @@ export const ecranTransition: Ecran = (conteneur, segments) => {
 
   const suite = document.createElement('h2');
   suite.className = 'transition__suite';
-  suite.append(pastille(axe), document.createTextNode(`Maintenant : ${NOM_DE_LAXE[axe].toLowerCase()}`));
+  suite.append(pastille(axe), document.createTextNode(`On passe aux ${NOM_DE_LAXE[axe].toLowerCase()}`));
 
   const continuer = bouton('Continuer', { principal: true });
   continuer.addEventListener('click', () => naviguer(`axe/${axe}/0`));
@@ -37,7 +37,7 @@ export const ecranTransition: Ecran = (conteneur, segments) => {
     paragraphe(PROMESSE_DE_LAXE[axe], 'accroche'),
     continuer,
     paragraphe(
-      'Tes réponses sont enregistrées sur ce téléphone : tu peux fermer et revenir plus tard.',
+      'Tes réponses sont déjà gardées sur ce téléphone. Tu peux fermer et revenir plus tard.',
       'note',
     ),
   );

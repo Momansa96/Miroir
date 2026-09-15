@@ -49,6 +49,8 @@ ailleurs.
 | 2026-09-15 | 30 questions rédigées, `contentVersion` passée à 2 | `BACK.md` §2.3 |
 | 2026-09-15 | Le pôle haut alterne entre les propositions A et B | `BACK.md` §2.1 |
 | 2026-09-15 | Palette tirée du logo, une couleur par axe | `FRONT.md` §2 |
+| 2026-09-15 | Budget 3G relevé à 250 ko, animations prioritaires | `FRONT.md` §10 |
+| 2026-09-15 | Plus de deux-points dans les textes lus par l'utilisateur | — |
 
 ---
 
@@ -692,4 +694,44 @@ Coût : le premier écran passe de 9,6 à 10,0 ko compressés, sur 100 ko de bud
   couvrent que l'accueil et une transition.
 - **47 textes restent à écrire** : 12 facettes, 16 titres et phrases de liaison,
   15 conseils, 4 replis.
+
+## 2026-09-15 (soir) — Animations, et le deux-points chassé des textes
+
+### Fait
+
+- Couche d'animation complète, en CSS seul : entrée des écrans bloc par bloc,
+  éclosion du logo, surgissement du bloc de conseil, battement de la réponse
+  retenue, remplissage animé de la progression, arc d'attente à la place des
+  « Chargement… » immobiles, trois traits aux couleurs des axes sur l'accueil, et
+  deux disques pâles qui dérivent derrière le contenu.
+- Tous les deux-points retirés des textes lus par l'utilisateur, questions
+  comprises. `contentVersion` passe à 3.
+- 85 tests passants. Premier écran : 10,9 ko compressés.
+
+### Tranché
+
+- **Le budget 3G de `FRONT.md` §10 cesse d'être l'arbitre** — décision d'Ednord.
+  La limite du build passe de 100 à 250 ko. Le garde-fou reste, plus haut, non
+  plus pour tenir la 3G mais pour qu'un poids qui triple ne passe pas inaperçu, et
+  la mesure continue de s'afficher à chaque build. **Ce qu'on perd est écrit dans
+  `FRONT.md` §10** : l'utilisateur d'entrée de gamme sur réseau lent attendra plus
+  longtemps, et c'est la cible de `PROJET.md` §3. En l'état, le coût réel est de
+  1,3 ko — les animations sont du CSS, pas une bibliothèque.
+- **Aucune bibliothèque d'animation.** Tout est en CSS et s'éteint sous
+  `prefers-reduced-motion`. Une bibliothèque aurait coûté cent fois le poids pour
+  le même rendu, et la décision d'Ednord portait sur l'attrait, pas sur le gâchis.
+- **Aucun dégradé, aucune icône chargée** : la charte Sprintalys l'interdit, et
+  ce n'est pas ce qui a été rouvert. La profondeur vient de deux aplats très
+  pâles qui dérivent, pas d'un dégradé.
+- **Plus de deux-points dans les textes lus.** Le deux-points annonce une liste
+  ou une explication, et fait lire une interface comme une notice. « On passe aux
+  relations » remplace « Maintenant : relations ». Quatre questions étaient
+  concernées, elles ont été reformulées — d'où l'incrément de `contentVersion`,
+  puisque le texte d'une question a changé.
+
+### Ouvert
+
+- **À regarder sur ton téléphone** : l'écran de question et la synthèse, les deux
+  seuls que tu n'aies pas encore vus, et ceux où les animations comptent le plus.
+- **47 textes restent à écrire.**
 

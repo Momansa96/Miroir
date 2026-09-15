@@ -69,7 +69,7 @@
     {
       "id": "social-05",
       "a": {
-        "text": "Quand une discussion s’est mal finie, tu relances vite : rester comme ça t’est insupportable.",
+        "text": "Quand une discussion s’est mal finie, tu relances vite, parce que rester comme ça t’est insupportable.",
         "weights": {
           "anxiety": 1
         }
@@ -114,7 +114,7 @@
     {
       "id": "social-08",
       "a": {
-        "text": "Tes difficultés, tu les gardes pour toi : les autres n’ont pas besoin de savoir.",
+        "text": "Tes difficultés, tu les gardes pour toi, les autres n’ont pas besoin de savoir.",
         "weights": {
           "avoidance": 1
         }
@@ -144,7 +144,7 @@
     {
       "id": "social-10",
       "a": {
-        "text": "Demander un service ne te coûte rien : tu sais que tu rendras.",
+        "text": "Demander un service ne te coûte rien, tu sais que tu rendras.",
         "weights": {
           "avoidance": 0
         }

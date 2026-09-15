@@ -246,7 +246,16 @@ Rendue en **Canvas HTML5**, côté client, exportée en image.
 
 ## 10. Budget performance
 
-La cible est un téléphone d'entrée de gamme sur réseau lent. Objectifs à tenir :
+**Révisé le 2026-09-15 au soir, par décision d'Ednord.** Le produit doit être
+attrayant avant d'être frugal : les animations et la charte priment désormais sur
+la limite ci-dessous, qui cesse d'être l'arbitre. Le garde-fou du build reste,
+relevé à 250 Ko — non plus pour tenir la 3G, mais pour qu'un poids qui triple ne
+passe pas inaperçu. La mesure s'affiche à chaque build, pour que le coût reste
+sous les yeux. Ce qui est perdu, et qu'il faut savoir : un utilisateur d'entrée de
+gamme sur réseau lent attendra plus longtemps, et c'est exactement la cible du
+§3 de `PROJET.md`.
+
+La cible est un téléphone d'entrée de gamme sur réseau lent. Objectifs d'origine :
 
 - Moins de 100 Ko de JavaScript compressé pour le premier écran.
 - Aucune police ni bibliothèque chargée depuis un domaine tiers : tout est servi

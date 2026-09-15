@@ -10,7 +10,7 @@ import {
 import { stockage } from '../core/storage.ts';
 import type { Axe, ContenuAxe } from '../core/types.ts';
 import { naviguer, type Ecran } from '../router.ts';
-import { SANS_STOCKAGE, avertissement, bouton, paragraphe } from '../ui/components.ts';
+import { SANS_STOCKAGE, avertissement, bouton, paragraphe, traitsDesAxes } from '../ui/components.ts';
 
 /*
   L'accueil porte la promesse, pas le produit (FRONT.md §3.1) : ce que
@@ -37,7 +37,7 @@ export const ecranAccueil: Ecran = (conteneur) => {
     'accroche',
   );
 
-  conteneur.append(logo, titre, promesse);
+  conteneur.append(logo, titre, promesse, traitsDesAxes());
 
   // Dit avant de commencer, pas découvert à la trentième question.
   if (!stockage().disponible()) conteneur.append(avertissement(SANS_STOCKAGE));
@@ -69,7 +69,7 @@ export const ecranAccueil: Ecran = (conteneur) => {
 
   conteneur.append(
     paragraphe(
-      'Rien ne sort de ton téléphone : aucune inscription, aucun serveur. Revers de la médaille, ton résultat est perdu si tu changes d’appareil.',
+      'Rien ne sort de ton téléphone. Aucune inscription, aucun serveur. Revers de la médaille, tu perds ton résultat si tu changes d’appareil.',
       'note',
     ),
   );

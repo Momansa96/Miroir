@@ -11,7 +11,14 @@ import {
 import { stockage } from '../core/storage.ts';
 import type { Axe, Choix, ContenuAxe, Question } from '../core/types.ts';
 import { naviguer, type Ecran } from '../router.ts';
-import { SANS_STOCKAGE, avertissement, bouton, paragraphe, progression } from '../ui/components.ts';
+import {
+  SANS_STOCKAGE,
+  attente,
+  avertissement,
+  bouton,
+  paragraphe,
+  progression,
+} from '../ui/components.ts';
 import { QUESTIONS_PAR_AXE, TOUS_LES_AXES } from '../core/axes.ts';
 
 /*
@@ -31,7 +38,7 @@ export const ecranQuestion: Ecran = (conteneur, segments) => {
   const axe = axeBrut;
   const index = Number.parseInt(indexBrut ?? '', 10);
 
-  conteneur.append(paragraphe('Chargement…', 'note'));
+  conteneur.append(attente('Chargement des questions'));
 
   void (async () => {
     let contenu: ContenuAxe;
@@ -168,7 +175,7 @@ function afficherLEchecDeChargement(conteneur: HTMLElement, index: number): void
   conteneur.append(
     titre,
     paragraphe(
-      `Tes réponses précédentes sont gardées : tu reprendras à la question ${index + 1}. Vérifie ta connexion, puis réessaie.`,
+      `Tes réponses précédentes sont gardées, tu reprendras à la question ${index + 1}. Vérifie ta connexion, puis réessaie.`,
       'accroche',
     ),
     reessayer,

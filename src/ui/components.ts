@@ -89,3 +89,31 @@ export function avertissement(texte: string): HTMLElement {
 
 export const SANS_STOCKAGE =
   'Ton navigateur n’enregistre rien ici — navigation privée, sans doute. Tu peux passer le test, mais tes réponses seront perdues si tu fermes l’onglet.';
+
+/** Une attente qui tourne, plutôt qu'un mot immobile qu'on croit figé. */
+export function attente(texte: string): HTMLElement {
+  const bloc = document.createElement('p');
+  bloc.className = 'attente';
+
+  const arc = document.createElement('span');
+  arc.className = 'attente__arc';
+  arc.setAttribute('aria-hidden', 'true');
+
+  bloc.append(arc, document.createTextNode(texte));
+  return bloc;
+}
+
+/** Les trois axes, dans leurs couleurs, annoncés avant même la première question. */
+export function traitsDesAxes(): HTMLElement {
+  const bloc = document.createElement('div');
+  bloc.className = 'axes';
+  bloc.setAttribute('aria-hidden', 'true');
+
+  for (const axe of TOUS_LES_AXES) {
+    const trait = document.createElement('span');
+    trait.className = `axes__trait axes__trait--${axe}`;
+    bloc.append(trait);
+  }
+
+  return bloc;
+}
