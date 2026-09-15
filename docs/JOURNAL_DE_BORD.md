@@ -41,6 +41,8 @@ ailleurs.
 | 2026-09-15 | Pas de `profileKey` archivé : il se recalcule | `BACK.md` §2.4 |
 | 2026-09-15 | Position déduite des réponses, jamais stockée à côté | `FRONT.md` §6 |
 | 2026-09-15 | Écran de choix du parcours reporté avec L6 | `FRONT.md` §3.2 |
+| 2026-09-15 | Logo : goutte à trois facettes, servie depuis `public/` | Commit `fc55b11` |
+| 2026-09-15 | Règle de tension et texte du conseil dans le même objet JSON | `BACK.md` §2.2 |
 
 ---
 
@@ -352,4 +354,67 @@ ailleurs.
   commencé, et le point de contrôle du plan est ce soir.
 - **Charte visuelle et ton** : échéance dépassée, la valeur par défaut du plan
   s'applique (typographie système, palette sobre).
+
+## 2026-09-15 (suite) — Logo, puis lot L3
+
+### Fait
+
+- Logo posé sur l'accueil et en favicon, à partir de l'image fournie dans le
+  dépôt — une goutte à trois facettes, qui dit le produit mieux qu'un titre seul.
+  Réduite à 256 px (7,4 ko au lieu de 24 ko) et servie depuis `public/` : elle ne
+  change pas avec les livraisons, n'a donc pas besoin d'une empreinte de build,
+  et le navigateur la garde d'une version à l'autre. L'original 1024 px reste
+  dans `src/assets/`, c'est la source des icônes de la PWA au lot L5.
+- L3 livré : `core/profile.ts`, les contenus `profiles.json` (12 facettes, 16
+  couples de titres et de phrases de liaison) et `advice.json` (15 tensions
+  nommées, 4 conseils de repli), la page de synthèse complète dans l'ordre de
+  `PROJET.md` §6, et le contrôle de cohérence étendu aux deux nouveaux fichiers.
+- Seize tests de plus : 58 au total, tous passants. `npm run build` passe ; la
+  synthèse est chargée en deux fragments séparés (4,8 ko chacun), donc un
+  utilisateur qui abandonne à la troisième question ne les télécharge jamais.
+
+### Tranché
+
+- **Les tensions sont du contenu, pas du code.** La règle (`when`) et son texte
+  (`advice`) vivent dans le même objet JSON : une tension ne peut pas exister
+  sans son conseil, ni un conseil pendre dans le vide, et ajuster les règles ne
+  demande pas de toucher une ligne de TypeScript. `BACK.md` §6 prévoyait
+  l'inverse — des règles en code et des textes en JSON — et se contentait de
+  vérifier que les deux se correspondaient ; c'était une occasion de décalage
+  pour rien.
+- **L'ordre du tableau de tensions est la règle d'évaluation** : la première qui
+  s'applique gagne. Déplacer une entrée change ce que des gens lisent, et c'est
+  dit dans le document.
+- **Les quinze tensions sont nommées par leur mécanisme**, pas par les postures
+  qu'elles croisent : `depense-emotionnelle-sous-critique` se relit,
+  `dodger-judge` non. Chaque entrée porte en clair le mécanisme qu'elle décrit,
+  pour que la rédaction du conseil parte de quelque chose.
+- **La phrase de suivi porte un jeton `{date}`** remplacé au rendu, et le
+  contrôle de cohérence refuse une phrase qui ne le contient pas : une option de
+  suivi qui ne dit pas quand revenir ne sert à rien.
+- **Un 31 ne saute pas un mois** : le suivi d'un 31 janvier propose le 28
+  février, pas le 3 mars. Testé.
+- **Une synthèse impossible affiche un écran d'échec honnête**, pas une page à
+  trous et pas une page blanche : les réponses sont annoncées comme conservées,
+  parce qu'elles le sont.
+
+### Erreur relevée
+
+- `npm run build` échouait depuis l'écriture des tests de synthèse, sur une
+  conversion de type dans le fichier de tests — invisible tant que je ne lançais
+  que `npm test`. Repérée en vérifiant qu'un contenu cassé fait bien tomber le
+  build : le build tombait, mais pour une autre raison que celle attendue.
+  Corrigée, puis l'échec volontaire revérifié pour la bonne raison.
+
+### Ouvert
+
+- **Tous les textes sont des bouchons** : 12 facettes, 16 titres et phrases de
+  liaison, 15 conseils et 4 replis attendent d'être écrits, en plus des 30
+  questions. Le moteur est prêt et le contrôle de cohérence tient la liste de ce
+  qui manque : un texte oublié fait tomber le build, pas la page d'un
+  utilisateur.
+- **Toujours aucune vérification dans un vrai navigateur** — l'extension Chrome
+  n'a pas répondu de la journée.
+- **L4 (carte de partage) et L5 (PWA)** restent à faire, dans cet ordre de
+  sacrifice si jeudi déborde.
 

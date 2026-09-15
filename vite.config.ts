@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { defineConfig, type Plugin } from 'vite';
 import { TOUS_LES_AXES } from './src/core/axes.ts';
-import { verifierContenuAxe } from './src/core/content-check.ts';
+import { verifierConseils, verifierContenuAxe, verifierProfils } from './src/core/content-check.ts';
 
 /*
   Le contrôle de cohérence des contenus tourne au build et au démarrage du
@@ -19,13 +19,25 @@ function controleDesContenus(): Plugin {
     async buildStart() {
       const anomalies: string[] = [];
 
-      for (const axe of TOUS_LES_AXES) {
-        const chemin = new URL(`./src/content/questions.${axe}.json`, import.meta.url);
+      const fichiers: [string, (donnees: unknown) => string[]][] = [
+        ...TOUS_LES_AXES.map(
+          (axe) =>
+            [`questions.${axe}`, (donnees: unknown) => verifierContenuAxe(axe, donnees)] as [
+              string,
+              (donnees: unknown) => string[],
+            ],
+        ),
+        ['profiles', verifierProfils],
+        ['advice', verifierConseils],
+      ];
+
+      for (const [nom, verifier] of fichiers) {
+        const chemin = new URL(`./src/content/${nom}.json`, import.meta.url);
 
         try {
-          anomalies.push(...verifierContenuAxe(axe, JSON.parse(await readFile(chemin, 'utf-8'))));
+          anomalies.push(...verifier(JSON.parse(await readFile(chemin, 'utf-8'))));
         } catch (erreur) {
-          anomalies.push(`${axe} : fichier illisible (${String(erreur)})`);
+          anomalies.push(`${nom} : fichier illisible (${String(erreur)})`);
         }
       }
 

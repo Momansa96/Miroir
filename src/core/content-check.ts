@@ -1,5 +1,5 @@
-import { AXES, QUESTIONS_PAR_DIMENSION } from './axes.ts';
-import type { Axe, ContenuAxe } from './types.ts';
+import { AXES, QUESTIONS_PAR_DIMENSION, TOUS_LES_AXES, posturesDe } from './axes.ts';
+import type { Axe, ContenuAxe, ContenuConseils, ContenuProfils, Tension } from './types.ts';
 
 /*
   Contrôle de cohérence des fichiers de questions (BACK.md §6), exécuté au build
@@ -106,3 +106,115 @@ export function verifierContenuAxe(axe: Axe, donnees: unknown): string[] {
 
   return anomalies;
 }
+
+/** Clé d'un titre global : posture d'introspection puis posture d'argent (BACK.md §4.3). */
+export function cleDeTitre(postures: Readonly<Record<Axe, string>>): string {
+  return `${postures.self}+${postures.money}`;
+}
+
+/** Les seize couples attendus dans `profiles.json`. */
+export function couplesDeTitres(): string[] {
+  return posturesDe('self').flatMap((self) => posturesDe('money').map((money) => `${self}+${money}`));
+}
+
+export function verifierProfils(donnees: unknown): string[] {
+  const anomalies: string[] = [];
+
+  if (typeof donnees !== 'object' || donnees === null) {
+    return ['profiles : le fichier ne contient pas un objet'];
+  }
+
+  const contenu = donnees as Partial<ContenuProfils>;
+
+  if (contenu.schemaVersion !== SCHEMA_VERSION) {
+    anomalies.push(`profiles : schemaVersion ${String(contenu.schemaVersion)}, attendu ${SCHEMA_VERSION}`);
+  }
+
+  for (const axe of TOUS_LES_AXES) {
+    for (const posture of posturesDe(axe)) {
+      // Toute posture atteignable par le scoring doit avoir sa facette rédigée,
+      // sinon un utilisateur tombe sur un trou dans sa propre page.
+      if (!contenu.facets?.[axe]?.[posture]?.trim()) {
+        anomalies.push(`profiles : facette manquante pour ${axe} / ${posture}`);
+      }
+    }
+  }
+
+  for (const couple of couplesDeTitres()) {
+    const entree = contenu.titles?.[couple];
+
+    if (!entree?.title?.trim()) anomalies.push(`profiles : titre manquant pour ${couple}`);
+    if (!entree?.link?.trim()) anomalies.push(`profiles : phrase de liaison manquante pour ${couple}`);
+  }
+
+  for (const couple of Object.keys(contenu.titles ?? {})) {
+    if (!couplesDeTitres().includes(couple)) {
+      anomalies.push(`profiles : couple ${couple} inconnu de la grille`);
+    }
+  }
+
+  if (!contenu.followUp?.trim()) {
+    anomalies.push('profiles : phrase de suivi à un mois manquante');
+  } else if (!contenu.followUp.includes('{date}')) {
+    // Sans le jeton, la phrase de suivi ne porte aucune date et l'option de
+    // suivi (PROJET.md §6) ne dit plus quand revenir.
+    anomalies.push('profiles : la phrase de suivi ne contient pas le jeton {date}');
+  }
+
+  return anomalies;
+}
+
+export function verifierConseils(donnees: unknown): string[] {
+  const anomalies: string[] = [];
+
+  if (typeof donnees !== 'object' || donnees === null) {
+    return ['advice : le fichier ne contient pas un objet'];
+  }
+
+  const contenu = donnees as Partial<ContenuConseils>;
+
+  if (contenu.schemaVersion !== SCHEMA_VERSION) {
+    anomalies.push(`advice : schemaVersion ${String(contenu.schemaVersion)}, attendu ${SCHEMA_VERSION}`);
+  }
+
+  const identifiants = new Set<string>();
+
+  for (const [index, tension] of (contenu.tensions ?? []).entries()) {
+    const situe = tension?.id ?? `tension n°${index + 1}`;
+
+    if (!tension?.id?.trim()) anomalies.push(`advice : identifiant manquant pour ${situe}`);
+    else if (identifiants.has(tension.id)) anomalies.push(`advice : tension ${tension.id} en double`);
+    else identifiants.add(tension.id);
+
+    if (!tension?.mechanism?.trim()) anomalies.push(`advice : ${situe} ne nomme pas son mécanisme`);
+    if (!tension?.advice?.trim()) anomalies.push(`advice : ${situe} n'a pas de conseil`);
+
+    const conditions = Object.entries(tension?.when ?? {}) as [string, string][];
+
+    if (conditions.length === 0) {
+      // Une tension sans condition s'appliquerait à tout le monde et masquerait
+      // toutes les suivantes.
+      anomalies.push(`advice : ${situe} n'a aucune condition`);
+    }
+
+    for (const [axe, posture] of conditions) {
+      if (!TOUS_LES_AXES.includes(axe as Axe)) {
+        anomalies.push(`advice : ${situe} cite un axe inconnu (${axe})`);
+      } else if (!posturesDe(axe as Axe).includes(posture)) {
+        anomalies.push(`advice : ${situe} cite une posture inconnue de ${axe} (${posture})`);
+      }
+    }
+  }
+
+  for (const posture of posturesDe('money')) {
+    // Le repli est la garantie qu'aucun chemin n'aboutit à une page sans
+    // conseil : c'est le seul principe non négociable du produit.
+    if (!contenu.fallback?.[posture]?.trim()) {
+      anomalies.push(`advice : conseil de repli manquant pour la posture d'argent ${posture}`);
+    }
+  }
+
+  return anomalies;
+}
+
+export type { Tension };

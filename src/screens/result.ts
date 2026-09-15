@@ -1,20 +1,20 @@
 import { NOM_DE_LAXE } from '../content/libelles.ts';
 import { TOUS_LES_AXES } from '../core/axes.ts';
-import { CONTENT_VERSION, chargerAxe } from '../core/content.ts';
+import { CONTENT_VERSION, chargerAxe, chargerSynthese } from '../core/content.ts';
+import { SCHEMA_VERSION } from '../core/content-check.ts';
+import { construireSynthese, type Synthese } from '../core/profile.ts';
 import { calculerDimensions, posturePourScores } from '../core/scoring.ts';
 import { positionCourante, sessionCompatible } from '../core/state.ts';
-import { SCHEMA_VERSION } from '../core/content-check.ts';
 import { stockage } from '../core/storage.ts';
 import type { Axe, ContenuAxe, Resultat, ScoresAxe } from '../core/types.ts';
 import { naviguer, type Ecran } from '../router.ts';
 import { bouton, paragraphe } from '../ui/components.ts';
 
 /*
-  Page de résultat. Le calcul et l'archivage sont livrés ; les textes — titre,
-  facettes, phrase de liaison, conseil — sont le lot L3. Ce qui s'affiche ici
-  aujourd'hui est donc une sortie brute, assumée comme telle et dite à
-  l'utilisateur : mieux vaut une page qui avoue son état qu'une page qui promet
-  un diagnostic qu'elle n'a pas.
+  La page de synthèse (PROJET.md §6) : titre, trois facettes, phrase de liaison,
+  conseil, suivi — dans cet ordre, et le conseil visuellement dominant. C'est la
+  pièce qui porte toute la valeur du produit ; le reste de l'application ne sert
+  qu'à y arriver.
 */
 export const ecranResultat: Ecran = (conteneur) => {
   let abandonne = false;
@@ -22,66 +22,34 @@ export const ecranResultat: Ecran = (conteneur) => {
   conteneur.append(paragraphe('Calcul…', 'note'));
 
   void (async () => {
-    const contenus = Object.fromEntries(
-      await Promise.all(TOUS_LES_AXES.map(async (axe) => [axe, await chargerAxe(axe)] as const)),
-    ) as Record<Axe, ContenuAxe>;
+    try {
+      const [contenus, textes] = await Promise.all([chargerLesTroisAxes(), chargerSynthese()]);
+      if (abandonne) return;
 
-    if (abandonne) return;
+      const resultat = resultatCourant(contenus);
+      if (!resultat) return;
 
-    const session = stockage().lireSession();
+      const synthese = construireSynthese(
+        resultat.postures,
+        textes.profils,
+        textes.conseils,
+        new Date(resultat.completedAt),
+      );
 
-    if (!session) {
-      // La session est effacée dès qu'un résultat est produit : au rechargement
-      // de la page, on réaffiche le dernier résultat archivé plutôt qu'un vide.
-      const dernier = stockage().lireResultats().at(-1);
+      // Afficher d'abord, enregistrer ensuite : une écriture refusée par le
+      // quota ne doit pas faire perdre son résultat à l'utilisateur (BACK.md §3).
+      afficher(conteneur, synthese);
 
-      if (!dernier) {
-        naviguer('');
-        return;
+      if (!resultat.dejaArchive && stockage().ajouterResultat(resultat.resultat)) {
+        stockage().effacerSession();
       }
+    } catch (erreur) {
+      if (abandonne) return;
 
-      afficher(conteneur, dernier);
-      return;
-    }
-
-    if (!sessionCompatible(session, contenus)) {
-      // Session écrite par un autre questionnaire : on l'abandonne sans
-      // rattrapage plutôt que de calculer un profil faux (BACK.md §2.3).
-      stockage().effacerSession();
-      naviguer('');
-      return;
-    }
-
-    const restante = positionCourante(session, contenus);
-
-    if (restante) {
-      naviguer(`axe/${restante.axe}/${restante.index}`);
-      return;
-    }
-
-    const scores = {} as Record<Axe, ScoresAxe>;
-    const postures = {} as Record<Axe, string>;
-
-    for (const axe of TOUS_LES_AXES) {
-      scores[axe] = calculerDimensions(contenus[axe], session.answers);
-      postures[axe] = posturePourScores(axe, scores[axe]);
-    }
-
-    const resultat: Resultat = {
-      schemaVersion: SCHEMA_VERSION,
-      completedAt: new Date().toISOString(),
-      mode: 'full',
-      contentVersion: CONTENT_VERSION,
-      scores,
-      postures,
-    };
-
-    // Afficher d'abord, enregistrer ensuite : une écriture refusée par le quota
-    // ne doit pas faire perdre son résultat à l'utilisateur (BACK.md §3).
-    afficher(conteneur, resultat);
-
-    if (stockage().ajouterResultat(resultat)) {
-      stockage().effacerSession();
+      // Un contenu incohérent ou un calcul impossible : on le dit, on ne
+      // fabrique pas une page de synthèse à trous.
+      console.error('[miroir] synthèse impossible', erreur);
+      afficherLEchec(conteneur);
     }
   })();
 
@@ -90,34 +58,113 @@ export const ecranResultat: Ecran = (conteneur) => {
   };
 };
 
-function afficher(conteneur: HTMLElement, resultat: Resultat): void {
-  conteneur.replaceChildren();
+async function chargerLesTroisAxes(): Promise<Record<Axe, ContenuAxe>> {
+  const charges = await Promise.all(TOUS_LES_AXES.map(async (axe) => [axe, await chargerAxe(axe)] as const));
+  return Object.fromEntries(charges) as Record<Axe, ContenuAxe>;
+}
 
-  const titre = document.createElement('h1');
-  titre.textContent = 'Ton profil, en trois regards';
+/**
+ * Le résultat à afficher : celui de la session qui vient de se terminer, ou le
+ * dernier archivé si la page est simplement rechargée — la session est effacée
+ * dès qu'un résultat est produit (BACK.md §2.3). Rend `null` quand l'écran a
+ * redirigé ailleurs.
+ */
+function resultatCourant(
+  contenus: Record<Axe, ContenuAxe>,
+): { resultat: Resultat; postures: Record<Axe, string>; completedAt: string; dejaArchive: boolean } | null {
+  const session = stockage().lireSession();
 
-  conteneur.append(
-    titre,
-    paragraphe(
-      'Les trois axes sont mesurés. La synthèse rédigée — le titre, les trois facettes et le conseil — arrive avec le lot L3 ; en attendant, voici ce que le calcul a retenu.',
-      'accroche',
-    ),
-  );
+  if (!session) {
+    const dernier = stockage().lireResultats().at(-1);
+
+    if (!dernier) {
+      naviguer('');
+      return null;
+    }
+
+    return {
+      resultat: dernier,
+      postures: dernier.postures as Record<Axe, string>,
+      completedAt: dernier.completedAt,
+      dejaArchive: true,
+    };
+  }
+
+  if (!sessionCompatible(session, contenus)) {
+    // Session écrite par un autre questionnaire : on l'abandonne sans
+    // rattrapage plutôt que de calculer un profil faux (BACK.md §2.3).
+    stockage().effacerSession();
+    naviguer('');
+    return null;
+  }
+
+  const restante = positionCourante(session, contenus);
+
+  if (restante) {
+    naviguer(`axe/${restante.axe}/${restante.index}`);
+    return null;
+  }
+
+  const scores = {} as Record<Axe, ScoresAxe>;
+  const postures = {} as Record<Axe, string>;
 
   for (const axe of TOUS_LES_AXES) {
+    scores[axe] = calculerDimensions(contenus[axe], session.answers);
+    postures[axe] = posturePourScores(axe, scores[axe]);
+  }
+
+  const completedAt = new Date().toISOString();
+
+  return {
+    resultat: {
+      schemaVersion: SCHEMA_VERSION,
+      completedAt,
+      mode: 'full',
+      contentVersion: CONTENT_VERSION,
+      scores,
+      postures,
+    },
+    postures,
+    completedAt,
+    dejaArchive: false,
+  };
+}
+
+function afficher(conteneur: HTMLElement, synthese: Synthese): void {
+  conteneur.replaceChildren();
+
+  // 1. Titre du profil global.
+  const titre = document.createElement('h1');
+  titre.textContent = synthese.titre;
+  conteneur.append(titre);
+
+  // 2. Les trois facettes.
+  for (const facette of synthese.facettes) {
     const bloc = document.createElement('section');
     bloc.className = 'facette';
 
     const nom = document.createElement('h2');
-    nom.textContent = NOM_DE_LAXE[axe];
+    nom.textContent = NOM_DE_LAXE[facette.axe];
 
-    const detail = Object.entries(resultat.scores[axe])
-      .map(([dimension, score]) => `${dimension} ${score}`)
-      .join(' · ');
-
-    bloc.append(nom, paragraphe(resultat.postures[axe], 'facette__posture'), paragraphe(detail, 'note'));
+    bloc.append(nom, paragraphe(facette.texte));
     conteneur.append(bloc);
   }
+
+  // 3. Ce qui relie les trois axes.
+  conteneur.append(paragraphe(synthese.liaison, 'liaison'));
+
+  // 4. Le conseil, bloc dominant de la page (FRONT.md §3.6).
+  const conseil = document.createElement('section');
+  conseil.className = 'conseil';
+
+  const intitule = document.createElement('h2');
+  intitule.textContent = 'Ce que tu peux faire cette semaine';
+
+  conseil.append(intitule, paragraphe(synthese.conseil.texte, 'conseil__texte'));
+  conteneur.append(conseil);
+
+  // 5. Option de suivi.
+  conteneur.append(paragraphe(synthese.suivi, 'suivi'));
 
   const recommencer = bouton('Refaire le test', { principal: true });
   recommencer.addEventListener('click', () => {
@@ -131,5 +178,24 @@ function afficher(conteneur: HTMLElement, resultat: Resultat): void {
       'Ce résultat est gardé sur ce téléphone seulement : il ne part sur aucun serveur, et il sera perdu si tu changes d’appareil.',
       'note',
     ),
+  );
+}
+
+function afficherLEchec(conteneur: HTMLElement): void {
+  conteneur.replaceChildren();
+
+  const titre = document.createElement('h1');
+  titre.textContent = 'Ton résultat n’a pas pu être rendu';
+
+  const reprendre = bouton('Revenir à l’accueil', { principal: true });
+  reprendre.addEventListener('click', () => naviguer(''));
+
+  conteneur.append(
+    titre,
+    paragraphe(
+      'Tes réponses sont toujours là. C’est l’affichage de la synthèse qui a échoué — réessaie dans un moment.',
+      'accroche',
+    ),
+    reprendre,
   );
 }

@@ -158,3 +158,42 @@ p {
   margin: 0 0 1rem;
   border-radius: var(--rayon);
 }
+
+/* Page de synthèse (L3) */
+.liaison {
+  font-size: 1.05rem;
+  color: var(--encre-douce);
+  border-left: 2px solid var(--trait);
+  padding-left: 0.9rem;
+  margin: 1.5rem 0;
+}
+
+/*
+  Le conseil est le bloc le plus mis en avant de la page, pas une note de bas de
+  page : c'est lui qui porte la valeur du produit (FRONT.md §3.6).
+*/
+.conseil {
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--rayon);
+  padding: 1.25rem;
+  margin: 0 0 1.5rem;
+}
+
+.conseil h2 {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 0.6rem;
+  opacity: 0.85;
+}
+
+.conseil__texte {
+  font-size: 1.15rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.suivi {
+  margin: 0 0 1.5rem;
+}

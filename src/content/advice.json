@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "tensions": [
+    {
+      "id": "depense-emotionnelle-sous-critique",
+      "mechanism": "la dépense qui fait taire une voix intérieure qui juge",
+      "when": {
+        "money": "dodger",
+        "self": "judge"
+      },
+      "advice": "Bouchon — conseil de la tension « depense-emotionnelle-sous-critique » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "rang-tenu-sous-pression",
+      "mechanism": "le rang tenu à la force du poignet, sans jamais souffler",
+      "when": {
+        "money": "spender",
+        "self": "driver"
+      },
+      "advice": "Bouchon — conseil de la tension « rang-tenu-sous-pression » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "esquive-sur-tous-les-tableaux",
+      "mechanism": "ce qui fait peur est évité, l’argent comme les gens",
+      "when": {
+        "money": "dodger",
+        "social": "torn"
+      },
+      "advice": "Bouchon — conseil de la tension « esquive-sur-tous-les-tableaux » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "garde-tout-ne-demande-rien",
+      "mechanism": "tout garder pour n’avoir jamais à demander",
+      "when": {
+        "money": "guardian",
+        "social": "distant"
+      },
+      "advice": "Bouchon — conseil de la tension « garde-tout-ne-demande-rien » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "donner-pour-ne-pas-perdre",
+      "mechanism": "donner de l’argent pour s’assurer de garder les gens",
+      "when": {
+        "money": "spender",
+        "social": "clingy"
+      },
+      "advice": "Bouchon — conseil de la tension « donner-pour-ne-pas-perdre » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "epargne-anxieuse-et-juge",
+      "mechanism": "l’épargne comme preuve à fournir à son propre juge",
+      "when": {
+        "money": "guardian",
+        "self": "judge"
+      },
+      "advice": "Bouchon — conseil de la tension « epargne-anxieuse-et-juge » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "dire-oui-a-tout",
+      "mechanism": "dire oui parce que dire non se paierait en reproches intérieurs",
+      "when": {
+        "social": "clingy",
+        "self": "judge"
+      },
+      "advice": "Bouchon — conseil de la tension « dire-oui-a-tout » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "lien-fui-et-juge",
+      "mechanism": "vouloir le lien, le fuir, puis se le reprocher",
+      "when": {
+        "social": "torn",
+        "self": "judge"
+      },
+      "advice": "Bouchon — conseil de la tension « lien-fui-et-juge » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "exigeant-et-detache",
+      "mechanism": "avancer seul parce que demander ralentirait",
+      "when": {
+        "social": "distant",
+        "self": "driver"
+      },
+      "advice": "Bouchon — conseil de la tension « exigeant-et-detache » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "avancer-sans-cap",
+      "mechanism": "dépenser faute d’un cap qui dise à quoi l’argent sert",
+      "when": {
+        "money": "spender",
+        "self": "drifter"
+      },
+      "advice": "Bouchon — conseil de la tension « avancer-sans-cap » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "tranquille-mais-immobile",
+      "mechanism": "la tranquillité qui finit par ressembler à de l’immobilité",
+      "when": {
+        "social": "distant",
+        "self": "drifter"
+      },
+      "advice": "Bouchon — conseil de la tension « tranquille-mais-immobile » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "pilote-mais-seul",
+      "mechanism": "des comptes tenus, et personne avec qui en parler",
+      "when": {
+        "money": "steady",
+        "social": "distant"
+      },
+      "advice": "Bouchon — conseil de la tension « pilote-mais-seul » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "solide-mais-rigide",
+      "mechanism": "la maîtrise qui ne laisse plus de place à l’imprévu",
+      "when": {
+        "money": "steady",
+        "self": "driver"
+      },
+      "advice": "Bouchon — conseil de la tension « solide-mais-rigide » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "ancre-et-tiraille",
+      "mechanism": "un appui intérieur solide, et un lien qui reste inconfortable",
+      "when": {
+        "social": "torn",
+        "self": "anchored"
+      },
+      "advice": "Bouchon — conseil de la tension « ancre-et-tiraille » : une action précise, applicable cette semaine, pas un principe général."
+    },
+    {
+      "id": "ancre-mais-esquive",
+      "mechanism": "se parler bien à soi-même, et ne toujours pas ouvrir ses comptes",
+      "when": {
+        "money": "dodger",
+        "self": "anchored"
+      },
+      "advice": "Bouchon — conseil de la tension « ancre-mais-esquive » : une action précise, applicable cette semaine, pas un principe général."
+    }
+  ],
+  "fallback": {
+    "steady": "Bouchon — conseil de repli pour la posture d’argent « steady » : une action précise, applicable cette semaine.",
+    "guardian": "Bouchon — conseil de repli pour la posture d’argent « guardian » : une action précise, applicable cette semaine.",
+    "spender": "Bouchon — conseil de repli pour la posture d’argent « spender » : une action précise, applicable cette semaine.",
+    "dodger": "Bouchon — conseil de repli pour la posture d’argent « dodger » : une action précise, applicable cette semaine."
+  }
+}

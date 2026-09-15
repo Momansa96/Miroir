@@ -62,12 +62,53 @@ Règles :
 
 ### 2.2 Contenu — profils, facettes, conseils
 
-- `profiles.json` : pour chaque posture d'axe, le paragraphe de facette ; pour
-  chaque combinaison retenue, le titre global et la phrase de liaison.
-- `advice.json` : la bibliothèque de conseils, indexée par tension (§4.3).
+Ces deux fichiers sont le cœur rédactionnel du produit.
 
-Ces deux fichiers sont le cœur rédactionnel du produit. Leur structure précise se
-fige avec le document de contenu, pas ici.
+`profiles.json` :
+
+```json
+{
+  "schemaVersion": 1,
+  "facets": { "money": { "steady": "..." } },
+  "titles": { "judge+guardian": { "title": "...", "link": "..." } },
+  "followUp": "Refais le test le {date} …"
+}
+```
+
+- `facets[axe][posture]` : douze paragraphes, un par posture.
+- `titles` : seize entrées, indexées par le couple `posture d'introspection +
+  posture d'argent` (§4.3).
+- `followUp` : la phrase de suivi à un mois. Le jeton `{date}` y est remplacé au
+  rendu ; sans lui, l'option de suivi ne dit plus quand revenir, et le contrôle
+  de cohérence le refuse.
+
+`advice.json` :
+
+```json
+{
+  "schemaVersion": 1,
+  "tensions": [
+    {
+      "id": "depense-emotionnelle-sous-critique",
+      "mechanism": "la dépense qui fait taire une voix intérieure qui juge",
+      "when": { "money": "dodger", "self": "judge" },
+      "advice": "..."
+    }
+  ],
+  "fallback": { "steady": "...", "guardian": "...", "spender": "...", "dodger": "..." }
+}
+```
+
+- **La règle et son texte vivent dans le même objet.** `when` porte la règle,
+  `advice` le texte : une tension ne peut pas exister sans son conseil, ni un
+  conseil pendre dans le vide. Les règles sont donc du contenu, pas du code —
+  les ajuster ne demande pas de toucher à une ligne de TypeScript (`FRONT.md` §4).
+- **L'ordre du tableau est la règle d'évaluation** : la première tension qui
+  s'applique donne le conseil. Déplacer une entrée change ce que des gens lisent.
+- Une tension sans condition s'appliquerait à tout le monde et masquerait toutes
+  les suivantes : le contrôle de cohérence la refuse.
+- `fallback` couvre les quatre postures d'argent. C'est la garantie qu'aucun
+  chemin n'aboutit à une page sans conseil (§4.3).
 
 ### 2.3 Session en cours
 
@@ -292,10 +333,16 @@ Ce qui est vérifié aujourd'hui :
 - **Exactement cinq questions par dimension** : un axe à 4/6 passerait
   silencieusement et déplacerait la frontière entre deux postures.
 
-À ajouter avec L3, quand les fichiers existeront :
+Sur `profiles.json` et `advice.json` :
 
-- Toute posture atteignable par le scoring a une facette rédigée.
-- Toute tension référencée dans `advice.json` existe dans les règles.
+- Toute posture atteignable par le scoring a sa facette rédigée — douze.
+- Les seize couples de titres existent, titre **et** phrase de liaison non vides,
+  et aucun couple étranger à la grille ne traîne dans le fichier.
+- La phrase de suivi contient le jeton `{date}`.
+- Les identifiants de tension sont uniques, chaque tension nomme son mécanisme,
+  porte au moins une condition, et ne cite que des axes et des postures qui
+  existent.
+- Les quatre conseils de repli sont présents.
 
 Une faute de frappe dans une clé de contenu ne produit aucune erreur à
 l'exécution : elle produit une page de résultat incomplète, en production, chez un

@@ -47,3 +47,34 @@ export type Resultat = {
   readonly scores: Readonly<Record<Axe, ScoresAxe>>;
   readonly postures: Readonly<Record<Axe, string>>;
 };
+
+/** Contenu rédactionnel de la synthèse : facettes, titres et phrases de liaison. */
+export type ContenuProfils = {
+  readonly schemaVersion: number;
+  /** `facets[axe][posture]` : un paragraphe par posture, soit douze textes. */
+  readonly facets: Readonly<Record<Axe, Readonly<Record<string, string>>>>;
+  /** Indexé par le couple `posture d'introspection + posture d'argent`, soit seize entrées. */
+  readonly titles: Readonly<Record<string, { readonly title: string; readonly link: string }>>;
+  /** Phrase de suivi à un mois ; `{date}` y est remplacé par la date calculée. */
+  readonly followUp: string;
+};
+
+/**
+ * Une tension est une règle nommée qui décrit un mécanisme concret. `when` porte
+ * la règle, `advice` le texte : les deux vivent ensemble pour qu'une tension ne
+ * puisse pas exister sans son conseil, ni l'inverse.
+ */
+export type Tension = {
+  readonly id: string;
+  readonly mechanism: string;
+  readonly when: Readonly<Partial<Record<Axe, string>>>;
+  readonly advice: string;
+};
+
+export type ContenuConseils = {
+  readonly schemaVersion: number;
+  /** Évaluées dans l'ordre du fichier : la première qui s'applique donne le conseil. */
+  readonly tensions: readonly Tension[];
+  /** Repli par posture d'argent. Aucun chemin ne peut aboutir à une page sans conseil. */
+  readonly fallback: Readonly<Record<string, string>>;
+};

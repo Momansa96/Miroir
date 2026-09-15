@@ -1,5 +1,5 @@
-import { verifierContenuAxe } from './content-check.ts';
-import type { Axe, ContenuAxe } from './types.ts';
+import { verifierConseils, verifierContenuAxe, verifierProfils } from './content-check.ts';
+import type { Axe, ContenuAxe, ContenuConseils, ContenuProfils } from './types.ts';
 
 /*
   Chargement des questions, un axe à la fois (FRONT.md §10) : l'utilisateur qui
@@ -46,4 +46,37 @@ export function adopterContenu(axe: Axe, donnees: unknown): ContenuAxe {
   }
 
   return donnees as ContenuAxe;
+}
+
+let synthese: Promise<{ profils: ContenuProfils; conseils: ContenuConseils }> | null = null;
+
+/**
+ * Les textes de la synthèse, chargés d'un bloc et seulement à la fin du
+ * parcours : un utilisateur qui abandonne à la troisième question ne les
+ * télécharge jamais.
+ */
+export function chargerSynthese(): Promise<{ profils: ContenuProfils; conseils: ContenuConseils }> {
+  synthese ??= (async () => {
+    const [profils, conseils] = await Promise.all([
+      import('../content/profiles.json'),
+      import('../content/advice.json'),
+    ]);
+
+    return {
+      profils: adopter('profiles', profils.default, verifierProfils) as ContenuProfils,
+      conseils: adopter('advice', conseils.default, verifierConseils) as ContenuConseils,
+    };
+  })();
+
+  return synthese;
+}
+
+function adopter(nom: string, donnees: unknown, verifier: (donnees: unknown) => string[]): unknown {
+  const anomalies = verifier(donnees);
+
+  if (anomalies.length > 0) {
+    throw new Error(`Contenu ${nom} invalide : ${anomalies.join(' | ')}`);
+  }
+
+  return donnees;
 }

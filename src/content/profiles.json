@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "facets": {
+    "money": {
+      "steady": "Bouchon — facette money / steady : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
+      "guardian": "Bouchon — facette money / guardian : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
+      "spender": "Bouchon — facette money / spender : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
+      "dodger": "Bouchon — facette money / dodger : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… »."
+    },
+    "social": {
+      "secure": "Bouchon — facette social / secure : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
+      "clingy": "Bouchon — facette social / clingy : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
+      "distant": "Bouchon — facette social / distant : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
+      "torn": "Bouchon — facette social / torn : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… »."
+    },
+    "self": {
+      "anchored": "Bouchon — facette self / anchored : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
+      "driver": "Bouchon — facette self / driver : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
+      "drifter": "Bouchon — facette self / drifter : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… ».",
+      "judge": "Bouchon — facette self / judge : un constat concret et personnel, « Tu as tendance à…, ce qui explique que… »."
+    }
+  },
+  "titles": {
+    "anchored+steady": {
+      "title": "Bouchon — titre du profil (anchored + steady)",
+      "link": "Bouchon — phrase de liaison (anchored + steady) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "anchored+guardian": {
+      "title": "Bouchon — titre du profil (anchored + guardian)",
+      "link": "Bouchon — phrase de liaison (anchored + guardian) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "anchored+spender": {
+      "title": "Bouchon — titre du profil (anchored + spender)",
+      "link": "Bouchon — phrase de liaison (anchored + spender) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "anchored+dodger": {
+      "title": "Bouchon — titre du profil (anchored + dodger)",
+      "link": "Bouchon — phrase de liaison (anchored + dodger) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "driver+steady": {
+      "title": "Bouchon — titre du profil (driver + steady)",
+      "link": "Bouchon — phrase de liaison (driver + steady) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "driver+guardian": {
+      "title": "Bouchon — titre du profil (driver + guardian)",
+      "link": "Bouchon — phrase de liaison (driver + guardian) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "driver+spender": {
+      "title": "Bouchon — titre du profil (driver + spender)",
+      "link": "Bouchon — phrase de liaison (driver + spender) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "driver+dodger": {
+      "title": "Bouchon — titre du profil (driver + dodger)",
+      "link": "Bouchon — phrase de liaison (driver + dodger) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "drifter+steady": {
+      "title": "Bouchon — titre du profil (drifter + steady)",
+      "link": "Bouchon — phrase de liaison (drifter + steady) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "drifter+guardian": {
+      "title": "Bouchon — titre du profil (drifter + guardian)",
+      "link": "Bouchon — phrase de liaison (drifter + guardian) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "drifter+spender": {
+      "title": "Bouchon — titre du profil (drifter + spender)",
+      "link": "Bouchon — phrase de liaison (drifter + spender) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "drifter+dodger": {
+      "title": "Bouchon — titre du profil (drifter + dodger)",
+      "link": "Bouchon — phrase de liaison (drifter + dodger) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "judge+steady": {
+      "title": "Bouchon — titre du profil (judge + steady)",
+      "link": "Bouchon — phrase de liaison (judge + steady) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "judge+guardian": {
+      "title": "Bouchon — titre du profil (judge + guardian)",
+      "link": "Bouchon — phrase de liaison (judge + guardian) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "judge+spender": {
+      "title": "Bouchon — titre du profil (judge + spender)",
+      "link": "Bouchon — phrase de liaison (judge + spender) : ce qui relie les trois axes entre eux, en une phrase."
+    },
+    "judge+dodger": {
+      "title": "Bouchon — titre du profil (judge + dodger)",
+      "link": "Bouchon — phrase de liaison (judge + dodger) : ce qui relie les trois axes entre eux, en une phrase."
+    }
+  },
+  "followUp": "Refais le test le {date} : un mois d’écart suffit pour voir ce qui a bougé."
+}
